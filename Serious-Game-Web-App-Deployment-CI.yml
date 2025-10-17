@@ -5,7 +5,11 @@ trigger:
 variables:
   AgentPool: FDJ-DDIA-Prd-AgentPool
 
-pool: '$(AgentPool)'
+
+pool:
+  name: 'FDJ-DDIA-Prd-AgentPool'
+  demands:
+    - agent.os -equals Linux
 
 stages:
   - stage: Build
