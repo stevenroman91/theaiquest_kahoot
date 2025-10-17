@@ -1,0 +1,35 @@
+
+trigger:
+- main
+
+variables:
+  AgentPool: FDJ-DDIA-Prd-AgentPool
+
+pool: '$(AgentPool)'
+
+stages:
+  - stage: Build
+    displayName: Build stage
+    jobs:
+    - job: BuildJob
+      steps:
+      - script: |
+          pip3 install --upgrade pip 
+          pip3 install -r requirements.txt 
+        displayName: "Install requirements"
+
+      - task: ArchiveFiles@2
+        displayName: 'Archive files'
+        inputs:
+          rootFolderOrFile: '$(System.DefaultWorkingDirectory)'
+          includeRootFolder: false
+          archiveType: 'zip'
+          archiveFile: '$(Build.ArtifactStagingDirectory)/serious-game.zip'
+          replaceExistingArchive: true
+
+      - task: PublishBuildArtifacts@1
+        displayName: 'Publish package'
+        inputs:
+          PathtoPublish: '$(Build.ArtifactStagingDirectory)/serious-game.zip'
+          ArtifactName: 'Serious-Game'
+          publishLocation: 'Container'
