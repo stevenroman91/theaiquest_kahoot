@@ -41,18 +41,18 @@ class GameController {
         if (!this.gameConfig) return;
         
         // Update page title
-        document.title = this.gameConfig.game_info.game_title;
+        document.title = "The AI Quest - PlayForward";
         
         // Update game title in UI
         const gameTitleElement = document.querySelector('.game-title');
         if (gameTitleElement) {
-            gameTitleElement.textContent = this.gameConfig.game_info.game_title;
+            gameTitleElement.textContent = "The AI Quest";
         }
         
         // Update company name
         const companyNameElements = document.querySelectorAll('.company-name');
         companyNameElements.forEach(element => {
-            element.textContent = this.gameConfig.game_info.company_name;
+            element.textContent = "PlayForward - Build your AI journey";
         });
         
         // Update Teams meeting text
@@ -118,7 +118,7 @@ class GameController {
         document.getElementById('password').addEventListener('input', () => {
             this.validatePasswordField();
         });
-        
+
         // Start game button (removed - handled by handleLoginAndStart)
 
         // Play again button
@@ -513,7 +513,7 @@ class GameController {
             this.setLoginLoading(false);
         }
     }
-    
+
     showSection(sectionId) {
         console.log('=== showSection called with:', sectionId, '===');
         // Hide all sections
@@ -571,6 +571,59 @@ class GameController {
         const alertContainer = document.getElementById('alert-container');
         if (alertContainer) {
             alertContainer.innerHTML = '';
+        }
+    }
+
+    // Désactiver l'autoplay de toutes les vidéos au chargement (sauf la première)
+    disableAllVideoAutoplay() {
+        const videoIds = [
+            'intro-video', 
+            'harnessing-video',
+            'phase1-video',
+            'phase2-video',
+            'phase3-video',
+            'phase4-video',
+            'phase5-1-video',
+            'phase5-2-video',
+            'recap-video',
+            'recap-video-results'
+        ];
+        
+        videoIds.forEach(videoId => {
+            const video = document.getElementById(videoId);
+            if (video) {
+                video.removeAttribute('autoplay');
+                video.pause();
+                video.currentTime = 0; // Remettre au début
+            }
+        });
+        
+        // La première vidéo (presentation-video) sera lancée quand la section sera visible
+        console.log('First video (presentation-video) will be launched when section is visible');
+    }
+
+    // Lancer une vidéo spécifique avec le son
+    playVideo(videoId) {
+        const video = document.getElementById(videoId);
+        if (video) {
+            // Arrêter toutes les autres vidéos
+            this.stopAllVideos();
+            
+            // Configurer cette vidéo
+            video.currentTime = 0; // Remettre au début
+            video.muted = false; // Essayer avec le son
+            
+            // Lancer la vidéo avec le son
+            video.play().then(() => {
+                console.log(`Video ${videoId} playing with sound`);
+            }).catch((error) => {
+                console.log(`Video ${videoId} play with sound failed, trying muted:`, error);
+                // Si ça échoue, essayer en muet
+                video.muted = true;
+                video.play().catch((error2) => {
+                    console.log(`Video ${videoId} muted play also failed:`, error2);
+                });
+            });
         }
     }
 
@@ -723,9 +776,6 @@ class GameController {
     }
 
     showMOT1Video() {
-        // Arrêter toutes les vidéos en cours
-        this.stopAllVideos();
-        
         // Show all hidden elements again
         const elementsToShow = [
             '.header-brand',
@@ -742,6 +792,9 @@ class GameController {
         
         // Show Phase1 video
         this.showSection('phase1-video-section');
+        
+        // Lancer la vidéo avec le son
+        this.playVideo('phase1-video');
         this.updateProgress(25, this.gameConfig.phases.phase1.title);
         
         // Initialize Phase1 video
@@ -749,15 +802,16 @@ class GameController {
     }
 
     showPhase2Video() {
-        // Arrêter toutes les vidéos en cours
-        this.stopAllVideos();
-        
         // Hide all other sections
         document.getElementById('phase1-video-section').style.display = 'none';
         document.getElementById('phase1-section').style.display = 'none';
         
         // Show Phase2 video
         this.showSection('phase2-video-section');
+        
+        // Lancer la vidéo avec le son
+        this.playVideo('phase2-video');
+        
         this.updateProgress(45, 'STEP 2: Building Your AI Use Case Portfolio');
         
         // Initialize Phase2 video
@@ -765,15 +819,16 @@ class GameController {
     }
 
     showPhase3Video() {
-        // Arrêter toutes les vidéos en cours
-        this.stopAllVideos();
-        
         // Hide all other sections
         document.getElementById('phase2-video-section').style.display = 'none';
         document.getElementById('phase2-section').style.display = 'none';
         
         // Show Phase3 video
         this.showSection('phase3-video-section');
+        
+        // Lancer la vidéo avec le son
+        this.playVideo('phase3-video');
+        
         this.updateProgress(60, 'STEP 3: Launching Your Priority AI Pilots');
         
         // Initialize Phase3 video
@@ -781,15 +836,16 @@ class GameController {
     }
 
     showPhase4Video() {
-        // Arrêter toutes les vidéos en cours
-        this.stopAllVideos();
-        
         // Hide all other sections
         document.getElementById('phase3-video-section').style.display = 'none';
         document.getElementById('phase3-section').style.display = 'none';
         
         // Show Phase4 video
         this.showSection('phase4-video-section');
+        
+        // Lancer la vidéo avec le son
+        this.playVideo('phase4-video');
+        
         this.updateProgress(70, 'STEP 4: Scaling Your Priority AI and GenAI Solutions');
         
         // Initialize Phase4 video
@@ -797,15 +853,16 @@ class GameController {
     }
 
     showPhase5_1Video() {
-        // Arrêter toutes les vidéos en cours
-        this.stopAllVideos();
-        
         // Hide all other sections
         document.getElementById('phase4-video-section').style.display = 'none';
         document.getElementById('phase4-section').style.display = 'none';
         
         // Show Phase5-1 video
         this.showSection('phase5-1-video-section');
+        
+        // Lancer la vidéo avec le son
+        this.playVideo('phase5-1-video');
+        
         this.updateProgress(80, 'STEP 5: Deploying AI Across the Organization');
         
         // Initialize Phase5-1 video
@@ -813,14 +870,15 @@ class GameController {
     }
 
     showPhase5_2Video() {
-        // Arrêter toutes les vidéos en cours
-        this.stopAllVideos();
-        
         // Hide all other sections
         document.getElementById('phase5-1-video-section').style.display = 'none';
         
         // Show Phase5-2 video
         this.showSection('phase5-2-video-section');
+        
+        // Lancer la vidéo avec le son
+        this.playVideo('phase5-2-video');
+        
         this.updateProgress(85, 'STEP 5: Deploying AI Across the Organization');
         
         // Initialize Phase5-2 video
@@ -828,15 +886,16 @@ class GameController {
     }
 
     showRecapVideo() {
-        // Arrêter toutes les vidéos en cours
-        this.stopAllVideos();
-        
         // Hide all other sections
         document.getElementById('phase5-2-video-section').style.display = 'none';
         document.getElementById('phase5-section').style.display = 'none';
         
         // Show Recap video
         this.showSection('recap-video-section');
+        
+        // Lancer la vidéo avec le son
+        this.playVideo('recap-video');
+        
         this.updateProgress(90, 'Game Recap');
         
         // Initialize Recap video
@@ -849,6 +908,10 @@ class GameController {
         
         // Show harnessing video
         this.showSection('harnessing-video-section');
+        
+        // Lancer la vidéo avec le son
+        this.playVideo('harnessing-video');
+        
         this.updateProgress(15, 'Vidéo Introduction');
         
         // Initialize harnessing video
@@ -982,20 +1045,37 @@ class GameController {
             },
             'amira': {
                 use_cases: [
-                    { id: 'automated_banners_generation', icon: 'fas fa-image', label: 'Automated Banners Generation' },
-                    { id: 'customer_email_classifier', icon: 'fas fa-envelope', label: 'Customer Email Classifier' },
-                    { id: 'virtual_learning_coach_prototype', icon: 'fas fa-graduation-cap', label: 'Virtual Learning Coach Prototype' },
-                    { id: 'supplier_risk_scoring', icon: 'fas fa-shield-alt', label: 'Supplier Risk Scoring' },
-                    { id: 'simulated_game_design', icon: 'fas fa-gamepad', label: 'Simulated Game Design' },
-                    { id: 'predictive_maintenance_sandbox', icon: 'fas fa-tools', label: 'Predictive Maintenance Sandbox' }
+                    { id: 'automated_banners_generation', icon: 'fas fa-image', label: 'Automated Banners\nGeneration' },
+                    { id: 'customer_email_classifier', icon: 'fas fa-envelope', label: 'Customer Email\nClassifier' },
+                    { id: 'virtual_learning_coach_prototype', icon: 'fas fa-graduation-cap', label: 'Virtual Learning\nCoach Prototype' },
+                    { id: 'supplier_risk_scoring', icon: 'fas fa-shield-alt', label: 'Supplier Risk\nScoring' },
+                    { id: 'simulated_game_design', icon: 'fas fa-gamepad', label: 'Simulated Game\nDesign' },
+                    { id: 'predictive_maintenance_sandbox', icon: 'fas fa-tools', label: 'Predictive Maintenance\nSandbox' }
                 ]
             }
         };
 
-        choices.forEach((choice, index) => {
-            const accordionItem = document.createElement('div');
-            accordionItem.className = 'accordion-choice';
-            accordionItem.dataset.choiceId = choice.id;
+        // Define custom descriptions with speaker names
+        const customDescriptions = {
+            'amira': '[Amira] From a market standpoint, speed is everything. Players\' expectations change weekly — if we hesitate, we lose them. We should empower our teams to experiment with AI tools right now: content generation, campaign optimization, player segmentation. Let them test, iterate, and learn fast.',
+            'james': '[James] We need solid foundations before scaling. Data security, governance frameworks, and robust architecture are non-negotiable. Let\'s build the infrastructure that will support our AI initiatives long-term, ensuring compliance and reliability.',
+            'elena': '[Elena] Success comes from understanding where AI truly creates value and aligning it with our company culture. We should map opportunities across all departments, identify quick wins, and ensure our AI strategy resonates with our organizational values.'
+        };
+        
+        // Reorder choices: Amira, James, Elena
+        const reorderedChoices = [];
+        const order = ['amira', 'james', 'elena'];
+        
+        order.forEach(id => {
+            const choice = choices.find(c => c.id === id);
+            if (choice) {
+                reorderedChoices.push(choice);
+            }
+        });
+        
+        reorderedChoices.forEach((choice, index) => {
+            const columnDiv = document.createElement('div');
+            columnDiv.className = 'col-md-4 col-sm-12';
             
             const details = choiceDetails[choice.id] || { enablers: [], use_cases: [], description: choice.description };
             
@@ -1004,47 +1084,58 @@ class GameController {
             if (details.enablers && details.enablers.length > 0) {
                 contentHtml = `
                     <div class="choice-enablers">
+                        <h5><i class="fas fa-cogs me-2"></i>Enablers Unlocked:</h5>
                         ${details.enablers.map(enabler => `
                             <div class="choice-enabler">
                                 <div class="enabler-icon ${enabler.category}">
                                     <i class="${enabler.icon}"></i>
-                                </div>
+                        </div>
                                 <div class="enabler-label">${enabler.label}</div>
-                            </div>
+                                    </div>
                         `).join('')}
                     </div>
                 `;
             } else if (details.use_cases && details.use_cases.length > 0) {
                 contentHtml = `
                     <div class="choice-use-cases">
+                        <h5><i class="fas fa-lightbulb me-2"></i>Use Cases Available:</h5>
                         ${details.use_cases.map(useCase => `
                             <div class="choice-use-case" data-use-case-id="${useCase.id}">
                                 <div class="use-case-icon">
                                     <i class="${useCase.icon}"></i>
                                 </div>
                                 <div class="use-case-label">${useCase.label}</div>
-                            </div>
-                        `).join('')}
-                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
                 `;
             }
             
-            accordionItem.innerHTML = `
-                <div class="accordion-header" onclick="gameController.toggleAccordion('${choice.id}')">
-                    <h4 class="accordion-title">${choice.title}</h4>
-                    <i class="fas fa-chevron-down accordion-arrow"></i>
-                        </div>
-                <div class="accordion-content">
-                    <div class="accordion-details">
-                        ${contentHtml}
+            // Define custom titles for each choice
+            const customTitles = {
+                'elena': '[Elena] Map where AI creates the most value and align with company culture',
+                'james': '[James] Build strong foundations: secure data, tools, and architecture first',
+                'amira': '[Amira] Act fast : democratize AI, let teams experiment immediately'
+            };
+            
+            const displayTitle = customTitles[choice.id] || choice.title;
+            const displayDescription = customDescriptions[choice.id] || choice.description;
+            
+            columnDiv.innerHTML = `
+                <div class="choice-column" data-choice-id="${choice.id}" onclick="gameController.selectChoice('${choice.id}')">
+                    <div class="choice-header">
+                        <h4 class="choice-title">${displayTitle}</h4>
+                    </div>
+                    <div class="choice-content">
                         <div class="choice-description">
-                            ${choice.description}
+                            ${displayDescription}
                         </div>
+                        ${contentHtml}
                     </div>
                 </div>
             `;
             
-            container.appendChild(accordionItem);
+            container.appendChild(columnDiv);
         });
 
         // Tooltips are now created directly in HTML
@@ -1128,18 +1219,16 @@ class GameController {
         });
     }
 
-    toggleAccordion(choiceId) {
-        const accordionItem = document.querySelector(`[data-choice-id="${choiceId}"]`);
-        const isExpanded = accordionItem.classList.contains('expanded');
-        
-        // Close all accordions
-        document.querySelectorAll('.accordion-choice').forEach(item => {
-            item.classList.remove('expanded');
+    selectChoice(choiceId) {
+        // Remove selection from all columns
+        document.querySelectorAll('.choice-column').forEach(column => {
+            column.classList.remove('selected');
         });
         
-        // Open clicked accordion if it wasn't expanded
-        if (!isExpanded) {
-            accordionItem.classList.add('expanded');
+        // Add selection to clicked column
+        const selectedColumn = document.querySelector(`[data-choice-id="${choiceId}"]`);
+        if (selectedColumn) {
+            selectedColumn.classList.add('selected');
             // Pré-sélectionner automatiquement cette option
             this.selectPhase1Choice(choiceId);
         }
@@ -1149,7 +1238,7 @@ class GameController {
         console.log('Phase 1 choice selected:', choiceId);
         
         // Update visual selection
-        document.querySelectorAll('.accordion-choice').forEach(item => {
+        document.querySelectorAll('.choice-column').forEach(item => {
             item.classList.remove('selected');
         });
         
@@ -2565,7 +2654,7 @@ class GameController {
                 { id: "data_strategy", title: "Data Strategy", description: "Stratégie de données", icon: "fas fa-database" }
             ],
             "policies_governance": [
-                { id: "strategic_vision_mapping", title: "Strategic Vision Mapping", description: "Cartographie de la vision stratégique", icon: "fas fa-brain" },
+                { id: "strategic_vision_mapping", title: "Strategic Vision Mapping", description: "Cartographie de la vision stratégique", icon: "fas fa-space-shuttle" },
                 { id: "hr_function_diagnostic", title: "HR Function Diagnostic", description: "Diagnostic des fonctions RH", icon: "fas fa-search" },
                 { id: "sentiment_detection", title: "Sentiment Detection", description: "Détection de sentiment", icon: "fas fa-heart" },
                 { id: "ethical_framework", title: "Ethical Framework", description: "Cadre éthique", icon: "fas fa-balance-scale" },
@@ -3310,17 +3399,12 @@ function initializeHarnessingVideo() {
 
 // Intro Video Management
 function initializeIntroVideo() {
-    const introVideoElement = document.getElementById('intro-video');
+    const introVideoElement = document.getElementById('presentation-video');
     if (introVideoElement) {
-        // Arrêter toutes les autres vidéos avant de démarrer celle-ci
+        // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.stopAllVideos();
+            window.gameController.playVideo('presentation-video');
         }
-        
-        // Démarrer la vidéo automatiquement
-        introVideoElement.play().catch(function(error) {
-            console.log('Intro video autoplay failed:', error);
-        });
         
         // Ajouter un événement pour montrer le bouton "Start Game" quand la vidéo se termine
         introVideoElement.addEventListener('ended', function() {
@@ -3334,126 +3418,89 @@ function initializeIntroVideo() {
 function initializePhase1Video() {
     const mot1VideoElement = document.getElementById('phase1-video');
     if (mot1VideoElement) {
-        // Arrêter toutes les autres vidéos avant de démarrer celle-ci
+        // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.stopAllVideos();
+            window.gameController.playVideoWithSound('phase1-video');
         }
-        
-        // Démarrer la vidéo automatiquement
-        mot1VideoElement.play().catch(function(error) {
-            console.log('MOT1 video autoplay failed:', error);
-        });
     }
 }
 
 function initializePhase2Video() {
     const phase2VideoElement = document.getElementById('phase2-video');
     if (phase2VideoElement) {
-        // Arrêter toutes les autres vidéos avant de démarrer celle-ci
+        // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.stopAllVideos();
+            window.gameController.playVideoWithSound('phase2-video');
         }
-        
-        // Démarrer la vidéo automatiquement
-        phase2VideoElement.play().catch(function(error) {
-            console.log('Phase2 video autoplay failed:', error);
-        });
     }
 }
 
 function initializePhase3Video() {
     const phase3VideoElement = document.getElementById('phase3-video');
     if (phase3VideoElement) {
-        // Arrêter toutes les autres vidéos avant de démarrer celle-ci
+        // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.stopAllVideos();
+            window.gameController.playVideoWithSound('phase3-video');
         }
-        
-        // Démarrer la vidéo automatiquement
-        phase3VideoElement.play().catch(function(error) {
-            console.log('Phase3 video autoplay failed:', error);
-        });
     }
 }
 
 function initializePhase4Video() {
     const phase4VideoElement = document.getElementById('phase4-video');
     if (phase4VideoElement) {
-        // Arrêter toutes les autres vidéos avant de démarrer celle-ci
+        // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.stopAllVideos();
+            window.gameController.playVideoWithSound('phase4-video');
         }
-        
-        // Démarrer la vidéo automatiquement
-        phase4VideoElement.play().catch(function(error) {
-            console.log('Phase4 video autoplay failed:', error);
-        });
     }
 }
 
 function initializePhase5_1Video() {
     const phase5_1VideoElement = document.getElementById('phase5-1-video');
     if (phase5_1VideoElement) {
-        // Arrêter toutes les autres vidéos avant de démarrer celle-ci
+        // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.stopAllVideos();
+            window.gameController.playVideoWithSound('phase5-1-video');
         }
-        
-        // Démarrer la vidéo automatiquement
-        phase5_1VideoElement.play().catch(function(error) {
-            console.log('Phase5-1 video autoplay failed:', error);
-        });
     }
 }
 
 function initializePhase5_2Video() {
     const phase5_2VideoElement = document.getElementById('phase5-2-video');
     if (phase5_2VideoElement) {
-        // Arrêter toutes les autres vidéos avant de démarrer celle-ci
+        // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.stopAllVideos();
+            window.gameController.playVideoWithSound('phase5-2-video');
         }
-        
-        // Démarrer la vidéo automatiquement
-        phase5_2VideoElement.play().catch(function(error) {
-            console.log('Phase5-2 video autoplay failed:', error);
-        });
     }
 }
 
 function initializeRecapVideo() {
     const recapVideoElement = document.getElementById('recap-video');
     if (recapVideoElement) {
-        // Arrêter toutes les autres vidéos avant de démarrer celle-ci
+        // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.stopAllVideos();
+            window.gameController.playVideoWithSound('recap-video');
         }
-        
-        // Démarrer la vidéo automatiquement
-        recapVideoElement.play().catch(function(error) {
-            console.log('Recap video autoplay failed:', error);
-        });
     }
 }
 
 function initializeRecapVideoResults() {
     const recapVideoElement = document.getElementById('recap-video-results');
     if (recapVideoElement) {
-        // Arrêter toutes les autres vidéos avant de démarrer celle-ci
+        // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.stopAllVideos();
+            window.gameController.playVideoWithSound('recap-video-results');
         }
-        
-        // Démarrer la vidéo automatiquement
-        recapVideoElement.play().catch(function(error) {
-            console.log('Recap video results autoplay failed:', error);
-        });
     }
 }
 
 // Initialize game controller
 const gameController = new GameController();
 window.gameController = gameController;
+
+// Désactiver l'autoplay de toutes les vidéos au chargement
+gameController.disableAllVideoAutoplay();
 
 // Global function for MOT2 choice selection
 function selectMOT2Choice(choiceId) {
