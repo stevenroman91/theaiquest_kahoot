@@ -104,6 +104,13 @@ class GameController {
     }
 
     initializeEventListeners() {
+        // Vérifier si c'est un hard refresh et ajouter reset=1
+        if (performance.navigation.type === 1) { // Hard refresh
+            const url = new URL(window.location);
+            url.searchParams.set('reset', '1');
+            window.history.replaceState({}, '', url);
+        }
+        
         // Bypass login: start immediately
         const loginSection = document.getElementById('login-section');
         if (loginSection) loginSection.style.display = 'none';
@@ -440,13 +447,13 @@ class GameController {
 
         try {
             // Directly start game (guest session is created server-side)
-            const startResponse = await fetch('/api/start_game', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                credentials: 'include'
-            });
+                const startResponse = await fetch('/api/start_game', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include'
+                });
 
                 const startData = await startResponse.json();
                 console.log('🎮 Start game response:', startData);
@@ -480,9 +487,11 @@ class GameController {
 
     showSection(sectionId) {
         console.log('=== showSection called with:', sectionId, '===');
-        // Hide all sections
+        // Hide all sections except use-cases-section
         document.querySelectorAll('[id$="-section"]').forEach(section => {
+            if (section.id !== 'use-cases-section') {
             section.style.display = 'none';
+            }
         });
         
         // Show target section
@@ -997,14 +1006,14 @@ class GameController {
         const choiceDetails = {
             'elena': {
                 enablers: [
-                    { id: 'ai_productivity_opportunities', icon: 'fas fa-chart-line', label: 'AI Productivity Opportunities', category: 'transformation_change' },
-                    { id: 'ai_landscape_scan', icon: 'fas fa-search', label: 'AI Landscape Scan', category: 'technology_partnerships' }
+                    { id: 'ai_value_opportunities', icon: 'fas fa-chart-line', label: 'AI Value Opportunities', category: 'people' },
+                    { id: 'ai_benchmark_in_gaming', icon: 'fas fa-search', label: 'AI Benchmark in Gaming', category: 'technology' }
                 ]
             },
             'james': {
                 enablers: [
-                    { id: 'strategic_tech_alliances', icon: 'fas fa-handshake', label: 'Strategic Tech Alliances', category: 'technology_partnerships' },
-                    { id: 'vendor_value_steering', icon: 'fas fa-balance-scale', label: 'Vendor Value Steering', category: 'technology_partnerships' }
+                    { id: 'ai_tech_strategic_partnership', icon: 'fas fa-handshake', label: 'AI-tech Strategic Partnership', category: 'technology' },
+                    { id: 'bulk_data_transfert', icon: 'fas fa-balance-scale', label: 'Bulk Data Transfert', category: 'technology' }
                 ]
             },
             'amira': {
@@ -1688,45 +1697,48 @@ class GameController {
     renderMOT3Choices(choices) {
         const container = document.getElementById('phase3-choices');
         container.innerHTML = '';
+        
+        // Remove grid class - keep original category structure
+        container.className = '';
 
         // Define category metadata
         const categoryMetadata = {
-            'transformation_change': {
-                title: 'Transformation & Change',
+            'people': {
+                title: 'People',
                 icon: 'fas fa-users',
-                class: 'transformation-change'
+                class: 'people'
             },
-            'technology_partnerships': {
-                title: 'Technology & Partnerships',
+            'technology': {
+                title: 'Technologie',
                 icon: 'fas fa-handshake',
-                class: 'technology-partnerships'
+                class: 'technology'
             },
-            'policies_governance': {
-                title: 'Policies & Governance',
+            'gover': {
+                title: 'Governance',
                 icon: 'fas fa-shield-alt',
-                class: 'policies-governance'
+                class: 'gover'
             }
         };
 
         // Define specific icons for each choice
         const choiceIcons = {
-            // Technology & Partnerships
+            // Technologie
             'ai_data_foundations': 'fas fa-database',
             'model_automation_framework': 'fas fa-robot',
             'data_readiness_review': 'fas fa-clipboard-check',
             
-            // Transformation & Change
+            // People
             'ai_leadership_program': 'fas fa-graduation-cap',
             'hands_on_ai_bootcamp': 'fas fa-laptop-code',
             'ai_co_creation_labs': 'fas fa-users',
             
-            // Policies & Governance
+            // Gover
             'responsible_ai_framework': 'fas fa-shield-alt',
             'ai_governance_roadmap': 'fas fa-route',
             'ai_governance_board': 'fas fa-gavel'
         };
 
-        // Create matrix structure
+        // Create matrix structure - Original category columns
         Object.entries(choices).forEach(([category, categoryChoices]) => {
             const categoryDiv = document.createElement('div');
             categoryDiv.className = 'matrix-category';
@@ -1740,7 +1752,7 @@ class GameController {
                     ${categoryChoices.map(choice => `
                     <div class="matrix-choice" data-choice-id="${choice.id}" data-category="${category}" onclick="gameController.selectMOT3Choice('${choice.id}', '${category}')">
                         <div class="choice-header">
-                            <div style="background-color: ${category === 'transformation_change' ? '#eab308' : category === 'technology_partnerships' ? '#8b5cf6' : '#3b82f6'}; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                            <div style="background-color: ${category === 'people' ? '#eab308' : category === 'technology' ? '#8b5cf6' : '#3b82f6'}; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
                                 <i class="${choiceIcons[choice.id] || 'fas fa-cog'}" style="color: white; font-size: 1rem;"></i>
                                     </div>
                         <div class="choice-title">${choice.title}</div>
@@ -1901,27 +1913,30 @@ class GameController {
         const container = document.getElementById('phase4-choices');
         container.innerHTML = '';
 
+        // Add grid class for uniform sizing (3x3 grid)
+        container.className = 'matrix-choices-grid';
+
         // Define category colors (consistent with dashboard)
         const categoryColors = {
-            'technology_partnerships': '#8b5cf6', // Purple
-            'policies_governance': '#3b82f6', // Blue
-            'transformation_change': '#eab308' // Yellow
+            'technology': '#8b5cf6', // Purple
+            'gover': '#3b82f6', // Blue
+            'people': '#eab308' // Yellow
         };
 
         // Map enabler IDs to categories
         const enablerCategories = {
-            'reusable_api_patterns': 'technology_partnerships',
-            'industrial_data_pipelines': 'technology_partnerships',
-            'privacy_by_design_data': 'technology_partnerships',
-            'talent_mobility_program': 'transformation_change',
-            'business_ai_champions': 'transformation_change',
-            'ai_storytelling_communication': 'transformation_change',
-            'adoption_playbook': 'transformation_change',
-            'clear_ownership_accountability': 'policies_governance',
-            'local_ai_risk_management': 'policies_governance'
+            'reusable_api_patterns': 'technology',
+            'industrial_data_pipelines': 'technology',
+            'privacy_by_design_data': 'technology',
+            'talent_mobility_program': 'people',
+            'business_ai_champions': 'people',
+            'ai_storytelling_communication': 'people',
+            'adoption_playbook': 'people',
+            'clear_ownership_accountability': 'gover',
+            'local_ai_risk_management': 'gover'
         };
 
-        // Create simple grid directly (no grouping by category)
+        // Create simple grid directly (3x3 matrix)
         choices.forEach(choice => {
             const choiceDiv = document.createElement('div');
             choiceDiv.className = 'matrix-choice';
@@ -1929,22 +1944,21 @@ class GameController {
             choiceDiv.dataset.cost = choice.cost;
             choiceDiv.onclick = () => gameController.selectMOT4Choice(choice.id, choice.cost);
             
-            const category = enablerCategories[choice.id] || 'technology_partnerships';
+            const category = enablerCategories[choice.id] || 'technology';
             const categoryColor = categoryColors[category];
             const specificIcon = this.getEnablerIcon(choice.id);
             
-            // Convert underscores to hyphens for CSS classes (like Step 3)
-            const categoryClass = category.replace(/_/g, '-');
-            console.log(`DEBUG Step 4: choice.id=${choice.id}, category=${category}, categoryClass=${categoryClass}, categoryColor=${categoryColor}`);
-            
             choiceDiv.innerHTML = `
-                <div style="background-color: ${categoryColor}; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
-                    <i class="${specificIcon}" style="color: white; font-size: 1rem;"></i>
+                <div class="choice-header">
+                    <div style="background-color: ${categoryColor}; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                        <i class="${specificIcon}" style="color: white; font-size: 1rem;"></i>
                         </div>
                 <div class="choice-title">${choice.title}</div>
+                </div>
                 <div class="choice-description">${choice.description}</div>
-                <div class="choice-cost">${choice.cost}</div>
+                <div class="choice-cost">${choice.cost} points</div>
             `;
+            
             container.appendChild(choiceDiv);
         });
 
@@ -1977,9 +1991,9 @@ class GameController {
 
     getCategoryTitle(category) {
         const categoryTitles = {
-            'technology_partnerships': 'Technology & Partnerships',
-            'policies_governance': 'Policies & Governance',
-            'transformation_change': 'Transformation & Change'
+            'technology': 'Technologie',
+            'gover': 'Governance',
+            'people': 'People'
         };
         return categoryTitles[category] || category;
     }
@@ -2174,21 +2188,21 @@ class GameController {
         const choiceDetails = {
             'ai_for_all': {
                 enablers: [
-                    { id: 'trusted_partner_ecosystem', icon: 'fas fa-handshake', label: 'Trusted Partner Ecosystem', category: 'technology_partnerships' },
-                    { id: 'enterprise_ai_service_layer', icon: 'fas fa-layer-group', label: 'Enterprise AI service layer', category: 'technology_partnerships' },
-                    { id: 'ai_collaboration_hub', icon: 'fas fa-project-diagram', label: 'AI Collaboration Hub', category: 'transformation_change' }
+                    { id: 'trusted_partner_ecosystem', icon: 'fas fa-handshake', label: 'Trusted Partner Ecosystem', category: 'technology' },
+                    { id: 'enterprise_ai_service_layer', icon: 'fas fa-layer-group', label: 'Enterprise AI service layer', category: 'technology' },
+                    { id: 'ai_collaboration_hub', icon: 'fas fa-project-diagram', label: 'AI Collaboration Hub', category: 'technology' }
                 ]
             },
             'continuous_capability_building': {
                 enablers: [
-                    { id: 'group_responsible_ai_awareness', icon: 'fas fa-shield-alt', label: 'Group Responsible AI awareness', category: 'policies_governance' },
-                    { id: 'early_career_pipeline_expert_retention', icon: 'fas fa-graduation-cap', label: 'Early‑career pipeline & expert retention', category: 'transformation_change' }
+                    { id: 'group_responsible_ai_awareness', icon: 'fas fa-shield-alt', label: 'Group Responsible AI awareness', category: 'gover' },
+                    { id: 'early_career_pipeline_expert_retention', icon: 'fas fa-graduation-cap', label: 'Early‑career pipeline & expert retention', category: 'people' }
                 ]
             },
             'full_speed_on_people': {
                 enablers: [
-                    { id: 'value_driven_governance', icon: 'fas fa-chart-line', label: 'Value-Driven Governance', category: 'transformation_change' },
-                    { id: 'data_ai_academy', icon: 'fas fa-university', label: 'Data & AI Academy', category: 'transformation_change' }
+                    { id: 'value_driven_governance', icon: 'fas fa-chart-line', label: 'Value-Driven Governance', category: 'gover' },
+                    { id: 'data_ai_academy', icon: 'fas fa-university', label: 'Data & AI Academy', category: 'people' }
                 ]
             }
         };
@@ -2546,13 +2560,28 @@ class GameController {
                     this.updatePedagogicalCategories(dashboardData.pedagogical_data);
                     
                     // Mettre à jour les Use Cases
+                    console.log('🔍 CHECKING USE CASES DATA...');
+                    console.log('dashboardData:', dashboardData);
+                    console.log('dashboardData.use_cases_data:', dashboardData.use_cases_data);
+                    
                     if (dashboardData.use_cases_data) {
+                        console.log('✅ USE CASES DATA FOUND!');
                         console.log('use_cases_data:', dashboardData.use_cases_data);
+                        console.log('use_cases_data keys:', Object.keys(dashboardData.use_cases_data));
                         this.updateUseCases(dashboardData.use_cases_data);
+                    } else {
+                        console.log('❌ NO USE CASES DATA FOUND!');
+                        console.log('dashboardData keys:', Object.keys(dashboardData));
                     }
             
             // Mettre à jour le message d'impact
             document.getElementById('impact-message').innerHTML = `<p>${dashboardData.impact_message}</p>`;
+            
+            // S'assurer que la section Use Cases est visible
+            const useCasesSection = document.getElementById('use-cases-section');
+            if (useCasesSection) {
+                useCasesSection.style.display = 'block';
+            }
             
             // Afficher le dashboard
             const modal = new bootstrap.Modal(document.getElementById('executiveDashboardModal'));
@@ -2605,7 +2634,7 @@ class GameController {
         
         // Définir tous les ENABLERS possibles avec leurs icônes
         const allEnablersByCategory = {
-            "technology_partnerships": [
+            "technology": [
                 { id: "genai_platform_partnership", title: "GenAI Platform Partnership", description: "Partenariat avec une plateforme GenAI", icon: "fas fa-handshake" },
                 { id: "technical_foundation_setup", title: "Technical Foundation Setup", description: "Mise en place des fondations techniques", icon: "fas fa-cogs" },
                 { id: "candidate_matching", title: "Candidate Matching", description: "Correspondance candidats-posts", icon: "fas fa-user-check" },
@@ -2617,7 +2646,7 @@ class GameController {
                 { id: "cloud_migration", title: "Cloud Migration", description: "Migration vers le cloud", icon: "fas fa-cloud-upload-alt" },
                 { id: "data_strategy", title: "Data Strategy", description: "Stratégie de données", icon: "fas fa-database" }
             ],
-            "policies_governance": [
+            "gover": [
                 { id: "strategic_vision_mapping", title: "Strategic Vision Mapping", description: "Cartographie de la vision stratégique", icon: "fas fa-space-shuttle" },
                 { id: "hr_function_diagnostic", title: "HR Function Diagnostic", description: "Diagnostic des fonctions RH", icon: "fas fa-search" },
                 { id: "sentiment_detection", title: "Sentiment Detection", description: "Détection de sentiment", icon: "fas fa-heart" },
@@ -2628,7 +2657,7 @@ class GameController {
                 { id: "ai_ethics_charter", title: "AI Ethics Charter", description: "Charte éthique IA", icon: "fas fa-scroll" },
                 { id: "leadership_communication", title: "Leadership Communication", description: "Communication du leadership", icon: "fas fa-bullhorn" }
             ],
-            "transformation_change": [
+            "people": [
                 { id: "rapid_deployment", title: "Rapid Deployment", description: "Déploiement rapide", icon: "fas fa-rocket" },
                 { id: "bottom_up_innovation", title: "Bottom-up Innovation", description: "Innovation bottom-up", icon: "fas fa-lightbulb" },
                 { id: "personalized_training", title: "Personalized Training", description: "Formation personnalisée", icon: "fas fa-graduation-cap" },
@@ -2652,9 +2681,9 @@ class GameController {
         };
         
         const categoryTitles = {
-            "technology_partnerships": "Technology & Partnerships",
-            "transformation_change": "Transformation & Change",
-            "policies_governance": "Policies & Governance"
+            "technology": "Technologie",
+            "people": "People",
+            "gover": "Governance"
         };
         
         // Créer une ligne pour chaque catégorie
@@ -2668,8 +2697,8 @@ class GameController {
             categoryTitleDiv.textContent = categoryTitle;
             categoryRow.appendChild(categoryTitleDiv);
             
-            // Colonnes pour chaque phase (seulement celles complétées, sauf Step 2 qui n'a pas d'enablers)
-            const phases = ['phase1', 'phase3', 'phase4', 'phase5']; // Exclure phase2 car elle n'a pas d'enablers
+            // Colonnes pour chaque phase (toutes les phases avec enablers, masquées si non complétées)
+            const phases = ['phase1', 'phase3', 'phase4', 'phase5'];
             phases.forEach((phaseKey, index) => {
                 const phaseNumber = phaseKey === 'phase1' ? 1 : (phaseKey === 'phase3' ? 3 : (phaseKey === 'phase4' ? 4 : 5));
                 const phaseColumn = document.createElement('div');
@@ -2690,13 +2719,17 @@ class GameController {
                     // Utiliser l'icône fournie par l'API (cohérence garantie)
                     const iconClass = enabler.icon || 'fas fa-question';
                     
-                    enablerIcon.innerHTML = `<i class="${iconClass}"></i>`;
+                    enablerIcon.innerHTML = `
+                        <div class="enabler-icon-container">
+                            <i class="${iconClass}"></i>
+                        </div>
+                        <div class="enabler-title">${enabler.title}</div>
+                    `;
                     
-                    // Ajouter le tooltip
+                    // Ajouter le tooltip avec seulement la description
                     const tooltip = document.createElement('div');
                     tooltip.className = 'pedagogical-enabler-tooltip';
                     tooltip.innerHTML = `
-                        <div class="pedagogical-tooltip-title">${enabler.title}</div>
                         <div class="pedagogical-tooltip-description">${enabler.description}</div>
                     `;
                     enablerIcon.appendChild(tooltip);
@@ -2712,25 +2745,29 @@ class GameController {
     }
     
     updateUseCases(useCasesData) {
-        console.log('=== updateUseCases called ===');
+        console.log('🎯 updateUseCases CALLED!');
         console.log('useCasesData:', useCasesData);
         
         // Utiliser la section Use Cases existante dans le HTML
         const useCasesContainer = document.getElementById('use-cases-section');
         if (!useCasesContainer) {
-            console.error('Could not find use-cases-section in HTML');
+            console.error('❌ Could not find use-cases-section in HTML');
             return;
         }
         
-        // Toujours afficher la section Use Cases
-        useCasesContainer.style.display = 'block';
-        console.log('Use Cases section displayed');
+        console.log('✅ Use Cases section found:', useCasesContainer);
         
         const useCasesContent = document.getElementById('use-cases-content');
+        if (!useCasesContent) {
+            console.error('❌ Could not find use-cases-content in HTML');
+            return;
+        }
+        console.log('✅ Use Cases content found:', useCasesContent);
+        
         useCasesContent.innerHTML = '';
         
         // Traiter chaque phase avec des Use Cases (Step 2 en premier, puis Step 1)
-        console.log('Processing phases:', Object.keys(useCasesData));
+        console.log('📋 Processing phases:', Object.keys(useCasesData));
         
         // Trier les phases : phase2 en premier, puis phase1
         const sortedPhases = Object.entries(useCasesData).sort(([a], [b]) => {

@@ -10,7 +10,7 @@ from enum import Enum
 from typing import Dict, List, Optional, Tuple
 from dataclasses import dataclass, field
 from user_manager import user_manager
-from template_engine_complete import get_template
+from game_content_manager import content_manager as template
 
 # Configuration du logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -55,9 +55,9 @@ class GamePath:
     mot_scores: Dict[str, int] = field(default_factory=dict)
     unlocked_enablers: List[str] = field(default_factory=list)  # ENABLERS débloqués
     unlocked_enablers_by_category: Dict[str, List[str]] = field(default_factory=lambda: {
-        "technology_partnerships": [],
-        "policies_governance": [],
-        "transformation_change": []
+        "technology": [],
+        "gover": [],
+        "people": []
     })
     # Nouveaux champs pour suivre les ENABLERS par phase
     enablers_by_phase: Dict[str, List[str]] = field(default_factory=lambda: {
@@ -80,14 +80,13 @@ class AIAccelerationGame:
             mot4_choices=[],
             mot5_choice=""
         )
+        self.template = template
         self.game_data = self._initialize_game_data()
         self.completed_paths = []
-        self.template = get_template()
         
     def _initialize_game_data(self) -> Dict:
         """Initialise toutes les données du jeu depuis le template"""
-        from template_engine_complete import get_template
-        template = get_template()
+        template = self.template
 
         # Phase 1 choices from template
         phase1_choices = {}
@@ -140,6 +139,7 @@ class AIAccelerationGame:
                 title=template.get_choice_title("phase4", choice_id),
                 description=template.get_choice_description("phase4", choice_id),
                 category=self._get_choice_category(choice_id),
+                unlocks_enablers=enablers,  # Ajouter unlocks_enablers comme Step 3
                 enablers_1_star=enablers,
                 enablers_2_stars=enablers,
                 enablers_3_stars=enablers
@@ -148,15 +148,15 @@ class AIAccelerationGame:
         # Phase 5 choices from template
         phase5_choices = {}
         for choice_id, choice_data in template.get_phase_choices("phase5").items():
-            enablers = template.get_choice_enablers("phase5", choice_id)
+            # Pour Step 5, utiliser le nouveau système avec le champ 'enablers'
+            enablers = choice_data.get("enablers", [])
+            
             phase5_choices[choice_id] = Choice(
                 id=choice_id,
                 title=template.get_choice_title("phase5", choice_id),
                 description=template.get_choice_description("phase5", choice_id),
                 category=self._get_choice_category(choice_id),
-                enablers_1_star=enablers,
-                enablers_2_stars=enablers,
-                enablers_3_stars=enablers
+                unlocks_enablers=enablers  # Utiliser unlocks_enablers pour Step 5
             )
 
         return {
@@ -183,30 +183,30 @@ class AIAccelerationGame:
 
         # Phase 3 mappings
         elif choice_id in ["hr_ai_training", "hr_role_redefinition", "cultural_change"]:
-            return "transformation_change"
+            return "people"
         elif choice_id in ["system_integration", "tech_partnerships", "cloud_infrastructure"]:
-            return "technology_partnerships"
+            return "technology"
         elif choice_id in ["ai_ethics_charter", "data_governance", "performance_metrics"]:
-            return "policies_governance"
+            return "gover"
 
         # Phase 4 mappings
         elif choice_id in ["apis_hr_systems", "data_pipeline_automation", "data_strategy"]:
-            return "technology_partnerships"
+            return "technology"
         elif choice_id in ["ethics_oversight", "risk_management", "leadership_communication", "business_alignment"]:
-            return "policies_governance"
+            return "gover"
         elif choice_id in ["talent_retention", "change_adoption"]:
-            return "transformation_change"
+            return "people"
 
         # Phase 5 mappings
         elif choice_id == "genai_for_all":
-            return "transformation_change"
+            return "people"
         elif choice_id == "capability_building":
-            return "policies_governance"
+            return "gover"
         elif choice_id == "people_speed":
-            return "technology_partnerships"
+            return "technology"
 
         # Default fallback
-        return "transformation_change"
+        return "people"
 
 
     def login(self, username: str, password: str) -> Tuple[bool, str, Optional[Dict]]:
@@ -342,13 +342,13 @@ class AIAccelerationGame:
         """Retourne les choix disponibles pour MOT3 par catégorie"""
         # Organiser les choix par catégorie selon les nouveaux enablers
         choices_by_category = {
-            "technology_partnerships": [],
-            "transformation_change": [],
-            "policies_governance": []
+            "technology": [],
+            "people": [],
+            "gover": []
         }
 
         # Récupérer tous les choix de Phase 3 depuis le template
-        template = get_template()
+        template = self.template
         phase3_choices = template.get_phase_choices("phase3")
 
         for choice_id, choice_data in phase3_choices.items():
@@ -371,10 +371,31 @@ class AIAccelerationGame:
                     choices_by_category[enabler_category].append(choice)
 
         return choices_by_category
+
+    def get_mot4_choices(self) -> List[Choice]:
+        """Retourne les choix disponibles pour MOT4"""
+        choices = []
+        template = self.template
+        phase4_choices = template.get_phase_choices('phase4')
+
+        for choice_id, choice_data in phase4_choices.items():
+            # Récupérer les enablers de ce choix
+            enablers = template.get_choice_enablers("phase4", choice_id)
+            if enablers:
+                choice = Choice(
+                    id=choice_id,
+                    title=choice_data['title'],
+                    description=choice_data['description'],
+                    unlocks_enablers=enablers,  # Utiliser unlocks_enablers comme Step 3
+                    cost=choice_data.get('cost', 5)
+                )
+                choices.append(choice)
+
+        return choices
     
     def make_mot3_choices(self, choices: Dict[str, str]) -> bool:
         """Effectue les choix MOT3 (1 par catégorie)"""
-        required_categories = ["technology_partnerships", "transformation_change", "policies_governance"]
+        required_categories = ["technology", "people", "gover"]
         
         if set(choices.keys()) != set(required_categories):
             return False
@@ -396,24 +417,6 @@ class AIAccelerationGame:
 
         return True
     
-    def get_mot4_choices(self) -> List[Choice]:
-        """Retourne les choix disponibles pour MOT4"""
-        choices = []
-
-        # Récupérer les choix depuis le template
-        phase4_choices = self.template.get_phase_choices('phase4')
-
-        for choice_id, choice_data in phase4_choices.items():
-            choice = Choice(
-                id=choice_id,
-                title=choice_data['title'],
-                description=choice_data['description'],
-                unlocks_enablers=choice_data.get('enablers', []),
-                cost=choice_data.get('cost', 5)  # Coût par défaut de 5 points
-            )
-            choices.append(choice)
-
-        return choices
     
     def make_mot4_choices(self, enabler_ids: List[str]) -> bool:
         """Effectue les choix MOT4 (budget entre 1 et 30 points)"""
@@ -605,9 +608,9 @@ class AIAccelerationGame:
         
         # Réinitialiser complètement les enablers par catégorie
         enablers_by_category = {
-            "technology_partnerships": [],
-            "policies_governance": [],
-            "transformation_change": []
+            "technology": [],
+            "gover": [],
+            "people": []
         }
 
         # Réinitialiser complètement les enablers par phase
@@ -631,7 +634,7 @@ class AIAccelerationGame:
             # Special handling for Amira (use cases instead of enablers)
             if self.current_path.mot1_choice == "amira":
                 # Get use cases from template
-                template = get_template()
+                template = self.template
                 use_cases = template.get_choice_use_cases("phase1", "amira")
                 logger.info(f"Phase 1 DEBUG: Amira choice, use_cases={use_cases}")
                 # Store use cases instead of enablers
@@ -726,26 +729,24 @@ class AIAccelerationGame:
         print(f"DEBUG _calculate_enablers Phase 4: Final phase4_enablers = {phase4_enablers}")
         enablers_by_phase["phase4"] = list(set(phase4_enablers))
 
-        # Phase 5 - HR Deployment choice
-        logger.info(f"Phase 5 DEBUG: mot5_choice={self.current_path.mot5_choice}")
+        # Phase 5 - HR Deployment choice (même logique que Step 1)
         if self.current_path.mot5_choice:
+            choice = self.game_data["mot5_hr_scaleup"][self.current_path.mot5_choice]
             phase5_score = self.calculate_mot_score(5)
-            phase_choices = self.template.get_phase_choices('phase5')
-            choice_data = phase_choices.get(self.current_path.mot5_choice, {})
-            choice_enablers = choice_data.get('enablers', [])
             
-            logger.info(f"Phase 5: Choice '{self.current_path.mot5_choice}' unlocks {choice_enablers}")
-            
-            for enabler_id in choice_enablers:
-                enabler_category = self.template.get_enabler_category(enabler_id)
-                logger.info(f"Phase 5: Enabler '{enabler_id}' has category '{enabler_category}'")
-                
-                if enabler_id not in enablers_by_category[enabler_category]:
-                    enablers_by_category[enabler_category].append(enabler_id)
-                    logger.info(f"Phase 5: Added '{enabler_id}' to category '{enabler_category}'")
-            
-            logger.info(f"Phase 5: Final phase5_enablers = {choice_enablers}")
-            enablers_by_phase["phase5"] = choice_enablers
+            phase_enablers = self._get_enablers_for_score(choice, phase5_score)
+            logger.info(f"Phase 5 DEBUG: choice={self.current_path.mot5_choice}, score={phase5_score}, enablers={phase_enablers}")
+
+            if phase_enablers:
+                logger.info(f"Phase 5 DEBUG: adding enablers={phase_enablers}")
+                # Ajouter chaque enabler dans sa propre catégorie selon le template
+                for enabler in phase_enablers:
+                    enabler_category = self.template.get_enabler_category(enabler)
+                    logger.info(f"Phase 5 DEBUG: enabler '{enabler}' has category '{enabler_category}'")
+                    if enabler not in enablers_by_category[enabler_category]:
+                        enablers_by_category[enabler_category].append(enabler)
+                # Mettre à jour la phase 5
+                enablers_by_phase["phase5"] = phase_enablers
 
         # Stocker les enablers débloqués par catégorie (sans doublons)
         for category in enablers_by_category:
@@ -806,37 +807,37 @@ class AIAccelerationGame:
         """Retourne le mapping des choix vers leurs catégories"""
         return {
             # Phase 1 - HR Approaches
-            "amira": "transformation_change",      # Operational approach
-            "james": "technology_partnerships", # Technology-first approach
-            "elena": "transformation_change",    # Strategic approach
+            "amira": "people",      # Operational approach
+            "james": "technology", # Technology-first approach
+            "elena": "people",    # Strategic approach
 
             # Phase 2 - HR Solutions
-            "intelligent_recruitment": "technology_partnerships",
-            "virtual_hr_assistant": "transformation_change",
-            "training_optimization": "transformation_change",
-            "sentiment_analysis": "policies_governance",
-            "hr_automation": "transformation_change",
+            "intelligent_recruitment": "technology",
+            "virtual_hr_assistant": "people",
+            "training_optimization": "people",
+            "sentiment_analysis": "gover",
+            "hr_automation": "people",
 
             # Phase 4 - Scaling enablers
-            "reusable_api_patterns": "technology_partnerships",
-            "industrial_data_pipelines": "technology_partnerships", 
-            "privacy_by_design_data": "technology_partnerships",
-            "talent_mobility_program": "transformation_change",
-            "business_ai_champions": "transformation_change",
-            "ai_storytelling_communication": "transformation_change",
-            "adoption_playbook": "transformation_change",
-            "clear_ownership_accountability": "policies_governance",
-            "local_ai_risk_management": "policies_governance",
-            "internal_mobility": "transformation_change",
-            "data_collection_strategy": "technology_partnerships", # Corrected: data strategy is platform
-            "ceo_video_series": "policies_governance", # Corrected: CEO communication is policies
-            "change_management": "transformation_change",
-            "business_sponsors": "transformation_change",
+            "reusable_api_patterns": "technology",
+            "industrial_data_pipelines": "technology", 
+            "privacy_by_design_data": "technology",
+            "talent_mobility_program": "people",
+            "business_ai_champions": "people",
+            "ai_storytelling_communication": "people",
+            "adoption_playbook": "people",
+            "clear_ownership_accountability": "gover",
+            "local_ai_risk_management": "gover",
+            "internal_mobility": "people",
+            "data_collection_strategy": "technology", # Corrected: data strategy is platform
+            "ceo_video_series": "gover", # Corrected: CEO communication is policies
+            "change_management": "people",
+            "business_sponsors": "people",
 
             # Phase 5 - HR Capabilities
-            "genai_for_all": "transformation_change",
-            "capability_building": "policies_governance", # Corrected: capability building is policies
-            "people_speed": "technology_partnerships" # Corrected: people speed is platform
+            "genai_for_all": "people",
+            "capability_building": "gover", # Corrected: capability building is policies
+            "people_speed": "technology" # Corrected: people speed is platform
         }
     
     def get_results(self) -> Dict:
@@ -890,29 +891,29 @@ class AIAccelerationGame:
         """Retourne tous les ENABLERS possibles organisés par phase et par catégorie pour l'affichage pédagogique"""
         all_enablers = {
             "phase1": {
-                "technology_partnerships": ["technical_foundation_setup", "genai_platform_partnership"],
-                "policies_governance": ["strategic_vision_mapping", "hr_function_diagnostic"],
-                "transformation_change": ["rapid_deployment", "bottom_up_innovation"]
+                "technology": ["technical_foundation_setup", "genai_platform_partnership"],
+                "gover": ["strategic_vision_mapping", "hr_function_diagnostic"],
+                "people": ["rapid_deployment", "bottom_up_innovation"]
             },
             "phase2": {
-                "technology_partnerships": ["candidate_matching"],
-                "policies_governance": ["sentiment_detection"],
-                "transformation_change": ["employee_support", "personalized_training", "process_automation"]
+                "technology": ["candidate_matching"],
+                "gover": ["sentiment_detection"],
+                "people": ["employee_support", "personalized_training", "process_automation"]
             },
             "phase3": {
-                "technology_partnerships": ["vendor_relationships", "system_connectivity", "cloud_migration"],
-                "policies_governance": ["ethical_framework", "kpi_definition", "data_protection"],
-                "transformation_change": ["hr_ai_competencies", "role_evolution", "change_communication"]
+                "technology": ["vendor_relationships", "system_connectivity", "cloud_migration"],
+                "gover": ["ethical_framework", "kpi_definition", "data_protection"],
+                "people": ["hr_ai_competencies", "role_evolution", "change_communication"]
             },
             "phase4": {
-                "technology_partnerships": ["api_connectivity", "data_pipeline_automation", "data_strategy"],
-                "policies_governance": ["ethics_oversight", "risk_management", "leadership_communication"],
-                "transformation_change": ["talent_retention", "change_adoption", "business_alignment"]
+                "technology": ["api_connectivity", "data_pipeline_automation", "data_strategy"],
+                "gover": ["ethics_oversight", "risk_management", "leadership_communication"],
+                "people": ["talent_retention", "change_adoption", "business_alignment"]
             },
             "phase5": {
-                "technology_partnerships": [],
-                "policies_governance": ["value_based_governance", "leadership_communication", "long_term_roadmap"],
-                "transformation_change": ["organization_wide_ai", "rapid_deployment", "hr_ai_training_academy", "talent_recruitment", "genai_hub"]
+                "technology": [],
+                "gover": ["value_based_governance", "leadership_communication", "long_term_roadmap"],
+                "people": ["organization_wide_ai", "rapid_deployment", "hr_ai_training_academy", "talent_recruitment", "genai_hub"]
             }
         }
         return all_enablers

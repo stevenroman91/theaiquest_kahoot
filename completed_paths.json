@@ -7,86 +7,90 @@
       "talent_analytics_dashboard"
     ],
     "mot3_choices": {
-      "transformation_change": "ai_co_creation_labs",
-      "technology_partnerships": "ai_data_foundations",
-      "policies_governance": "ai_governance_board"
+      "technology": "ai_data_foundations",
+      "people": "hands_on_ai_bootcamp",
+      "gover": "ai_governance_board"
     },
     "mot4_choices": [
-      "industrial_data_pipelines",
+      "privacy_by_design_data",
+      "ai_storytelling_communication",
       "business_ai_champions",
-      "adoption_playbook",
-      "local_ai_risk_management"
+      "talent_mobility_program",
+      "adoption_playbook"
     ],
     "mot5_choice": "ai_for_all",
-    "total_score": 11,
-    "stars": 2,
+    "total_score": 8,
+    "stars": 1,
     "mot_scores": {
       "mot1": 2,
       "mot2": 2,
-      "mot3": 3,
-      "mot4": 3,
+      "mot3": 2,
+      "mot4": 1,
       "mot5": 1
     },
     "unlocked_enablers": [
-      "local_ai_risk_management",
-      "talent_analytics_dashboard",
-      "adoption_playbook",
-      "strategic_tech_alliances",
-      "ai_governance_board",
-      "vendor_value_steering",
       "enterprise_ai_service_layer",
+      "Smart Game Design Assistant",
+      "ai_governance_board",
+      "ai_tech_strategic_partnership",
+      "Talent Analytics Dashboard",
       "trusted_partner_ecosystem",
-      "ai_co_creation_labs",
-      "fraud_integrity_detection",
-      "ai_collaboration_hub",
       "business_ai_champions",
-      "smart_game_design_assistant",
+      "adoption_playbook",
+      "privacy_by_design_data",
+      "hands_on_ai_bootcamp",
+      "ai_storytelling_communication",
+      "ai_collaboration_hub",
+      "talent_mobility_program",
       "ai_data_foundations",
-      "industrial_data_pipelines"
+      "bulk_data_transfert",
+      "Fraud & Integrity Detection"
     ],
     "unlocked_enablers_by_category": {
-      "technology_partnerships": [
-        "strategic_tech_alliances",
-        "trusted_partner_ecosystem",
-        "vendor_value_steering",
+      "technology": [
         "enterprise_ai_service_layer",
-        "ai_data_foundations",
-        "industrial_data_pipelines"
-      ],
-      "policies_governance": [
-        "local_ai_risk_management",
-        "ai_governance_board"
-      ],
-      "transformation_change": [
-        "talent_analytics_dashboard",
-        "adoption_playbook",
-        "ai_co_creation_labs",
-        "fraud_integrity_detection",
+        "Smart Game Design Assistant",
+        "Talent Analytics Dashboard",
+        "ai_tech_strategic_partnership",
+        "trusted_partner_ecosystem",
         "ai_collaboration_hub",
+        "ai_data_foundations",
+        "bulk_data_transfert",
+        "Fraud & Integrity Detection"
+      ],
+      "gover": [
+        "ai_governance_board",
+        "privacy_by_design_data"
+      ],
+      "people": [
         "business_ai_champions",
-        "smart_game_design_assistant"
+        "adoption_playbook",
+        "hands_on_ai_bootcamp",
+        "ai_storytelling_communication",
+        "talent_mobility_program"
       ]
     },
     "enablers_by_phase": {
       "phase1": [
-        "strategic_tech_alliances",
-        "vendor_value_steering"
+        "bulk_data_transfert",
+        "ai_tech_strategic_partnership"
       ],
       "phase2": [
-        "talent_analytics_dashboard",
-        "fraud_integrity_detection",
-        "smart_game_design_assistant"
+        "Smart Game Design Assistant",
+        "Fraud & Integrity Detection",
+        "Talent Analytics Dashboard"
       ],
       "phase3": [
         "ai_data_foundations",
-        "ai_co_creation_labs",
-        "ai_governance_board"
+        "ai_governance_board",
+        "hands_on_ai_bootcamp"
       ],
       "phase4": [
-        "local_ai_risk_management",
-        "adoption_playbook",
         "business_ai_champions",
-        "industrial_data_pipelines"
+        "adoption_playbook",
+        "privacy_by_design_data",
+        "ai_storytelling_communication",
+        "talent_mobility_program"
       ],
       "phase5": [
         "trusted_partner_ecosystem",
@@ -94,6 +98,6 @@
         "ai_collaboration_hub"
       ]
     },
-    "mot4_score": 3
+    "mot4_score": 1
   }
 ]

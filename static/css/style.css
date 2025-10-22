@@ -535,7 +535,7 @@ body.modal-open {
     box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
 }
 
-.category-header.transformation-change {
+.category-header.people {
     background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
     box-shadow: 0 2px 8px rgba(234, 179, 8, 0.3);
     min-height: 60px; /* Uniform height for all category headers */
@@ -544,7 +544,7 @@ body.modal-open {
     justify-content: center;
 }
 
-.category-header.technology-partnerships {
+.category-header.technology {
     background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
     box-shadow: 0 2px 8px rgba(139, 92, 246, 0.3);
     min-height: 60px; /* Uniform height for all category headers */
@@ -553,7 +553,7 @@ body.modal-open {
     justify-content: center;
 }
 
-.category-header.policies-governance {
+.category-header.gover {
     background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
     box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
     min-height: 60px; /* Uniform height for all category headers */
@@ -570,10 +570,11 @@ body.modal-open {
     cursor: pointer;
     transition: all 0.3s ease;
     position: relative;
-    min-height: 120px;
+    min-height: 200px; /* Hauteur minimale au lieu de fixe */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    overflow: visible; /* Permet au contenu de s'afficher */
 }
 
 .matrix-choice:hover {
@@ -640,12 +641,14 @@ body.modal-open {
 }
 
 .choice-title {
-    font-size: 1rem;
+    font-size: 0.85rem; /* Réduit pour tenir sur 2 lignes max */
     font-weight: 600;
     color: #1f2937;
     margin-bottom: 8px;
-    line-height: 1.3;
+    line-height: 1.2; /* Réduit pour plus de compacité */
     flex: 1; /* Take remaining space when in choice-header */
+    word-wrap: break-word; /* Casse les mots longs */
+    hyphens: auto; /* Césure automatique */
 }
 
 .choice-description {
@@ -653,6 +656,9 @@ body.modal-open {
     color: #6b7280;
     line-height: 1.1 !important;
     flex-grow: 1;
+    font-style: normal !important; /* Changé d'italique à normal */
+    word-wrap: break-word; /* Casse les mots longs */
+    hyphens: auto; /* Césure automatique */
 }
 
 .choice-icon {
@@ -761,15 +767,16 @@ body.modal-open {
     
     .matrix-choice {
         padding: 15px;
-        min-height: 100px;
+        min-height: 180px; /* Hauteur minimale pour mobile */
     }
     
     .choice-title {
-        font-size: 0.9rem;
+        font-size: 0.8rem; /* Réduit pour mobile aussi */
     }
     
     .choice-description {
-        font-size: 0.8rem;
+        font-size: 0.75rem; /* Légèrement plus grand sur mobile */
+        font-style: normal !important; /* Normal au lieu d'italique */
     }
     
     .progress-sidebar {
@@ -834,7 +841,7 @@ body.modal-open {
 
 .budget-labels {
     position: absolute;
-    right: -40px;
+    right: 5px;
     top: 0;
     height: 100%;
     display: flex;
@@ -884,17 +891,190 @@ body.modal-open {
     color: white;
 }
 
+/* Step 4 - Grid layout 3x3 avec style uniforme comme Step 3 */
+.matrix-choices-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 2rem;
+    align-items: stretch; /* Toutes les cartes ont la même hauteur */
+}
+
+/* Step 4 - Alignement du budget avec la première ligne de choix */
+.budget-sidebar {
+    position: sticky;
+    top: 0;
+    padding-top: 0; /* Aligner avec le début de la grille */
+}
+
+/* Ajuster l'espacement pour aligner le budget avec la première ligne de choix */
+#phase4-choices {
+    margin-top: 0;
+}
+
+.budget-sidebar h6 {
+    margin-top: 0; /* Supprimer l'espacement du haut */
+}
+
+/* Aligner le budget avec la première ligne de choix (pas avec le titre) */
+.budget-sidebar {
+    margin-top: 2rem; /* Espacement pour aligner avec la première ligne de choix */
+}
+
+/* Step 3 - Structure par catégories avec 3 colonnes */
+.matrix-category {
+    margin-bottom: 2rem;
+    display: inline-block;
+    width: 32%; /* 3 colonnes égales */
+    vertical-align: top;
+    margin-right: 1%;
+}
+
+.matrix-category:last-child {
+    margin-right: 0;
+}
+
+.matrix-category .matrix-choice {
+    margin-bottom: 15px;
+    margin-top: 10px; /* Espace entre header et première carte */
+    height: 220px; /* Hauteur fixe pour uniformité */
+    overflow: visible; /* Permet au contenu de s'afficher */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Supprimer les coupures de texte pour Step 3 */
+.matrix-category .choice-title {
+    font-size: 0.8rem;
+    line-height: 1.2;
+    overflow: visible !important;
+    word-wrap: break-word;
+    hyphens: auto;
+    max-height: none !important;
+    -webkit-line-clamp: none !important;
+    display: block !important;
+}
+
+.matrix-category .choice-description {
+    font-size: 0.65rem;
+    line-height: 1.1;
+    font-style: normal !important;
+    overflow: visible !important;
+    word-wrap: break-word;
+    hyphens: auto;
+    max-height: none !important;
+    -webkit-line-clamp: none !important;
+    display: block !important;
+    flex-grow: 1;
+}
+
+.matrix-choices-grid .matrix-choice {
+    min-height: 200px; /* Hauteur minimale */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: visible; /* Permet au contenu de s'afficher */
+}
+
+.matrix-choices-grid .choice-title {
+    font-size: 0.8rem; /* Taille spécifique pour la grille */
+    line-height: 1.2;
+    overflow: visible; /* Pas de coupure */
+    word-wrap: break-word; /* Casse les mots longs */
+    hyphens: auto; /* Césure automatique */
+}
+
+.matrix-choices-grid .choice-description {
+    font-size: 0.65rem;
+    line-height: 1.1;
+    font-style: normal !important;
+    overflow: visible; /* Pas de coupure */
+    word-wrap: break-word; /* Casse les mots longs */
+    hyphens: auto; /* Césure automatique */
+    flex-grow: 1;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 768px) {
+    .matrix-choices-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .matrix-category {
+        display: block;
+        width: 100%; /* Une colonne sur mobile */
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+}
+
 /* Matrix choice with cost styling */
 .matrix-choice .choice-cost {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
-    color: white;
     padding: 4px 8px;
     border-radius: 6px;
     font-size: 0.8rem;
     font-weight: 600;
+}
+
+/* Category Legend for Step 4 */
+.category-legend {
+    padding: 15px;
+    background: rgba(248, 249, 250, 0.8);
+    border-radius: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.category-legend h6 {
+    color: #495057;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.legend-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legend-color.technology {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    box-shadow: 0 2px 4px rgba(139, 92, 246, 0.3);
+}
+
+.legend-color.people {
+    background: linear-gradient(135deg, #eab308, #d97706);
+    box-shadow: 0 2px 4px rgba(234, 179, 8, 0.3);
+}
+
+.legend-color.gover {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+.legend-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #495057;
 }
 
 .matrix-choice.selected .choice-cost {
@@ -918,7 +1098,7 @@ body.modal-open {
     }
     
     .budget-labels {
-        right: -30px;
+        right: 3px;
     }
     
     .budget-label {
@@ -1045,15 +1225,15 @@ body.modal-open {
     color: white;
 }
 
-.enabler-icon.technology_partnerships {
+.enabler-icon.technology {
     background: #3b82f6;
 }
 
-.enabler-icon.transformation_change {
+.enabler-icon.people {
     background: #10b981;
 }
 
-.enabler-icon.policies_governance {
+.enabler-icon.gover {
     background: #f59e0b;
 }
 
@@ -1244,16 +1424,16 @@ body.modal-open {
     color: white;
 }
 
-.enabler-icon.technology_partnerships {
+.enabler-icon.technology {
     background: #6f42c1;
 }
 
-.enabler-icon.transformation_change {
+.enabler-icon.people {
     background: #ffc107;
     color: #333;
 }
 
-.enabler-icon.policies_governance {
+.enabler-icon.gover {
     background: #007bff;
 }
 
@@ -1346,12 +1526,16 @@ body.modal-open {
     background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
 }
 
-.option-icon.transformation-change {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); /* Transformation & Change - Yellow */
+.option-icon.people {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); /* People - Yellow */
 }
 
-.option-icon.technology-partnerships {
-    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); /* Technology & Partnerships - Purple */
+.option-icon.technology {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); /* Technology - Purple */
+}
+
+.option-icon.gover {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); /* Governance - Blue */
 }
 
 .option-icon.use-case {
@@ -3025,6 +3209,10 @@ body {
     border-radius: 20px;
     padding: 30px;
     border: 1px solid rgba(255, 255, 255, 0.2);
+    height: 280px; /* Hauteur fixe pour toutes les cartes */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .score-section h2, .enablers-section h2, .progress-section h3, .impact-section h3 {
@@ -3161,18 +3349,18 @@ body {
     flex-shrink: 0;
 }
 
-.enabler-category-title.platform-partnerships {
+.enabler-category-title.technology {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: white;
+}
+
+.enabler-category-title.gover {
     background: linear-gradient(135deg, #3b82f6, #1d4ed8);
     color: white;
 }
 
-.enabler-category-title.policies-practices {
-    background: linear-gradient(135deg, #10b981, #059669);
-    color: white;
-}
-
-.enabler-category-title.people-processes {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
+.enabler-category-title.people {
+    background: linear-gradient(135deg, #eab308, #ca8a04);
     color: white;
 }
 
@@ -3276,8 +3464,8 @@ body {
 }
 
 .impact-message p {
-    font-size: 1.1rem;
-    line-height: 1.6;
+    font-size: 0.9rem;
+    line-height: 1.4;
     margin: 0;
     color: white;
 }
@@ -3344,7 +3532,7 @@ body {
 
 .phase-headers {
     display: grid;
-    grid-template-columns: 200px repeat(5, 1fr);
+    grid-template-columns: 200px repeat(4, 1fr);
     gap: 15px;
     margin-bottom: 20px;
     border-bottom: 2px solid rgba(255, 255, 255, 0.3);
@@ -3398,7 +3586,7 @@ body {
 
 .pedagogical-category-row {
     display: grid;
-    grid-template-columns: 200px repeat(5, 1fr);
+    grid-template-columns: 200px repeat(4, 1fr);
     gap: 15px;
     align-items: center;
     padding: 15px 0;
@@ -3431,48 +3619,42 @@ body {
 }
 
 /* Couleurs spécifiques pour chaque catégorie */
-.pedagogical-category-title.platform_partnerships {
-    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-    border-color: #3b82f6;
-}
-
-.pedagogical-category-title.policies_practices {
-    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-    border-color: #3b82f6;
-}
-
-.pedagogical-category-title.people_processes {
-    background: linear-gradient(135deg, #10b981, #059669);
-    border-color: #10b981;
-}
-
-.pedagogical-category-title.technology_partnerships {
+.pedagogical-category-title.technology {
     background: linear-gradient(135deg, #8b5cf6, #7c3aed);
     border-color: #8b5cf6;
 }
 
-.pedagogical-category-title.transformation_change {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    border-color: #f59e0b;
+.pedagogical-category-title.gover {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    border-color: #3b82f6;
 }
 
-.pedagogical-category-title.policies_governance {
-    background: linear-gradient(135deg, #3b82f6, #2563eb);
-    border-color: #3b82f6;
+.pedagogical-category-title.people {
+    background: linear-gradient(135deg, #eab308, #ca8a04);
+    border-color: #eab308;
 }
 
 .pedagogical-phase-column {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     justify-content: center;
-    align-items: center;
-    min-height: 60px;
-    padding: 10px;
-    background: rgba(255, 255, 255, 0.05);
+    align-items: flex-start;
+    min-height: 150px; /* Hauteur minimale = taille d'une case avec 1 enabler + texte */
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.15);
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     position: relative;
+    box-sizing: border-box;
+}
+
+.pedagogical-phase-column.hidden {
+    display: none;
+}
+
+.pedagogical-phase-column.visible {
+    display: flex;
 }
 
 .pedagogical-phase-column::before {
@@ -3517,17 +3699,48 @@ body {
 }
 
 .pedagogical-enabler-icon {
-    width: 40px;
-    height: 40px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 1.2rem;
+    font-size: 1rem;
     cursor: pointer;
     transition: all 0.3s ease;
     position: relative;
     border: 2px solid;
+    padding: 0;
+    text-align: center;
+    box-sizing: border-box;
+    margin: 4px;
+}
+
+.pedagogical-enabler-icon i {
+    font-size: 1rem;
+    color: white;
+    margin-bottom: 0;
+}
+
+.enabler-title {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    font-weight: 600;
+    line-height: 1.1;
+    text-align: center;
+    color: white;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: none;
+    overflow: visible;
+    display: block;
+    margin-top: 8px;
+    white-space: normal;
+    max-width: 120px;
 }
 
 .pedagogical-enabler-icon.unlocked {
@@ -3608,7 +3821,7 @@ body {
 @media (max-width: 1200px) {
     .phase-headers,
     .pedagogical-category-row {
-        grid-template-columns: 150px repeat(5, 1fr);
+        grid-template-columns: 150px repeat(4, 1fr);
     }
     
     .pedagogical-category-title {
@@ -3628,7 +3841,7 @@ body {
     
     .phase-headers,
     .pedagogical-category-row {
-        grid-template-columns: 120px repeat(5, 1fr);
+        grid-template-columns: 120px repeat(4, 1fr);
         gap: 10px;
     }
     
@@ -3644,13 +3857,22 @@ body {
     }
     
     .pedagogical-enabler-icon {
-        width: 35px;
-        height: 35px;
+        width: 50px;
+        height: 50px;
+        font-size: 0.9rem;
+    }
+    
+    .pedagogical-enabler-icon i {
         font-size: 1rem;
     }
     
+    .enabler-title {
+        font-size: 0.5rem;
+        max-width: 100px;
+    }
+    
     .pedagogical-phase-column {
-        min-height: 50px;
+        min-height: 130px; /* Hauteur minimale pour mobile - augmentée pour contenir le texte */
         padding: 8px;
     }
 }
@@ -3723,6 +3945,10 @@ body {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .use-cases-phase {
@@ -4101,81 +4327,87 @@ body {
 }
 
 /* Step 4 Category Colors for Icons Only */
-.budget-choice.technology-partnerships .choice-icon {
+.budget-choice.technology .choice-icon {
     background-color: #8b5cf6 !important;
 }
 
-.budget-choice.transformation-change .choice-icon {
+.budget-choice.people .choice-icon {
     background-color: #eab308 !important;
 }
 
-.budget-choice.policies-governance .choice-icon {
+.budget-choice.gover .choice-icon {
     background-color: #3b82f6 !important;
 }
 
 /* Step 4 Matrix Choice Icons - Force colors with high specificity */
-.matrix-choice .choice-icon.technology-partnerships,
-.matrix-choice .choice-icon[class*="technology-partnerships"] {
+.matrix-choice .choice-icon.technology,
+.matrix-choice .choice-icon[class*="technology"] {
     background-color: #8b5cf6 !important;
 }
 
-.matrix-choice .choice-icon.transformation-change,
-.matrix-choice .choice-icon[class*="transformation-change"] {
+.matrix-choice .choice-icon.people,
+.matrix-choice .choice-icon[class*="people"] {
     background-color: #eab308 !important;
 }
 
-.matrix-choice .choice-icon.policies-governance,
-.matrix-choice .choice-icon[class*="policies-governance"] {
+.matrix-choice .choice-icon.gover,
+.matrix-choice .choice-icon[class*="gover"] {
     background-color: #3b82f6 !important;
 }
 
-.matrix-choice .choice-icon.technology-partnerships i,
-.matrix-choice .choice-icon[class*="technology-partnerships"] i {
+.matrix-choice .choice-icon.technology i,
+.matrix-choice .choice-icon[class*="technology"] i {
     color: white !important;
     font-size: 1rem !important;
 }
 
-.matrix-choice .choice-icon.transformation-change i,
-.matrix-choice .choice-icon[class*="transformation-change"] i {
+.matrix-choice .choice-icon.people i,
+.matrix-choice .choice-icon[class*="people"] i {
+    color: white !important;
+    font-size: 1rem !important;
+}
+
+.matrix-choice .choice-icon.gover i,
+.matrix-choice .choice-icon[class*="gover"] i {
     color: white !important;
     font-size: 1rem !important;
 }
 
 /* Force Step 4 icon colors with maximum specificity */
-#phase4-choices .matrix-choice .choice-icon.technology-partnerships {
+#phase4-choices .matrix-choice .choice-icon.technology {
     background-color: #8b5cf6 !important;
 }
 
-#phase4-choices .matrix-choice .choice-icon.transformation-change {
+#phase4-choices .matrix-choice .choice-icon.people {
     background-color: #eab308 !important;
 }
 
-#phase4-choices .matrix-choice .choice-icon.policies-governance {
+#phase4-choices .matrix-choice .choice-icon.gover {
     background-color: #3b82f6 !important;
 }
 
-#phase4-choices .matrix-choice .choice-icon.technology-partnerships i {
+#phase4-choices .matrix-choice .choice-icon.technology i {
     color: white !important;
 }
 
-#phase4-choices .matrix-choice .choice-icon.transformation-change i {
+#phase4-choices .matrix-choice .choice-icon.people i {
     color: white !important;
 }
 
-#phase4-choices .matrix-choice .choice-icon.policies-governance i {
+#phase4-choices .matrix-choice .choice-icon.gover i {
     color: white !important;
 }
 
 /* ULTRA SPECIFIC Step 4 icon colors - Force with maximum specificity */
-#phase4-choices .matrix-choice .choice-icon.technology-partnerships[style*="background-color"] {
+#phase4-choices .matrix-choice .choice-icon.technology[style*="background-color"] {
     background-color: #8b5cf6 !important;
 }
 
-#phase4-choices .matrix-choice .choice-icon.transformation-change[style*="background-color"] {
+#phase4-choices .matrix-choice .choice-icon.people[style*="background-color"] {
     background-color: #eab308 !important;
 }
 
-#phase4-choices .matrix-choice .choice-icon.policies-governance[style*="background-color"] {
+#phase4-choices .matrix-choice .choice-icon.gover[style*="background-color"] {
     background-color: #3b82f6 !important;
 }
 
