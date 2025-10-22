@@ -13,7 +13,7 @@ import os
 from datetime import datetime
 from ai_acceleration_game import AIAccelerationGame, GameState
 from user_manager import user_manager
-from template_engine_complete import get_template, GameTemplateEngine
+from game_content_manager import content_manager as content
 
 # Configuration du logging
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
@@ -25,13 +25,30 @@ app.secret_key = os.environ.get('SECRET_KEY', 'ai_acceleration_secret_key_2024')
 @app.before_request
 def ensure_guest_session():
     """Create a guest session so the game is accessible without login."""
+    global game_instance
+    
     if not session.get('logged_in'):
         session['logged_in'] = True
         session['user_id'] = session.get('user_id', 'guest')
         session['username'] = session.get('username', 'guest')
         session['user_role'] = session.get('user_role', 'user')
+    
+    # Vérifier si c'est un refresh forcé (paramètre reset=1 dans l'URL)
+    if request.args.get('reset') == '1':
+        session.clear()  # Effacer complètement la session
+        session['logged_in'] = True
+        session['user_id'] = 'guest'
+        session['username'] = 'guest'
+        session['user_role'] = 'user'
+        game_instance = None  # Reset le jeu global
+        return
+    
+    # Créer un ID de session temporaire pour chaque refresh
+    if not session.get('session_id'):
+        import uuid
+        session['session_id'] = str(uuid.uuid4())
 
-# Instance globale du jeu (retour à la version simple qui fonctionnait)
+# Instance globale du jeu
 game_instance = None
 
 def initialize_default_users():
@@ -81,19 +98,20 @@ def get_game():
 @app.route('/')
 def index():
     """Page d'accueil"""
-    template = get_template()
+    template = content
     return render_template('index.html', 
                          game_title=template.get_game_title(),
                          company_name=template.get_company_name(),
                          teams_meeting_text=template.get_teams_meeting_text(),
                          teams_meeting_button_text=template.get_teams_meeting_button_text(),
-                         template=template)
+                         template=template,
+                         content=content)
 
 @app.route('/api/game_config')
 def api_game_config():
     """API pour obtenir la configuration du jeu depuis le template"""
     try:
-        template = get_template()
+        template = content
         
         config = {
             "game_info": {
@@ -351,7 +369,7 @@ def api_start_game():
     intro = game.start_game()
     
     # Get welcome message from template
-    template = get_template()
+    template = content
     welcome_message = template.get_welcome_message()
     
     return jsonify({
@@ -666,7 +684,7 @@ def api_phase5_choices():
     
     game = get_game()
     choices = game.get_mot5_choices()
-    template = GameTemplateEngine()
+    template = content
     
     return jsonify({
         'success': True,
@@ -789,15 +807,16 @@ def api_executive_dashboard():
     # Récupérer les ENABLERS par phase après calcul
     enablers_by_phase = game.current_path.enablers_by_phase
     
-    # Utiliser le template pour tous les enablers
-    template = get_template()
+    # Utiliser le content manager pour tous les enablers (au lieu du template)
+    template = content
     
-    # Générer automatiquement les titres et descriptions depuis le template
+    # Générer automatiquement les titres et descriptions depuis game_content.json
     enabler_titles = {}
     enabler_descriptions = {}
     enabler_icons = {}
     
-    all_enablers = template.get_all_enablers()
+    # Utiliser content au lieu de template pour les enablers
+    all_enablers = content.get_all_enablers()
     for enabler_id, enabler_data in all_enablers.items():
         enabler_titles[enabler_id] = enabler_data.get("title", enabler_id.replace("_", " ").title())
         enabler_descriptions[enabler_id] = enabler_data.get("description", f"Capability: {enabler_id}")
@@ -806,9 +825,9 @@ def api_executive_dashboard():
     # Formater les ENABLERS par catégorie
     formatted_enablers_by_category = {}
     category_titles = {
-        "technology_partnerships": "Technology & Partnerships",
-        "transformation_change": "Transformation & Change",
-        "policies_governance": "Policies & Governance"
+        "technology": "Technologie",
+        "people": "People",
+        "gover": "Governance"
     }
     
     for category, enablers in unlocked_enablers_by_category.items():
@@ -836,7 +855,7 @@ def api_executive_dashboard():
     impact_message = generate_impact_message(current_score, formatted_enablers)
     
     # Récupérer TOUS les enablers disponibles par phase depuis le template
-    template = get_template()
+    template = content
     all_available_enablers_by_phase = {}
     
     # Pour chaque phase, récupérer tous les enablers disponibles
@@ -849,7 +868,12 @@ def api_executive_dashboard():
         
         for choice_id, choice_data in phase_choices.items():
             # Récupérer les enablers de ce choix
-            choice_enablers = template.get_choice_enablers(phase_id, choice_id)
+            if phase_id == 'phase5':
+                # Pour Step 5, utiliser le nouveau système avec le champ 'enablers'
+                choice_enablers = choice_data.get('enablers', [])
+            else:
+                choice_enablers = template.get_choice_enablers(phase_id, choice_id)
+            
             print(f"DEBUG web_interface: phase_id={phase_id}, choice_id={choice_id}, choice_enablers={choice_enablers}")
             if choice_enablers:
                 print(f"DEBUG web_interface: Adding {choice_enablers} to phase {phase_id}")
@@ -871,27 +895,31 @@ def api_executive_dashboard():
             if phase == 'phase4':
                 # Mapping direct pour les enablers du Step 4
                 enabler_to_category = {
-                    'reusable_api_patterns': 'technology_partnerships',
-                    'industrial_data_pipelines': 'technology_partnerships', 
-                    'privacy_by_design_data': 'technology_partnerships',
-                    'talent_mobility_program': 'transformation_change',
-                    'business_ai_champions': 'transformation_change',
-                    'ai_storytelling_communication': 'transformation_change',
-                    'adoption_playbook': 'transformation_change',
-                    'clear_ownership_accountability': 'policies_governance',
-                    'local_ai_risk_management': 'policies_governance'
+                    'reusable_api_patterns': 'technology',
+                    'industrial_data_pipelines': 'technology', 
+                    'privacy_by_design_data': 'technology',
+                    'talent_mobility_program': 'people',
+                    'business_ai_champions': 'people',
+                    'ai_storytelling_communication': 'people',
+                    'adoption_playbook': 'people',
+                    'clear_ownership_accountability': 'gover',
+                    'local_ai_risk_management': 'gover'
                 }
-                enabler_category = enabler_to_category.get(enabler, 'transformation_change')
+                enabler_category = enabler_to_category.get(enabler, 'people')
             else:
-                enabler_category = template.get_enabler_category(enabler)
+                enabler_category = content.get_enabler_category(enabler)
             
             if enabler_category in category_titles:
                 all_available_enablers_by_phase_and_category[phase][enabler_category].append(enabler)
                 if phase == 'phase4':
                     print(f"DEBUG web_interface: Added enabler '{enabler}' to category '{enabler_category}' for phase4")
+                elif phase == 'phase5':
+                    print(f"DEBUG web_interface: Added enabler '{enabler}' to category '{enabler_category}' for phase5")
             else:
                 if phase == 'phase4':
                     print(f"DEBUG web_interface: Category '{enabler_category}' not found for enabler '{enabler}' in phase4")
+                elif phase == 'phase5':
+                    print(f"DEBUG web_interface: Category '{enabler_category}' not found for enabler '{enabler}' in phase5")
     
     # Formater les données pédagogiques par phase et catégorie (exclure Step 2 qui n'a pas d'enablers)
     pedagogical_data = {}
@@ -1161,7 +1189,7 @@ def generate_impact_message(score_data, enablers):
 
 def get_current_phase_title(game_state):
     """Retourne le titre de la phase actuelle"""
-    template = get_template()
+    template = content
     phase_titles = {
         "mot1_hr_approach_selection": template.get_phase_title('phase1'),
         "phase2_hr_portfolio_selection": template.get_phase_title('phase2'),
@@ -1181,4 +1209,10 @@ if __name__ == '__main__':
     # Configuration pour Railway
     port = int(os.environ.get('PORT', 5001))
     debug = os.environ.get('FLASK_ENV') != 'production'
+    
+    print("🚀 Starting Flask server...")
+    print(f"📍 Port: {port}")
+    print(f"🐛 Debug mode: {debug}")
+    print("=" * 50)
+    
     app.run(debug=debug, host='0.0.0.0', port=port)
