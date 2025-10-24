@@ -165,7 +165,7 @@
                                 playsinline
                                 style="width: 100%; height: 100%; border-radius: 15px;">
                                 <source src="{{ url_for('static', filename='videos/phase_1.mp4') }}" type="video/mp4">
-                                <track kind="subtitles" src="{{ url_for('static', filename='videos/step 1.vtt') }}" srclang="en" label="English" default>
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/phase_1.vtt') }}" srclang="en" label="English" default>
                                 Votre navigateur ne supporte pas la lecture vidéo.
                             </video>
                         </div>
@@ -195,7 +195,7 @@
                                 playsinline
                                 style="width: 100%; height: 100%; border-radius: 15px;">
                                 <source src="{{ url_for('static', filename='videos/phase_2.mp4') }}" type="video/mp4">
-                                <track kind="subtitles" src="{{ url_for('static', filename='videos/step 2 - Matrix.vtt') }}" srclang="en" label="English" default>
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/phase_2.vtt') }}" srclang="en" label="English" default>
                                 Votre navigateur ne supporte pas la lecture vidéo.
                             </video>
                         </div>
@@ -225,7 +225,7 @@
                                 playsinline
                                 style="width: 100%; height: 100%; border-radius: 15px;">
                                 <source src="{{ url_for('static', filename='videos/phase_3.mp4') }}" type="video/mp4">
-                                <track kind="subtitles" src="{{ url_for('static', filename='videos/Step 3.vtt') }}" srclang="en" label="English" default>
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/phase_3.vtt') }}" srclang="en" label="English" default>
                                 Votre navigateur ne supporte pas la lecture vidéo.
                             </video>
                         </div>
@@ -255,7 +255,7 @@
                                 playsinline
                                 style="width: 100%; height: 100%; border-radius: 15px;">
                                 <source src="{{ url_for('static', filename='videos/phase_4.mp4') }}" type="video/mp4">
-                                <track kind="subtitles" src="{{ url_for('static', filename='videos/Step 4.vtt') }}" srclang="en" label="English" default>
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/phase_4.vtt') }}" srclang="en" label="English" default>
                                 Votre navigateur ne supporte pas la lecture vidéo.
                             </video>
                         </div>
@@ -285,7 +285,7 @@
                                 playsinline
                                 style="width: 100%; height: 100%; border-radius: 15px;">
                                 <source src="{{ url_for('static', filename='videos/phase_5_1.mp4') }}" type="video/mp4">
-                                <track kind="subtitles" src="{{ url_for('static', filename='videos/Step 5 - 1.vtt') }}" srclang="en" label="English" default>
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/phase_5_1.vtt') }}" srclang="en" label="English" default>
                                 Votre navigateur ne supporte pas la lecture vidéo.
                             </video>
                         </div>
@@ -315,7 +315,7 @@
                                 playsinline
                                 style="width: 100%; height: 100%; border-radius: 15px;">
                                 <source src="{{ url_for('static', filename='videos/phase_5_2.mp4') }}" type="video/mp4">
-                                <track kind="subtitles" src="{{ url_for('static', filename='videos/Step 5 - 2.vtt') }}" srclang="en" label="English" default>
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/phase_5_2.vtt') }}" srclang="en" label="English" default>
                                 Votre navigateur ne supporte pas la lecture vidéo.
                             </video>
                         </div>
@@ -345,7 +345,7 @@
                                 playsinline
                                 style="width: 100%; height: 100%; border-radius: 15px;">
                                 <source src="{{ url_for('static', filename='videos/recap.mp4') }}" type="video/mp4">
-                                <track kind="subtitles" src="{{ url_for('static', filename='videos/Recap - V2.vtt') }}" srclang="en" label="English" default>
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/recap.vtt') }}" srclang="en" label="English" default>
                                 Votre navigateur ne supporte pas la lecture vidéo.
                             </video>
                         </div>
@@ -415,6 +415,26 @@
                         </p>
                         <button id="continue-scaling-phase-btn" class="btn btn-light btn-lg">
                             <i class="fas fa-arrow-right me-2"></i>{{ scaling.get('button_text', content.get_button_text('continue')) }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 Transition Section -->
+            <div id="step4-transition-section" class="welcome-page" style="display: none;">
+                <div class="welcome-content">
+                    <div class="welcome-frame">
+                        {% set step4trans = content.get_step4_transition_content() %}
+                        <h3><i class="fas fa-chart-line"></i>{{ step4trans.get('title', 'STEP 4: Scaling Your AI and GenAI Solutions') }}</h3>
+                        <p class="welcome-text" id="step4-transition-text">
+                            {% if step4trans.get('rich_text') %}
+                                {{ step4trans.get('rich_text') | safe }}
+                            {% else %}
+                                {{ step4trans.get('description', '') }}
+                            {% endif %}
+                        </p>
+                        <button id="continue-to-step4-btn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-arrow-right me-2"></i>{{ step4trans.get('button_text', 'Continue to Step 4') }}
                         </button>
                     </div>
                 </div>
@@ -664,7 +684,7 @@
                                 <h5 class="alert-heading mb-2" style="color: #0dcaf0;">Briefing</h5>
                                 <p class="mb-0" style="color: #0a58ca; font-size: 1.1rem; line-height: 1.5;">
                                     You now have a better idea of what needs to be done to scale AI solutions. It's time to make a decision.<br>
-                                    Select the most impactful and timely enablers within your 30-point budget that will allow you to successfully scale your AI solutions to continue accelerating value delivery. Don't forget you need to balance between different categories.
+                                    Select the most impactful and timely enablers. You have a 30-point budget, not more ! Each enabler costs either 5 or 10 points. Don't forget you need to balance across pillars.
                                 </p>
                             </div>
                         </div>
@@ -698,11 +718,11 @@
                                 
                                 <!-- Category Legend -->
                                 <div class="category-legend mt-4">
-                                    <h6 class="text-center mb-3"><i class="fas fa-palette me-2"></i>Categories</h6>
+                                    <h6 class="text-center mb-3"><i class="fas fa-palette me-2"></i>Pillars</h6>
                                     <div class="legend-items">
                                         <div class="legend-item">
                                             <div class="legend-color technology"></div>
-                                            <span class="legend-label">Technologie</span>
+                                            <span class="legend-label">Technology</span>
                                         </div>
                                         <div class="legend-item">
                                             <div class="legend-color people"></div>
@@ -739,7 +759,7 @@
                                 <h5 class="alert-heading mb-2" style="color: #0dcaf0;">Briefing</h5>
                                 <p class="mb-0" style="color: #0a58ca; font-size: 1.1rem; line-height: 1.5;">
                                     It's time to launch and scale more solutions at the enterprise level. Let's decide what actions to take!<br>
-                                    Select the option that will maximize your chances of bringing the most new scaled solutions to market. Consider what you need most at this stage of transformation to scale effectively.
+                                    Select the option that will maximize your chances of bringing the most new fully-scaled solutions to market. Consider what you need most at this stage of the transformation to scale effectively.
                                 </p>
                             </div>
                         </div>
@@ -934,10 +954,10 @@
                                         </div>
                                     </div>
                                     
-                                    <!-- Educational Impact -->
+                                    <!-- Steven's Feedback -->
                                     <div class="col-md-4">
                                         <div class="impact-section">
-                                            <h3><i class="fas fa-lightbulb me-2"></i>Educational Impact</h3>
+                                            <h3><img src="{{ url_for('static', filename='images/Steven_photo.png') }}" alt="Steven" class="steven-photo me-2" style="width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid #007bff;">Steven's Feedback</h3>
                                             <div class="impact-message" id="impact-message">
                                                 <!-- Impact message will be populated here -->
                                             </div>
@@ -960,7 +980,7 @@
                     </div>
                                     
                                     <!-- Category Rows -->
-                                    <div class="pedagogical-categories" id="pedagogical-categories">
+                                    <div class="pedagogical-pillars" id="pedagogical-pillars">
                                         <!-- Pedagogical data will be populated here -->
                                     </div>
                                 </div>

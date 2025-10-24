@@ -165,6 +165,9 @@ class GameController {
             } else if (phaseNumber === 2) {
                 // After Step 2, show Pilot Phase transition screen
                 this.showPilotPhaseScreen();
+            } else if (phaseNumber === 3) {
+                // After Step 3, show Step 4 transition screen
+                this.showStep4TransitionScreen();
             } else if (phaseNumber === 4) {
                 // After Step 4, show Enterprise Scaling transition screen
                 this.showScalingPhaseScreen();
@@ -294,6 +297,15 @@ class GameController {
             continuePilotPhaseBtn.addEventListener('click', () => {
                 console.log('Continue Pilot Phase button clicked!');
                 this.proceedToNextMOT(2); // Proceed to Phase 3 after Step 2
+            });
+        }
+
+        // Continue to Step 4 button
+        const continueToStep4Btn = document.getElementById('continue-to-step4-btn');
+        if (continueToStep4Btn) {
+            continueToStep4Btn.addEventListener('click', () => {
+                console.log('Continue to Step 4 button clicked!');
+                this.proceedToNextMOT(3); // Proceed to Phase 4 after Step 3
             });
         }
 
@@ -725,9 +737,9 @@ class GameController {
         const pilotPhaseText = document.getElementById('pilot-phase-text');
         if (pilotPhaseText) {
             pilotPhaseText.innerHTML = `
-                ${projectsText} Each team has begun working with vendors, datasets, and internal champions.
+                The selected projects are now moving into pilot phase. Each team has started working with vendors, datasets, and internal champions.
                 <br><br>
-                Sophie's next challenge is to ensure that these pilots not only deliver results but also inspire adoption across the company. To do this, she must choose the right enablers — initiatives that accelerate transformation, build trust, and make change sustainable.
+                Sophie's next challenge is to ensure that these pilots not only deliver results but also that the teams invest on the right enablers that accelerate transformation, build trust, and make change sustainable. Which enablers will you choose?
             `;
         }
     }
@@ -738,6 +750,14 @@ class GameController {
         // Show Step 1 follow-up section
         this.showSection('step1-followup-section');
         this.updateProgress(40, 'Strategic Assessment Complete');
+    }
+
+    showStep4TransitionScreen() {
+        console.log('📈 showStep4TransitionScreen() called');
+        
+        // Show Step 4 transition section
+        this.showSection('step4-transition-section');
+        this.updateProgress(70, 'STEP 4: Scaling Your AI and GenAI Solutions');
     }
 
     showScalingPhaseScreen() {
@@ -785,7 +805,7 @@ class GameController {
         // Lancer la vidéo avec le son
         this.playVideo('phase2-video');
         
-        this.updateProgress(45, 'STEP 2: Building Your AI Use Case Portfolio');
+        this.updateProgress(45, 'STEP 2: Building Your AI Use Cases Portfolio');
         
         // Initialize Phase2 video
         initializePhase2Video();
@@ -1006,14 +1026,14 @@ class GameController {
         const choiceDetails = {
             'elena': {
                 enablers: [
-                    { id: 'ai_value_opportunities', icon: 'fas fa-chart-line', label: 'AI Value Opportunities', category: 'people' },
-                    { id: 'ai_benchmark_in_gaming', icon: 'fas fa-search', label: 'AI Benchmark in Gaming', category: 'technology' }
+                    { id: 'ai_value_opportunities_gaming', icon: 'fas fa-chart-line', label: 'AI Value Opportunities in gaming', category: 'gover' },
+                    { id: 'ai_tech_benchmark', icon: 'fas fa-search', label: 'AI Tech benchmark', category: 'technology' }
                 ]
             },
             'james': {
                 enablers: [
-                    { id: 'ai_tech_strategic_partnership', icon: 'fas fa-handshake', label: 'AI-tech Strategic Partnership', category: 'technology' },
-                    { id: 'bulk_data_transfert', icon: 'fas fa-balance-scale', label: 'Bulk Data Transfert', category: 'technology' }
+                    { id: 'sourcing_ai_tech', icon: 'fas fa-shopping-cart', label: 'Sourcing of an AI-tech Platform', category: 'technology' },
+                    { id: 'bulk_data_migration', icon: 'fas fa-exchange-alt', label: 'Bulk Data Migration', category: 'technology' }
                 ]
             },
             'amira': {
@@ -1030,9 +1050,7 @@ class GameController {
 
         // Define custom descriptions with speaker names
         const customDescriptions = {
-            'amira': '[Amira] From a market standpoint, speed is everything. Players\' expectations change weekly — if we hesitate, we lose them. We should empower our teams to experiment with AI tools right now: content generation, campaign optimization, player segmentation. Let them test, iterate, and learn fast.',
-            'james': '[James] We need solid foundations before scaling. Data security, governance frameworks, and robust architecture are non-negotiable. Let\'s build the infrastructure that will support our AI initiatives long-term, ensuring compliance and reliability.',
-            'elena': '[Elena] Success comes from understanding where AI truly creates value and aligning it with our company culture. We should map opportunities across all departments, identify quick wins, and ensure our AI strategy resonates with our organizational values.'
+            // Descriptions supprimées comme demandé
         };
         
         // Reorder choices: Amira, James, Elena
@@ -1057,9 +1075,9 @@ class GameController {
             if (details.enablers && details.enablers.length > 0) {
                 contentHtml = `
                     <div class="choice-enablers">
-                        <h5><i class="fas fa-cogs me-2"></i>Enablers Unlocked:</h5>
+                        <h5><i class="fas fa-cogs me-2"></i>Launch 2 Enablers immediately</h5>
                         ${details.enablers.map(enabler => `
-                            <div class="choice-enabler">
+                            <div class="choice-enabler" data-enabler-id="${enabler.id}">
                                 <div class="enabler-icon ${enabler.category}">
                                     <i class="${enabler.icon}"></i>
                         </div>
@@ -1071,38 +1089,38 @@ class GameController {
             } else if (details.use_cases && details.use_cases.length > 0) {
                 contentHtml = `
                     <div class="choice-use-cases">
-                        <h5><i class="fas fa-lightbulb me-2"></i>Use Cases Available:</h5>
-                        ${details.use_cases.map(useCase => `
+                        <h5><i class="fas fa-lightbulb me-2"></i>Launch 6 use case pilots immediately</h5>
+                        ${details.use_cases.map(useCase => {
+                            return `
                             <div class="choice-use-case" data-use-case-id="${useCase.id}">
                                 <div class="use-case-icon">
                                     <i class="${useCase.icon}"></i>
                                 </div>
                                 <div class="use-case-label">${useCase.label}</div>
                                 </div>
-                            `).join('')}
+                            `;
+                        }).join('')}
                         </div>
                 `;
             }
             
-            // Define custom titles for each choice
+            // Define custom titles for each choice with photos
             const customTitles = {
-                'elena': '[Elena] Map where AI creates the most value and align with company culture',
-                'james': '[James] Build strong foundations: secure data, tools, and architecture first',
-                'amira': '[Amira] Act fast : democratize AI, let teams experiment immediately'
+                'elena': '<img src="/static/images/Elena_photo.png" alt="Elena" class="character-photo me-2" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #007bff;">Map where AI creates the most value and align with company culture',
+                'james': '<img src="/static/images/James_photo.png" alt="James" class="character-photo me-2" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #007bff;">Build strong foundations:<br>secure data, tools,<br>and architecture first',
+                'amira': '<img src="/static/images/Amira_photo.png" alt="Amira" class="character-photo me-2" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #007bff;">Act fast - democratize AI,<br>let teams experiment immediately'
             };
             
             const displayTitle = customTitles[choice.id] || choice.title;
-            const displayDescription = customDescriptions[choice.id] || choice.description;
+            const displayDescription = customDescriptions[choice.id] || '';
             
             columnDiv.innerHTML = `
                 <div class="choice-column" data-choice-id="${choice.id}" onclick="gameController.selectChoice('${choice.id}')">
                     <div class="choice-header">
-                        <h4 class="choice-title">${displayTitle}</h4>
+                        <h4 class="choice-title" style="display: flex; align-items: center;">${displayTitle}</h4>
                     </div>
                     <div class="choice-content">
-                        <div class="choice-description">
-                            ${displayDescription}
-                        </div>
+                        ${displayDescription ? `<div class="choice-description">${displayDescription}</div>` : ''}
                         ${contentHtml}
                     </div>
                 </div>
@@ -1111,8 +1129,8 @@ class GameController {
             container.appendChild(columnDiv);
         });
 
-        // Tooltips are now created directly in HTML
         // Load descriptions from API and update tooltips
+        this.loadEnablerDescriptions();
     }
 
     async loadEnablerDescriptions() {
@@ -1138,16 +1156,20 @@ class GameController {
                     const enablerData = data.enablers[enablerId];
                     
                     if (enablerData) {
-                        console.log(`✅ Updating tooltip for ${enablerId}:`, enablerData);
-                        // Mettre à jour le tooltip existant
-                        const tooltip = enablerEl.querySelector('.enabler-tooltip');
-                        if (tooltip) {
-                            tooltip.innerHTML = `
-                                <div class="tooltip-title">${enablerData.title}</div>
-                                <div class="tooltip-description">${enablerData.description}</div>
-                            `;
-                            console.log(`✅ Tooltip updated for ${enablerId}`);
+                        console.log(`✅ Creating/updating tooltip for ${enablerId}:`, enablerData);
+                        // Créer ou mettre à jour le tooltip
+                        let tooltip = enablerEl.querySelector('.enabler-tooltip');
+                        if (!tooltip) {
+                            // Créer le tooltip s'il n'existe pas
+                            tooltip = document.createElement('div');
+                            tooltip.className = 'enabler-tooltip';
+                            enablerEl.appendChild(tooltip);
                         }
+                        tooltip.innerHTML = `
+                            <div class="tooltip-title">${enablerData.title}</div>
+                            <div class="tooltip-description">${enablerData.description}</div>
+                        `;
+                        console.log(`✅ Tooltip created/updated for ${enablerId}`);
                     } else {
                         console.log(`❌ No data found for enabler: ${enablerId}`);
                     }
@@ -1715,7 +1737,7 @@ class GameController {
                 class: 'people'
             },
             'technology': {
-                title: 'Technologie',
+                title: 'Technology',
                 icon: 'fas fa-handshake',
                 class: 'technology'
             },
@@ -1728,7 +1750,7 @@ class GameController {
 
         // Define specific icons for each choice
         const choiceIcons = {
-            // Technologie
+            // Technology
             'ai_data_foundations': 'fas fa-database',
             'model_automation_framework': 'fas fa-robot',
             'data_readiness_review': 'fas fa-clipboard-check',
@@ -1758,7 +1780,7 @@ class GameController {
                     ${categoryChoices.map(choice => `
                     <div class="matrix-choice" data-choice-id="${choice.id}" data-category="${category}" onclick="gameController.selectMOT3Choice('${choice.id}', '${category}')">
                         <div class="choice-header">
-                            <div style="background-color: ${category === 'people' ? '#eab308' : category === 'technology' ? '#8b5cf6' : '#3b82f6'}; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                            <div style="background-color: ${category === 'people' ? '#f97316' : category === 'technology' ? '#8b5cf6' : '#3b82f6'}; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
                                 <i class="${choiceIcons[choice.id] || 'fas fa-cog'}" style="color: white; font-size: 1rem;"></i>
                                     </div>
                         <div class="choice-title">${choice.title}</div>
@@ -1926,20 +1948,20 @@ class GameController {
         const categoryColors = {
             'technology': '#8b5cf6', // Purple
             'gover': '#3b82f6', // Blue
-            'people': '#eab308' // Yellow
+            'people': '#f97316' // Orange
         };
 
-        // Map enabler IDs to categories
-        const enablerCategories = {
-            'reusable_api_patterns': 'technology',
-            'industrial_data_pipelines': 'technology',
-            'privacy_by_design_data': 'technology',
-            'talent_mobility_program': 'people',
-            'business_ai_champions': 'people',
-            'ai_storytelling_communication': 'people',
+        // Map enabler IDs to pillars
+        const enablerPillars = {
             'adoption_playbook': 'people',
-            'clear_ownership_accountability': 'gover',
-            'local_ai_risk_management': 'gover'
+            'ai_storytelling_communication': 'people',
+            'ai_product_teams_setup': 'people',
+            'talent_mobility_program': 'people',
+            'industrialized_data_pipelines': 'technology',
+            'api_platform': 'technology',
+            'privacy_by_design_data': 'technology',
+            'role_responsibility_matrix': 'gover',
+            'country_level_ai_deployment': 'gover'
         };
 
         // Create simple grid directly (3x3 matrix)
@@ -1950,8 +1972,8 @@ class GameController {
             choiceDiv.dataset.cost = choice.cost;
             choiceDiv.onclick = () => gameController.selectMOT4Choice(choice.id, choice.cost);
             
-            const category = enablerCategories[choice.id] || 'technology';
-            const categoryColor = categoryColors[category];
+            const pillar = enablerPillars[choice.id] || 'technology';
+            const categoryColor = categoryColors[pillar];
             const specificIcon = this.getEnablerIcon(choice.id);
             
             choiceDiv.innerHTML = `
@@ -1974,15 +1996,15 @@ class GameController {
 
     getEnablerIcon(enablerId) {
         const iconMap = {
-            'reusable_api_patterns': 'fas fa-code',
-            'industrial_data_pipelines': 'fas fa-database',
-            'privacy_by_design_data': 'fas fa-shield-alt',
-            'talent_mobility_program': 'fas fa-users',
-            'business_ai_champions': 'fas fa-trophy',
-            'ai_storytelling_communication': 'fas fa-bullhorn',
             'adoption_playbook': 'fas fa-book',
-            'clear_ownership_accountability': 'fas fa-clipboard-check',
-            'local_ai_risk_management': 'fas fa-exclamation-triangle',
+            'ai_storytelling_communication': 'fas fa-bullhorn',
+            'ai_product_teams_setup': 'fas fa-users',
+            'talent_mobility_program': 'fas fa-exchange-alt',
+            'industrialized_data_pipelines': 'fas fa-cogs',
+            'api_platform': 'fas fa-code',
+            'privacy_by_design_data': 'fas fa-shield-alt',
+            'role_responsibility_matrix': 'fas fa-clipboard-check',
+            'country_level_ai_deployment': 'fas fa-globe',
             // Phase 5 enablers
             'trusted_partner_ecosystem': 'fas fa-handshake',
             'enterprise_ai_service_layer': 'fas fa-layer-group',
@@ -1997,7 +2019,7 @@ class GameController {
 
     getCategoryTitle(category) {
         const categoryTitles = {
-            'technology': 'Technologie',
+            'technology': 'Technology',
             'gover': 'Governance',
             'people': 'People'
         };
@@ -2224,9 +2246,9 @@ class GameController {
             if (details.enablers && details.enablers.length > 0) {
                 contentHtml = `
                     <div class="choice-enablers">
-                        <h5><i class="fas fa-cogs me-2"></i>Enablers Unlocked:</h5>
+                        <h5><i class="fas fa-cogs me-2"></i>Launch 2 Enablers immediately</h5>
                         ${details.enablers.map(enabler => `
-                            <div class="choice-enabler">
+                            <div class="choice-enabler" data-enabler-id="${enabler.id}">
                                 <div class="enabler-icon ${enabler.category}">
                                     <i class="${enabler.icon}"></i>
                                 </div>
@@ -2253,6 +2275,9 @@ class GameController {
             
             container.appendChild(columnDiv);
         });
+
+        // Load descriptions from API and update tooltips
+        this.loadEnablerDescriptions();
     }
 
     async selectMOT5Choice(choiceId) {
@@ -2384,11 +2409,11 @@ class GameController {
             console.log('DEBUG showScoreScreen:', { motNumber, score, currentChoice, scoreDataChoice: scoreData.choice, currentPath: this.currentPath });
             
             if (currentChoice === 'elena' && score === 3) {
-                description = "By choosing Elena's approach, you earned 3 stars out of 3. This value-driven and culture-aligned strategy ensures you'll build a sustainable AI roadmap that inspires creativity, empowers teams, and delivers measurable business impact.";
+                description = "Excellent! By choosing Elena's approach, you earned 3 stars out of 3. This value-driven and culture-aligned strategy ensures you'll build a sustainable AI roadmap that inspires creativity, empowers teams, and delivers measurable business impact.";
             } else if (currentChoice === 'james' && score === 2) {
-                description = "By choosing James's approach, you earned 2 stars out of 3. While this technology-first strategy builds solid foundations, it may miss opportunities for immediate value creation and team engagement that could accelerate your AI transformation.";
+                description = "Good Choice! By selecting James's approach, you earned 2 stars out of 3. You chose a prudent and structured path, focusing on data, technology, and architecture — a wise move for long-term scalability. However, the risk is that your transformation could lose momentum before delivering visible value to business teams.";
             } else if (currentChoice === 'amira' && score === 1) {
-                description = "By choosing Amira's approach, you earned 1 star out of 3. While this rapid experimentation strategy enables quick learning, it lacks strategic alignment and foundational structure, potentially leading to fragmented AI initiatives and missed long-term opportunities.";
+                description = "Interesting Attempt! By following Amira's approach, you earned 1 star out of 3. Your choice shows boldness and a desire to move fast — essential qualities for innovation. But without clear governance or foundations, you risk creating fragmented initiatives and limited long-term impact. Your teams may learn quickly, but results will stay local and unsustainable.";
             } else {
                 // Fallback for other cases
                 console.log('Using fallback message for Phase 1');
@@ -2397,11 +2422,11 @@ class GameController {
         } else if (motNumber === 2) {
             // Phase 2 specific messages based on score
             if (score === 3) {
-                description = "By selecting the first three — Smart Game Design Assistant, Player Journey Optimizer, and Fraud & Integrity Detection — you earned 3 stars out of 3. You chose solutions that deliver immediate player impact while nurturing creativity and future-ready skills. PlayNext is now ready to move from vision to action.";
+                description = "Excellent! By selecting the good three — Smart Game Design Assistant, Player Journey Optimizer, and Fraud & Integrity Detection — you earned 3 stars out of 3. These initiatives deliver a good balance of visible impact for both players and internal teams, while laying the groundwork for long-term scalability. Additionally, your decisions show a clear understanding of what matters most: combining innovation, player value, and responsibility. PlayForward is now ready to move from vision to action — with focus, purpose, and measurable results.";
             } else if (score === 2) {
-                description = "You earned 2 stars out of 3 for your portfolio selection. While you've chosen some strong solutions, consider balancing immediate player impact with long-term strategic value. The optimal mix combines creative tools, player experience optimization, and security measures to build a comprehensive AI foundation.";
+                description = "Good Choice! Your portfolio includes some high-impact initiatives, but could have been even more optimized to balance value and feasibility. To strengthen your transformation, focus on alignment and execution speed.";
             } else if (score === 1) {
-                description = "You earned 1 star out of 3 for your portfolio selection. Your choices show potential, but may lack the strategic balance needed for sustainable growth. Consider selecting solutions that work together to create both immediate player value and long-term competitive advantage.";
+                description = "Interesting Attempt! Your selection shows curiosity and experimentation but lacks strategic coherence. Some of these initiatives may deliver insights, yet they won't create the momentum or credibility needed to drive company-wide transformation. To succeed, narrow your scope — choose higher-impact projects and link them directly to measurable business outcomes.";
             } else {
                 description = `Congratulations! You earned ${score} stars for this step. These stars will be a quick visual cue of your overall success throughout the rest of the game.`;
             }
@@ -2410,11 +2435,11 @@ class GameController {
             console.log('DEBUG Phase 3:', { motNumber, score, scoreData });
             console.log('motNumber === 3:', motNumber === 3);
             if (score === 3) {
-                description = "By choosing the AI Co-Creation Labs, AI & Data Foundations & AI Governance board you earned 3 stars out of 3. This choice focuses on people and collaboration — the most powerful accelerators of real adoption. Your teams now share ownership of the AI journey, turning experimentation into collective learning.";
+                description = "Excellent! By selecting the good three, you earned 3 stars out of 3. You focused on what truly accelerates adoption: leadership ownership, solid data foundations, and clear governance. Your teams are now empowered, aligned, and ready to transform early pilots into sustainable business value. PlayForward is now ready to move from vision to action — with focus, purpose, and measurable results.";
             } else if (score === 2) {
-                description = "You earned 2 stars out of 3 for your enabler selection. While you've chosen solid foundations, you may have missed opportunities to fully engage your teams in the AI transformation. Consider balancing technical infrastructure with people-focused initiatives to accelerate adoption and build lasting change.";
+                description = "Good Choice! You made strong decisions. However, your choices could be more cohesive across the three domains. To amplify impact, ensure your enablers connect leaders, tech, and governance together — so adoption grows hand-in-hand with structure and trust. Your pilots will show value, but scaling may take longer than expected.";
             } else if (score === 1) {
-                description = "You earned 1 star out of 3 for your enabler selection. Your choices show some strategic thinking, but may lack the comprehensive approach needed for sustainable AI adoption. Focus on creating both technical foundations and human-centered change to ensure your AI initiatives succeed long-term.";
+                description = "Interesting Attempt! Some key foundations are missing. Without clear governance or a strong data backbone, pilots may succeed locally yet fail to scale globally. Time to refocus on alignment before moving to scale.";
             } else {
                 description = `Congratulations! You earned ${score} stars for this step. These stars will be a quick visual cue of your overall success throughout the rest of the game.`;
             }
@@ -2424,11 +2449,11 @@ class GameController {
             console.log('DEBUG Phase 4:', { motNumber, score, scoreData });
             console.log('motNumber === 4:', motNumber === 4);
             if (score === 3) {
-                description = "By selecting Industrial Data Pipelines, Local AI Risk Management, Business AI Champions plus the Adoption Playbook you achieved the perfect balance — adoption, scalability, and trust.\n\nYou earned 3 stars out of 3.\nPlayNext is now ready to move from pilot success to enterprise-wide impact.";
+                description = "Excellent! Perfect balance! You earned 3 stars out of 3. You've mastered the art of scaling: solid foundations, empowered teams, and responsible governance. Your organization can now replicate success across markets while maintaining speed, reliability, and trust. PlayForward moves from pilot success to enterprise transformation — AI is now part of the company's daily rhythm.";
             } else if (score === 2) {
-                description = "You earned 2 stars out of 3 for your scaling enabler selection. While you've chosen solid foundations for scaling, you may have missed some key elements that ensure both technical robustness and organizational readiness. Consider balancing infrastructure investments with change management and governance to accelerate enterprise-wide adoption.";
+                description = "Good Choice! You focused on impactful enablers, but your portfolio could be better balanced between People, Technology, and Governance. Operational efficiency will increase, yet adoption or risk management might lag behind. Your scaling is on track, but true industrialization still lies ahead.";
             } else if (score === 1) {
-                description = "You earned 1 star out of 3 for your scaling enabler selection. Your choices show some strategic thinking, but may lack the comprehensive approach needed for successful enterprise-wide scaling. Focus on creating both technical foundations and human-centered change management to ensure your AI initiatives scale effectively across the organization.";
+                description = "Interesting Attempt! You activated useful levers, yet missed the full triad of enablers that turn pilots into sustainable impact. Without strong data pipelines or structured adoption support, your AI initiatives risk becoming fragmented or over-dependent on a few champions.";
             } else {
                 description = `Congratulations! You earned ${score} stars for this step. These stars will be a quick visual cue of your overall success throughout the rest of the game.`;
             }
@@ -2460,7 +2485,18 @@ class GameController {
             description = descriptions[score] || descriptions[1];
         }
         
-        document.getElementById('score-description').textContent = description;
+        // Set description with Steven's photo for Phase 1, 2, 3, and 4
+        if (motNumber === 1 || motNumber === 2 || motNumber === 3 || motNumber === 4) {
+            const descriptionElement = document.getElementById('score-description');
+            descriptionElement.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <img src="/static/images/Steven_photo.png" alt="Steven" style="width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 3px solid #007bff; flex-shrink: 0;">
+                    <div style="flex: 1;">"${description}"</div>
+                </div>
+            `;
+        } else {
+            document.getElementById('score-description').textContent = description;
+        }
         
         // Update progress squares (only if element exists)
         const progressSquares = document.getElementById('progress-squares');
@@ -2546,7 +2582,7 @@ class GameController {
                     
                     // Mettre à jour les ENABLERS par catégorie avec la nouvelle interface pédagogique
                     console.log('pedagogical_data:', dashboardData.pedagogical_data);
-                    this.updatePedagogicalCategories(dashboardData.pedagogical_data);
+                    this.updatePedagogicalPillars(dashboardData.pedagogical_data);
                     
                     // Mettre à jour les Use Cases
                     console.log('🔍 CHECKING USE CASES DATA...');
@@ -2610,9 +2646,9 @@ class GameController {
         });
     }
     
-    updatePedagogicalCategories(pedagogicalData) {
-        const pedagogicalCategories = document.getElementById('pedagogical-categories');
-        pedagogicalCategories.innerHTML = '';
+    updatePedagogicalPillars(pedagogicalData) {
+        const pedagogicalPillars = document.getElementById('pedagogical-pillars');
+        pedagogicalPillars.innerHTML = '';
         
         // Déterminer quelles phases sont complétées pour afficher seulement leurs colonnes
         const completedPhases = this.getCompletedPhases();
@@ -2670,7 +2706,7 @@ class GameController {
         };
         
         const categoryTitles = {
-            "technology": "Technologie",
+            "technology": "Technology",
             "people": "People",
             "gover": "Governance"
         };
@@ -2729,7 +2765,7 @@ class GameController {
                 categoryRow.appendChild(phaseColumn);
             });
             
-            pedagogicalCategories.appendChild(categoryRow);
+            pedagogicalPillars.appendChild(categoryRow);
         });
     }
     
@@ -2937,17 +2973,34 @@ class GameController {
     }
 
     showGlobalScoreRecap(phaseNumber, scoreData) {
+        console.log('=== showGlobalScoreRecap called ===');
+        console.log('phaseNumber:', phaseNumber);
+        console.log('scoreData:', scoreData);
+        
         // Create global score recap modal if it doesn't exist
         if (!document.getElementById('globalScoreRecapModal')) {
+            console.log('Creating globalScoreRecapModal...');
             this.createGlobalScoreRecapModal();
+        } else {
+            console.log('globalScoreRecapModal already exists');
         }
         
         // Update the content
+        console.log('Updating modal content...');
         this.updateGlobalScoreRecapContent(phaseNumber, scoreData);
         
         // Show the modal
-        const modal = new bootstrap.Modal(document.getElementById('globalScoreRecapModal'));
-        modal.show();
+        console.log('Showing modal...');
+        const modalElement = document.getElementById('globalScoreRecapModal');
+        console.log('Modal element:', modalElement);
+        
+        if (modalElement) {
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+            console.log('Modal shown successfully');
+        } else {
+            console.error('Modal element not found!');
+        }
         
         // Version 1.4: No auto-close - user must click continue button
         // Store current Phase number for continue button
@@ -2961,6 +3014,20 @@ class GameController {
                     <div class="modal-content" style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 50%, #60a5fa 100%); border: none;">
                         <div class="modal-body p-0" style="height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
                             <div class="text-center" style="max-width: 1200px; width: 90%;">
+                                <!-- Steven's Feedback Section -->
+                                <div class="steven-feedback-section mb-4" id="steven-feedback-section" style="display: none;">
+                                    <div class="row align-items-center">
+                                        <div class="col-md-3 text-center">
+                                            <img src="/static/images/Steven_photo.png" alt="Steven" class="steven-photo" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #08efff; box-shadow: 0 0 20px rgba(8, 239, 255, 0.5);">
+                                        </div>
+                                        <div class="col-md-9">
+                                            <div class="steven-message" id="steven-message" style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 15px; border-left: 4px solid #08efff; backdrop-filter: blur(10px);">
+                                                <!-- Steven's message will be populated here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <!-- Global Score Display - Compact -->
                                 <div class="global-score-display mb-3">
                                     <div class="global-score-badge" style="background: linear-gradient(135deg, #ffffff, #f8fafc); color: #1e40af; padding: 1rem; border-radius: 10px; box-shadow: 0 0 15px rgba(30, 64, 175, 0.3); border: 2px solid #60a5fa; min-height: 80px; display: flex; flex-direction: column; justify-content: center;">
@@ -3130,6 +3197,49 @@ class GameController {
         console.log('=== updateGlobalScoreRecapContent called ===');
         console.log('phaseNumber:', phaseNumber);
         console.log('scoreData:', scoreData);
+        
+        // Show Steven's feedback for Phase 1 only
+        const stevenSection = document.getElementById('steven-feedback-section');
+        const stevenMessage = document.getElementById('steven-message');
+        
+        if (phaseNumber === 1 && stevenSection && stevenMessage) {
+            stevenSection.style.display = 'block';
+            
+            // Get the choice made in Phase 1
+            const phase1Choice = this.selectedChoices.mot1;
+            console.log('Phase 1 choice:', phase1Choice);
+            
+            let message = '';
+            if (phase1Choice === 'elena') {
+                message = `
+                    <h4 style="color: #08efff; margin-bottom: 1rem; font-weight: 600;">Excellent!</h4>
+                    <p style="color: #ffffff; font-size: 1.1rem; line-height: 1.6; margin-bottom: 0;">
+                        By choosing Elena's approach, you earned 3 stars out of 3.<br>
+                        This value-driven and culture-aligned strategy ensures you'll build a sustainable AI roadmap that inspires creativity, empowers teams, and delivers measurable business impact.
+                    </p>
+                `;
+            } else if (phase1Choice === 'james') {
+                message = `
+                    <h4 style="color: #08efff; margin-bottom: 1rem; font-weight: 600;">Good Choice!</h4>
+                    <p style="color: #ffffff; font-size: 1.1rem; line-height: 1.6; margin-bottom: 0;">
+                        By selecting James's approach, you earned 2 stars out of 3. You chose a prudent and structured path, focusing on data, technology, and architecture — a wise move for long-term scalability.<br>
+                        However, the risk is that your transformation could lose momentum before delivering visible value to business teams.
+                    </p>
+                `;
+            } else if (phase1Choice === 'amira') {
+                message = `
+                    <h4 style="color: #08efff; margin-bottom: 1rem; font-weight: 600;">Interesting Attempt!</h4>
+                    <p style="color: #ffffff; font-size: 1.1rem; line-height: 1.6; margin-bottom: 0;">
+                        By following Amira's approach, you earned 1 star out of 3. Your choice shows boldness and a desire to move fast — essential qualities for innovation. But without clear governance or foundations, you risk creating fragmented initiatives and limited long-term impact.<br>
+                        Your teams may learn quickly, but results will stay local and unsustainable.
+                    </p>
+                `;
+            }
+            
+            stevenMessage.innerHTML = message;
+        } else if (stevenSection) {
+            stevenSection.style.display = 'none';
+        }
         
         // Update global score total with new scoring system
         const totalElement = document.getElementById('global-score-total');

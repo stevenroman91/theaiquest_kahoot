@@ -157,11 +157,11 @@ def api_game_config():
                 },
                 "phase4": {
                     "title": template.get_phase_title("phase4"),
-                    "description": "You now have a better idea of what needs to be done to scale AI solutions. It's time to make a decision.\nSelect the most impactful and timely enablers within your 30-point budget that will allow you to successfully scale your AI solutions to continue accelerating value delivery. Don't forget you need to balance between different categories."
+                    "description": "You now have a better idea of what needs to be done to scale AI solutions. It's time to make a decision.\nSelect the most impactful and timely enablers within your 30-point budget that will allow you to successfully scale your AI solutions to continue accelerating value delivery. Don't forget you need to balance between different pillars."
                 },
                 "phase5": {
                     "title": template.get_phase_title("phase5"),
-                    "description": "It's time to launch and scale more solutions at the enterprise level. Let's decide what actions to take!\nSelect the option that will maximize your chances of bringing the most new scaled solutions to market. Consider what you need most at this stage of transformation to scale effectively."
+                    "description": "It's time to launch and scale more solutions at the enterprise level. Let's decide what actions to take!\nSelect the option that will maximize your chances of bringing the most new fully-scaled solutions to market. Consider what you need most at this stage of the transformation to scale effectively."
                 }
             },
             "ui_text": {
@@ -609,8 +609,8 @@ def api_phase4_choices():
     game = get_game()
     choices = game.get_mot4_choices()
     
-    # Define category for each choice (corrected IDs and categories)
-    choice_categories = {
+    # Define pillar for each choice (corrected IDs and pillars)
+    choice_pillars = {
         'apis_hr_systems': 'platform_partnerships',
         'tech_stack_data_pipelines': 'platform_partnerships',
         'ai_ethics_officer': 'policies_practices',
@@ -643,7 +643,7 @@ def api_phase4_choices():
                 'title': choice.title,
                 'description': choice.description,
                 'cost': choice.cost,
-                'category': choice_categories.get(choice.id, 'people_processes'),
+                'pillar': choice_pillars.get(choice.id, 'people_processes'),
                 'enabler_id': choice_enablers.get(choice.id, 'unknown')
             }
             for choice in choices
@@ -825,7 +825,7 @@ def api_executive_dashboard():
     # Formater les ENABLERS par catégorie
     formatted_enablers_by_category = {}
     category_titles = {
-        "technology": "Technologie",
+        "technology": "Technology",
         "people": "People",
         "gover": "Governance"
     }
@@ -891,15 +891,15 @@ def api_executive_dashboard():
             if phase == 'phase4':
                 # Mapping direct pour les enablers du Step 4
                 enabler_to_category = {
-                    'reusable_api_patterns': 'technology',
-                    'industrial_data_pipelines': 'technology', 
-                    'privacy_by_design_data': 'technology',
-                    'talent_mobility_program': 'people',
-                    'business_ai_champions': 'people',
-                    'ai_storytelling_communication': 'people',
                     'adoption_playbook': 'people',
-                    'clear_ownership_accountability': 'gover',
-                    'local_ai_risk_management': 'gover'
+                    'ai_storytelling_communication': 'people',
+                    'ai_product_teams_setup': 'people',
+                    'talent_mobility_program': 'people',
+                    'industrialized_data_pipelines': 'technology',
+                    'api_platform': 'technology',
+                    'privacy_by_design_data': 'technology',
+                    'role_responsibility_matrix': 'gover',
+                    'country_level_ai_deployment': 'gover'
                 }
                 enabler_category = enabler_to_category.get(enabler, 'people')
             else:
@@ -1068,42 +1068,43 @@ def api_executive_dashboard():
             'use_cases_data': use_cases_data,
             'impact_message': impact_message,
             'phase_title': get_current_phase_title(game.current_state)
-        }
+        },
+        'dashboard_pillars': template.get_dashboard_pillars()
     })
 
 def get_personalized_step_message(mot_key, choice, score):
     """Génère un message personnalisé selon le choix et le score pour chaque étape"""
     if mot_key == 'mot1':
         if choice == 'elena' and score == 3:
-            return "By choosing Elena's approach, you earned 3 stars out of 3. This value-driven and culture-aligned strategy ensures you'll build a sustainable AI roadmap that inspires creativity, empowers teams, and delivers measurable business impact."
+            return "Excellent! By choosing Elena's approach, you earned 3 stars out of 3. This value-driven and culture-aligned strategy ensures you'll build a sustainable AI roadmap that inspires creativity, empowers teams, and delivers measurable business impact."
         elif choice == 'james' and score == 2:
-            return "By choosing James's approach, you earned 2 stars out of 3. While this technology-first strategy builds solid foundations, it may miss opportunities for immediate value creation and team engagement that could accelerate your AI transformation."
+            return "Good Choice! By selecting James's approach, you earned 2 stars out of 3. You chose a prudent and structured path, focusing on data, technology, and architecture — a wise move for long-term scalability. However, the risk is that your transformation could lose momentum before delivering visible value to business teams."
         elif choice == 'amira' and score == 1:
-            return "By choosing Amira's approach, you earned 1 star out of 3. While this rapid experimentation strategy enables quick learning, it lacks strategic alignment and foundational structure, potentially leading to fragmented AI initiatives and missed long-term opportunities."
+            return "Interesting Attempt! By following Amira's approach, you earned 1 star out of 3. Your choice shows boldness and a desire to move fast — essential qualities for innovation. But without clear governance or foundations, you risk creating fragmented initiatives and limited long-term impact. Your teams may learn quickly, but results will stay local and unsustainable."
     
     elif mot_key == 'mot2':
         if score == 3:
-            return "By selecting the first three — Smart Game Design Assistant, Player Journey Optimizer, and Fraud & Integrity Detection — you earned 3 stars out of 3. You chose solutions that deliver immediate player impact while nurturing creativity and future-ready skills. PlayNext is now ready to move from vision to action."
+            return "Excellent! By selecting the good three — Smart Game Design Assistant, Player Journey Optimizer, and Fraud & Integrity Detection — you earned 3 stars out of 3. These initiatives deliver a good balance of visible impact for both players and internal teams, while laying the groundwork for long-term scalability. Additionally, your decisions show a clear understanding of what matters most: combining innovation, player value, and responsibility. PlayForward is now ready to move from vision to action — with focus, purpose, and measurable results."
         elif score == 2:
-            return "You earned 2 stars out of 3 for your portfolio selection. While you've chosen some strong solutions, consider balancing immediate player impact with long-term strategic value. The optimal mix combines creative tools, player experience optimization, and security measures to build a comprehensive AI foundation."
+            return "Good Choice! Your portfolio includes some high-impact initiatives, but could have been even more optimized to balance value and feasibility. To strengthen your transformation, focus on alignment and execution speed."
         elif score == 1:
-            return "You earned 1 star out of 3 for your portfolio selection. Your choices show potential, but may lack the strategic balance needed for sustainable growth. Consider selecting solutions that work together to create both immediate player value and long-term competitive advantage."
+            return "Interesting Attempt! Your selection shows curiosity and experimentation but lacks strategic coherence. Some of these initiatives may deliver insights, yet they won't create the momentum or credibility needed to drive company-wide transformation. To succeed, narrow your scope — choose higher-impact projects and link them directly to measurable business outcomes."
     
     elif mot_key == 'mot3':
         if score == 3:
-            return "By choosing the AI Co-Creation Labs, AI & Data Foundations & AI Governance board you earned 3 stars out of 3. This choice focuses on people and collaboration — the most powerful accelerators of real adoption. Your teams now share ownership of the AI journey, turning experimentation into collective learning."
+            return "Excellent! By selecting the good three, you earned 3 stars out of 3. You focused on what truly accelerates adoption: leadership ownership, solid data foundations, and clear governance. Your teams are now empowered, aligned, and ready to transform early pilots into sustainable business value. PlayForward is now ready to move from vision to action — with focus, purpose, and measurable results."
         elif score == 2:
-            return "You earned 2 stars out of 3 for your enabler selection. While you've chosen solid foundations, you may have missed opportunities to fully engage your teams in the AI transformation. Consider balancing technical infrastructure with people-focused initiatives to accelerate adoption and build lasting change."
+            return "Good Choice! You made strong decisions. However, your choices could be more cohesive across the three domains. To amplify impact, ensure your enablers connect leaders, tech, and governance together — so adoption grows hand-in-hand with structure and trust. Your pilots will show value, but scaling may take longer than expected."
         elif score == 1:
-            return "You earned 1 star out of 3 for your enabler selection. Your choices show some strategic thinking, but may lack the comprehensive approach needed for sustainable AI adoption. Focus on creating both technical foundations and human-centered change to ensure your AI initiatives succeed long-term."
+            return "Interesting Attempt! Some key foundations are missing. Without clear governance or a strong data backbone, pilots may succeed locally yet fail to scale globally. Time to refocus on alignment before moving to scale."
     
     elif mot_key == 'mot4':
         if score == 3:
-            return "By selecting Industrial Data Pipelines, Local AI Risk Management, Business AI Champions plus the Adoption Playbook you achieved the perfect balance — adoption, scalability, and trust. You earned 3 stars out of 3. PlayNext is now ready to move from pilot success to enterprise-wide impact."
+            return "Excellent! Perfect balance! You earned 3 stars out of 3. You've mastered the art of scaling: solid foundations, empowered teams, and responsible governance. Your organization can now replicate success across markets while maintaining speed, reliability, and trust. PlayForward moves from pilot success to enterprise transformation — AI is now part of the company's daily rhythm."
         elif score == 2:
-            return "You earned 2 stars out of 3 for your scaling enabler selection. While you've chosen solid foundations for scaling, you may have missed some key elements that ensure both technical robustness and organizational readiness. Consider balancing infrastructure investments with change management and governance to accelerate enterprise-wide adoption."
+            return "Good Choice! You focused on impactful enablers, but your portfolio could be better balanced between People, Technology, and Governance. Operational efficiency will increase, yet adoption or risk management might lag behind. Your scaling is on track, but true industrialization still lies ahead."
         elif score == 1:
-            return "You earned 1 star out of 3 for your scaling enabler selection. Your choices show some strategic thinking, but may lack the comprehensive approach needed for successful enterprise-wide scaling. Focus on creating both technical foundations and human-centered change management to ensure your AI initiatives scale effectively across the organization."
+            return "Interesting Attempt! You activated useful levers, yet missed the full triad of enablers that turn pilots into sustainable impact. Without strong data pipelines or structured adoption support, your AI initiatives risk becoming fragmented or over-dependent on a few champions."
     
     elif mot_key == 'mot5':
         if choice == 'full_speed_on_people' and score == 3:
