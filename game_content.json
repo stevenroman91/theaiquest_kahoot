@@ -89,40 +89,46 @@
       "description": "Connectez-vous pour commencer votre transformation IA"
     },
     "welcome_page": {
-      "title": "Welcome !",
-      "rich_text": "You are the AI Transformation Leader at PlayForward, a leading online betting company with 1800 employees worldwide. Facing fast-moving competition and evolving player expectations, the company must reinvent how it creates, delivers, and scales innovation.<br><br>Your mission: define how AI can accelerate creativity and performance — without compromising the culture, values, and human spirit that make PlayForward unique.",
+      "title": "Welcome!",
+      "rich_text": "You are Sophie, the AI Director at PlayForward, a leading Online Betting and Lottery company with 1800 employees worldwide. Facing fast-moving competition and evolving player expectations, the company must reinvent how it creates, delivers, and scales innovation.<br><br>Your mission: define how AI can accelerate creativity and performance — without compromising the culture, values, and human spirit that make PlayForward unique.",
       "button_text": "Start the Journey"
     },
     "introduction_page": {
       "title": "Introduction",
       "subtitle": "Strategic Assessment Complete",
-      "description": "Following the first strategic discussions, Sophie has chosen a value-driven approach with Elena. Over the past weeks, the AI team has assessed potential opportunities across production, marketing, operations, and player engagement. Now Marcus expects Sophie to present the most promising use cases — the ones that deliver measurable impact quickly, with reasonable effort and manageable risk.",
-      "objective": "Your objective is to prioritize where AI can create visible value while keeping complexity under control.",
+      "description": "Following the first strategic discussions, Sophie – the AI Director – decided to go with the value-driven approach of Elena. Over the past weeks, the AI team assessed potential AI opportunities across production, marketing, operations, and player engagement. Now, Marcus – the CEO – expects Sophie to present a synthesis of the most promising use cases — the ones that deliver measurable impact quickly, with reasonable effort and manageable risk.",
+      "objective": "Your objective is now to prioritize where AI can create visible value while keeping complexity under control. Which AI use cases will you launch?",
       "button_text": "Continue"
     },
     "teams_meeting_page": {
       "title": "Teams Meeting",
       "subtitle": "Strategy Workshop",
-      "description": "Sophie is now organizing a strategy workshop with three key stakeholders — the CIO, the Strategy & Change Director, and the Marketing & Player Experience Director — to define how AI should be integrated into the company's innovation and production model.",
+      "description": "Sophie is now organizing a strategy workshop with three key stakeholders — the IT Director, the Strategy & Change Director, and the Marketing & Player Experience Director — to define how AI should be integrated into the company's innovation and production model.",
       "button_text": "Join Teams meeting"
     },
     "step1_followup_page": {
-      "title": "STEP 2: Building Your AI Use Case Portfolio",
+      "title": "STEP 2: Building Your AI Use Cases Portfolio",
       "subtitle": "Step 1 Follow-up",
-      "description": "Following the first strategic discussions, Sophie has chosen a value-driven approach with Elena. Over the past weeks, the AI team has assessed potential opportunities across production, marketing, operations, and player engagement. Now Marcus expects Sophie to present the most promising use cases — the ones that deliver measurable impact quickly, with reasonable effort and manageable risk.",
-      "objective": "Your objective is to prioritize where AI can create visible value while keeping complexity under control.",
+      "description": "Following the first strategic discussions, Sophie – the AI Director – decided to go with the value-driven approach of Elena. Over the past weeks, the AI team assessed potential AI opportunities across production, marketing, operations, and player engagement. Now, Marcus – the CEO – expects Sophie to present a synthesis of the most promising use cases — the ones that deliver measurable impact quickly, with reasonable effort and manageable risk.",
+      "objective": "Your objective is now to prioritize where AI can create visible value while keeping complexity under control. Which AI use cases will you launch?",
       "button_text": "Continue to Step 2"
     },
     "pilot_step_page": {
       "title": "STEP 3: Launching Your Priority AI Pilots",
       "subtitle": "Launching Your Priority AI Pilots",
-      "description": "After several months of scaling, AI and GenAI are now part of PlayNext's daily rhythm.",
+      "description": "The selected projects are now moving into pilot phase. Each team has started working with vendors, datasets, and internal champions. Sophie's next challenge is to ensure that these pilots not only deliver results but also that the teams invest on the right enablers that accelerate transformation, build trust, and make change sustainable. Which enablers will you choose?",
       "button_text": "Continue"
+    },
+    "step4_transition_page": {
+      "title": "STEP 4: Scaling Your AI and GenAI Solutions",
+      "subtitle": "Scaling Your AI and GenAI Solutions",
+      "description": "The first pilots have delivered measurable results: faster creation cycles, better player engagement, and higher satisfaction. Now, Sophie faces her biggest challenge yet — scaling success across the whole company.",
+      "button_text": "Continue to Step 4"
     },
     "enterprise_scaling_page": {
       "title": "STEP 5: Deploying AI Across the Organization",
       "subtitle": "Scaling Your AI and GenAI Solutions",
-      "description": "After several months of scaling, AI and GenAI are now part of PlayNext's daily rhythm.",
+      "description": "After several months of scaling, AI and GenAI are now part of PlayForward's daily rhythm.\nThe company's success has caught the attention of the executive committee — who now want to accelerate even further, extending AI across all studios, markets, and business functions.\nSophie faces a new challenge: scaling not just systems, but capabilities — data, skills, governance, and partnerships — to make AI truly enterprise-wide.",
       "button_text": "Continue"
     }
   },
@@ -185,8 +191,8 @@
       }
     },
     "step2": {
-      "title": "STEP 2: Building Your AI Use Case Portfolio",
-      "description": "Now that you've defined your strategic approach, it's time to identify the most promising AI use cases.",
+      "title": "STEP 2: Building Your AI Use Cases Portfolio",
+      "description": "Among the five AI solutions highlighted on the matrix, which three will you select and implement first?",
       "video": "phase_2.mp4"
     },
     "step3": {
@@ -212,24 +218,21 @@
       "video_file": "phase_1.mp4",
       "choices": {
         "elena": {
-          "title": "Elena: Map where AI creates the most value and align with company culture",
-          "description": "Transformation without structure leads to chaos. If we deploy AI too fast, we'll create silos, duplicated tools, and confusion. We need to start by mapping where AI adds the most value — identify the high-impact use cases and build around them.",
+          "title": "Map where AI creates the most value and align with company culture",
           "enablers": [
-            "ai_value_opportunities",
-            "ai_benchmark_in_gaming"
+            "ai_value_opportunities_gaming",
+            "ai_tech_benchmark"
           ]
         },
         "james": {
-          "title": "James: Build strong foundations: secure data, tools, and architecture first",
-          "description": "Without solid data foundations, this won't scale. We'll soon face a surge in talent data and analytics needs. My recommendation: select a robust AI platform now. BusinessAI Pro is the market leader and offers great terms if we sign an exclusive deal. Without this, we risk chaos later.",
+          "title": "Build strong foundations: secure data, tools, and architecture first",
           "enablers": [
-            "ai_tech_strategic_partnership",
-            "bulk_data_transfert"
+            "sourcing_ai_tech",
+            "bulk_data_migration"
           ]
         },
         "amira": {
-          "title": "Amira: Act fast - democratize AI, let teams experiment immediately",
-          "description": "From a market standpoint, speed is everything. Players' expectations change weekly — if we hesitate, we lose them. We should empower our teams to experiment with AI tools right now: content generation, campaign optimization, player segmentation. Let them test, iterate, and learn fast.",
+          "title": "Act fast - democratize AI, let teams experiment immediately",
           "use_cases": [
             "automated_banners_generation",
             "customer_email_classifier",
@@ -288,65 +291,65 @@
       "description": "Build AI capabilities and teams",
       "video_file": "phase_3.mp4",
       "choices": {
-        "ai_data_foundations": {
-          "title": "AI & Data Foundations",
-          "description": "Evolve hybrid data platform (warehouse + lakehouse) to an Agentic Lakehouse platform, model registry and secure model hosting, with governed Data Products exposed through the Data Marketplace.",
+        "ai_data_platform_modernization": {
+          "title": "AI & Data platform modernization",
+          "description": "Evolve hybrid data platform (warehouse + lakehouse) to a modern Lakehouse platform, model registry and secure model hosting, with governed Data Products exposed through the Data Marketplace.",
           "enablers": [
-            "ai_data_foundations"
+            "ai_data_platform_modernization"
           ]
         },
-        "model_automation_framework": {
-          "title": "Model Automation Framework",
+        "automation_ai_models_deployment": {
+          "title": "Automation of AI models deployment",
           "description": "Implement automated and standardized practices (MLOps & FMOps) to seamlessly deploy, monitor, and maintain AI and foundational models in production, ensuring scalability, reliability, and faster time-to-value.",
           "enablers": [
-            "model_automation_framework"
+            "automation_ai_models_deployment"
           ]
         },
-        "data_readiness_review": {
-          "title": "Data Readiness Review",
-          "description": "Maintain an enterprise view of Data Products (availability, quality, lineage, ownership) to inform AI feasibility and enrichment opportunities.",
+        "data_quality_tooling": {
+          "title": "Data Quality tooling",
+          "description": "Implement automated tools to monitor and improve data quality across all sources. Ensure reliable, consistent and traceable data feed into AI models and business dashboards.",
           "enablers": [
-            "data_readiness_review"
+            "data_quality_tooling"
           ]
         },
         "ai_leadership_program": {
-          "title": "AI Leadership Program",
+          "title": "AI leadership program",
           "description": "Run focused learning for leaders on AI potential, risk, and value realization, anchored in company use cases and leadership toolkits (ethics, governance, talent).",
           "enablers": [
             "ai_leadership_program"
           ]
         },
         "hands_on_ai_bootcamp": {
-          "title": "Hands-On AI Bootcamp for Teams",
-          "description": "A practical upskilling program for delivery teams (designers, analysts, and operators) to master generative and predictive AI tools.",
+          "title": "Hands-On AI Bootcamp for teams",
+          "description": "A practical upskilling program for delivery teams — designers, analysts, and operators — to master generative and predictive AI tools.",
           "enablers": [
             "hands_on_ai_bootcamp"
           ]
         },
-        "ai_co_creation_labs": {
-          "title": "AI Co-Creation Labs",
-          "description": "Bring together representative end‑users to collaboratively shape future workflows, prototype AI‑enabled processes, and run in‑context tests to confirm usability and business fit before scaling.",
+        "business_ai_champions": {
+          "title": "Business AI Champions",
+          "description": "Assign accountable sponsors in each line of business to steer adoption, ROI, and alignment of AI initiatives to strategic goals.",
           "enablers": [
-            "ai_co_creation_labs"
+            "business_ai_champions"
           ]
         },
-        "responsible_ai_framework": {
-          "title": "Responsible AI Framework",
-          "description": "Integrating responsible AI duties into leadership and expert roles to make ethics part of daily decision-making.",
+        "responsible_ai_guidelines": {
+          "title": "Responsible AI guidelines",
+          "description": "Integrating responsible AI duties (carbon cost, GDPR, …) into leadership and expert roles to make ethics part of daily decision-making.",
           "enablers": [
-            "responsible_ai_framework"
+            "responsible_ai_guidelines"
           ]
         },
         "ai_governance_roadmap": {
           "title": "AI Governance Roadmap",
-          "description": "Establish clear governance structures, roles, and processes to ensure AI initiatives align with business objectives and regulatory requirements.",
+          "description": "Define milestones for methods, tooling, controls, and reporting aligned with EU AI Act and internal ethics/security baselines.",
           "enablers": [
             "ai_governance_roadmap"
           ]
         },
         "ai_governance_board": {
-          "title": "AI Governance Board",
-          "description": "Create a cross-functional board to oversee AI strategy, risk management, and ethical considerations.",
+          "title": "AI Governance board",
+          "description": "Run a first‑line review board for AI initiatives, enforce good‑practice guides, and schedule periodic audits over lifecycle.",
           "enablers": [
             "ai_governance_board"
           ]
@@ -359,77 +362,77 @@
       "video_file": "phase_4.mp4",
       "budget": 30,
       "choices": {
-        "reusable_api_patterns": {
-          "title": "Reusable API Patterns",
-          "description": "Standardize API patterns for AI services to enable faster development and better integration.",
+        "adoption_playbook": {
+          "title": "Adoption Playbook",
+          "description": "Apply structured change management (personas, champions, enablement, measurement) from day one of delivery, not after go-live.",
           "cost": 5,
-          "enablers_1_star": ["reusable_api_patterns"],
-          "enablers_2_stars": ["reusable_api_patterns"],
-          "enablers_3_stars": ["reusable_api_patterns"]
-        },
-        "industrial_data_pipelines": {
-          "title": "Industrial Data Pipelines",
-          "description": "Build robust, scalable data pipelines to support AI workloads across the organization.",
-          "cost": 10,
-          "enablers_1_star": ["industrial_data_pipelines"],
-          "enablers_2_stars": ["industrial_data_pipelines"],
-          "enablers_3_stars": ["industrial_data_pipelines"]
-        },
-        "privacy_by_design_data": {
-          "title": "Privacy by Design Data",
-          "description": "Implement privacy-first data practices to ensure compliance and build trust.",
-          "cost": 5,
-          "enablers_1_star": ["privacy_by_design_data"],
-          "enablers_2_stars": ["privacy_by_design_data"],
-          "enablers_3_stars": ["privacy_by_design_data"]
-        },
-        "talent_mobility_program": {
-          "title": "Talent Mobility Program",
-          "description": "Create programs to help employees transition into AI roles and develop new skills.",
-          "cost": 5,
-          "enablers_1_star": ["talent_mobility_program"],
-          "enablers_2_stars": ["talent_mobility_program"],
-          "enablers_3_stars": ["talent_mobility_program"]
-        },
-        "business_ai_champions": {
-          "title": "Business AI Champions",
-          "description": "Identify and develop AI champions across business units to drive adoption.",
-          "cost": 5,
-          "enablers_1_star": ["business_ai_champions"],
-          "enablers_2_stars": ["business_ai_champions"],
-          "enablers_3_stars": ["business_ai_champions"]
+          "enablers_1_star": ["adoption_playbook"],
+          "enablers_2_stars": ["adoption_playbook"],
+          "enablers_3_stars": ["adoption_playbook"]
         },
         "ai_storytelling_communication": {
-          "title": "AI Storytelling Communication",
-          "description": "Develop communication strategies to share AI success stories and build excitement.",
+          "title": "AI Storytelling & Communication",
+          "description": "Share practical wins and expectations via internal channels (newsletters, townhalls, short videos) to build momentum and clarity.",
           "cost": 5,
           "enablers_1_star": ["ai_storytelling_communication"],
           "enablers_2_stars": ["ai_storytelling_communication"],
           "enablers_3_stars": ["ai_storytelling_communication"]
         },
-        "adoption_playbook": {
-          "title": "Adoption Playbook",
-          "description": "Create a comprehensive playbook for rolling out AI solutions across the organization.",
+        "ai_product_teams_setup": {
+          "title": "AI Product teams setup",
+          "description": "Reorganise ways of working and collocate our Business, Data & Tech teams to collaboratively build prototypes.",
           "cost": 10,
-          "enablers_1_star": ["adoption_playbook"],
-          "enablers_2_stars": ["adoption_playbook"],
-          "enablers_3_stars": ["adoption_playbook"]
+          "enablers_1_star": ["ai_product_teams_setup"],
+          "enablers_2_stars": ["ai_product_teams_setup"],
+          "enablers_3_stars": ["ai_product_teams_setup"]
         },
-        "clear_ownership_accountability": {
-          "title": "Clear Ownership & Accountability",
-          "description": "Establish clear ownership structures and accountability frameworks for AI initiatives.",
+        "talent_mobility_program": {
+          "title": "Talent mobility program",
+          "description": "Encourage internal moves and communities of practice for AI/data roles; complement with early-career rotations to develop multi-disciplinary skills.",
           "cost": 5,
-          "enablers_1_star": ["clear_ownership_accountability"],
-          "enablers_2_stars": ["clear_ownership_accountability"],
-          "enablers_3_stars": ["clear_ownership_accountability"]
+          "enablers_1_star": ["talent_mobility_program"],
+          "enablers_2_stars": ["talent_mobility_program"],
+          "enablers_3_stars": ["talent_mobility_program"]
         },
-        "local_ai_risk_management": {
-          "title": "Local AI Risk Management",
-          "description": "Implement localized risk management practices for AI deployments.",
+        "industrialized_data_pipelines": {
+          "title": "Industrialized Data Pipelines",
+          "description": "Provide a standardized toolbox (ingestion, transformation, orchestration, observability) aligned to our lakehouse and cloud roadmaps for repeatable, auditable pipelines.",
+          "cost": 10,
+          "enablers_1_star": ["industrialized_data_pipelines"],
+          "enablers_2_stars": ["industrialized_data_pipelines"],
+          "enablers_3_stars": ["industrialized_data_pipelines"]
+        },
+        "api_platform": {
+          "title": "API Platform",
+          "description": "Deploy API/event standards and platform so that data and models flow reliably across internal platforms and trusted third parties.",
           "cost": 5,
-          "enablers_1_star": ["local_ai_risk_management"],
-          "enablers_2_stars": ["local_ai_risk_management"],
-          "enablers_3_stars": ["local_ai_risk_management"]
+          "enablers_1_star": ["api_platform"],
+          "enablers_2_stars": ["api_platform"],
+          "enablers_3_stars": ["api_platform"]
+        },
+        "privacy_by_design_data": {
+          "title": "Privacy-by-design data for AI",
+          "description": "Codify data collection, masking, and synthetic-data practices that respect AI-regulation expectations (fairness, transparency, privacy) from design to operation.",
+          "cost": 5,
+          "enablers_1_star": ["privacy_by_design_data"],
+          "enablers_2_stars": ["privacy_by_design_data"],
+          "enablers_3_stars": ["privacy_by_design_data"]
+        },
+        "role_responsibility_matrix": {
+          "title": "Role and responsibility matrix",
+          "description": "Clarify roles across data, IT, legal, security, and business risk for policy upkeep, approvals, monitoring, and incident handling.",
+          "cost": 5,
+          "enablers_1_star": ["role_responsibility_matrix"],
+          "enablers_2_stars": ["role_responsibility_matrix"],
+          "enablers_3_stars": ["role_responsibility_matrix"]
+        },
+        "country_level_ai_deployment": {
+          "title": "Country-level AI deployment plan",
+          "description": "Assess regulatory, privacy, and ethical risks for each deployment geography and define clear mitigation, escalation, and compliance protocols before go-live.",
+          "cost": 5,
+          "enablers_1_star": ["country_level_ai_deployment"],
+          "enablers_2_stars": ["country_level_ai_deployment"],
+          "enablers_3_stars": ["country_level_ai_deployment"]
         }
       }
     },
@@ -439,7 +442,7 @@
       "video_file": "phase_5_1.mp4",
       "choices": {
         "ai_for_all": {
-          "title": "AI for all: Turn AI into a company-wide service by communicating ethical standards and sharing tools across teams.",
+          "title": "AI for all",
           "description": "Turn AI into a company-wide service by communicating ethical standards and sharing tools across teams.",
           "icon": "fas fa-share-alt",
           "enablers_1_star": [
@@ -459,7 +462,7 @@
           ]
         },
         "continuous_capability_building": {
-          "title": "Continuous capability building: Define a long-term roadmap for AI governance, develop preferred supplier partnerships, and expand the AI Academy to strengthen internal skills.",
+          "title": "Continuous capability building",
           "description": "Define a long-term roadmap for AI governance, develop preferred supplier partnerships, and expand the AI Academy to strengthen internal skills.",
           "icon": "fas fa-graduation-cap",
           "enablers_1_star": [
@@ -476,7 +479,7 @@
           ]
         },
         "full_speed_on_people": {
-          "title": "Full speed on people: Create a dedicated AI Hub, formalize partnerships, invest in recruiting top AI talents, and grow internal expertise through the AI Academy.",
+          "title": "Full speed on people",
           "description": "Create a dedicated AI Hub, formalize partnerships, invest in recruiting top AI talents, and grow internal expertise through the AI Academy.",
           "icon": "fas fa-users",
           "enablers_1_star": [
@@ -520,6 +523,30 @@
       "icon": "fas fa-balance-scale",
       "category": "technology"
     },
+    "ai_value_opportunities_gaming": {
+      "title": "AI Value Opportunities in gaming",
+      "description": "Quantify and assess where augmentation and automation bring the most impact across teams (game design, customer support, engineering, corporate functions), using pilot evidence and value notes.",
+      "icon": "fas fa-chart-line",
+      "category": "gover"
+    },
+    "ai_tech_benchmark": {
+      "title": "AI Tech benchmark",
+      "description": "Systematically benchmark AI/GenAI and data solutions, documenting value, TCO, integration complexity, and fit with our reference",
+      "icon": "fas fa-search",
+      "category": "technology"
+    },
+    "sourcing_ai_tech": {
+      "title": "Sourcing of an AI-tech",
+      "description": "Purchase licences for a small set of core partners (ScaleAI Pro, Mistral, Leonardo.ai, Footovision, ...), organize roadshows across Bus and functions and train the first 100",
+      "icon": "fas fa-shopping-cart",
+      "category": "technology"
+    },
+    "bulk_data_migration": {
+      "title": "Bulk Data Migration",
+      "description": "Extract, transform and load massively all the key datasets from core systems (ERP, CRM, ...) to the AI tech platform.",
+      "icon": "fas fa-exchange-alt",
+      "category": "technology"
+    },
     "Fraud & Integrity Detection": {
       "title": "Fraud & Integrity Detection",
       "description": "Machine learning system that spots irregular in-game transactions and protects player trust.",
@@ -545,112 +572,112 @@
       "description": "Internal tool to track AI skills and training needs across teams.",
       "category": "technology"
     },
-    "ai_data_foundations": {
-      "title": "AI & Data Foundations",
-      "description": "Evolve hybrid data platform to an Agentic Lakehouse platform with governed Data Products.",
+    "ai_data_platform_modernization": {
+      "title": "AI & Data platform modernization",
+      "description": "Evolve hybrid data platform (warehouse + lakehouse) to a modern Lakehouse platform, model registry and secure model hosting, with governed Data Products exposed through the Data Marketplace.",
       "icon": "fas fa-database",
       "category": "technology"
     },
-    "model_automation_framework": {
-      "title": "Model Automation Framework",
-      "description": "Implement MLOps & FMOps practices for seamless AI model deployment and monitoring.",
+    "automation_ai_models_deployment": {
+      "title": "Automation of AI models deployment",
+      "description": "Implement automated and standardized practices (MLOps & FMOps) to seamlessly deploy, monitor, and maintain AI and foundational models in production, ensuring scalability, reliability, and faster time-to-value.",
       "icon": "fas fa-robot",
       "category": "technology"
     },
-    "data_readiness_review": {
-      "title": "Data Readiness Review",
-      "description": "Maintain enterprise view of Data Products to inform AI feasibility and enrichment opportunities.",
+    "data_quality_tooling": {
+      "title": "Data Quality tooling",
+      "description": "Implement automated tools to monitor and improve data quality across all sources. Ensure reliable, consistent and traceable data feed into AI models and business dashboards.",
       "icon": "fas fa-clipboard-check",
       "category": "technology"
     },
     "ai_leadership_program": {
-      "title": "AI Leadership Program",
-      "description": "Focused learning for leaders on AI potential, risk, and value realization.",
+      "title": "AI leadership program",
+      "description": "Run focused learning for leaders on AI potential, risk, and value realization, anchored in company use cases and leadership toolkits (ethics, governance, talent).",
       "icon": "fas fa-graduation-cap",
       "category": "people"
     },
     "hands_on_ai_bootcamp": {
-      "title": "Hands-On AI Bootcamp",
-      "description": "Practical upskilling program for delivery teams to master AI tools.",
+      "title": "Hands-On AI Bootcamp for teams",
+      "description": "A practical upskilling program for delivery teams — designers, analysts, and operators — to master generative and predictive AI tools.",
       "icon": "fas fa-code",
       "category": "people"
     },
-    "ai_co_creation_labs": {
-      "title": "AI Co-Creation Labs",
-      "description": "Collaborative spaces for end-users to shape AI-enabled workflows and processes.",
-      "icon": "fas fa-flask",
+    "business_ai_champions": {
+      "title": "Business AI Champions",
+      "description": "Assign accountable sponsors in each line of business to steer adoption, ROI, and alignment of AI initiatives to strategic goals.",
+      "icon": "fas fa-trophy",
       "category": "people"
     },
-    "responsible_ai_framework": {
-      "title": "Responsible AI Framework",
-      "description": "Integrate responsible AI duties into leadership and expert roles.",
+    "responsible_ai_guidelines": {
+      "title": "Responsible AI guidelines",
+      "description": "Integrating responsible AI duties (carbon cost, GDPR, …) into leadership and expert roles to make ethics part of daily decision-making.",
       "icon": "fas fa-shield-alt",
       "category": "gover"
     },
     "ai_governance_roadmap": {
       "title": "AI Governance Roadmap",
-      "description": "Establish clear governance structures, roles, and processes for AI initiatives.",
+      "description": "Define milestones for methods, tooling, controls, and reporting aligned with EU AI Act and internal ethics/security baselines.",
       "icon": "fas fa-route",
       "category": "gover"
     },
     "ai_governance_board": {
-      "title": "AI Governance Board",
-      "description": "Cross-functional board to oversee AI strategy, risk management, and ethics.",
+      "title": "AI Governance board",
+      "description": "Run a first‑line review board for AI initiatives, enforce good‑practice guides, and schedule periodic audits over lifecycle.",
       "icon": "fas fa-gavel",
       "category": "gover"
     },
-    "reusable_api_patterns": {
-      "title": "Reusable API Patterns",
-      "description": "Standardize API patterns for AI services to enable faster development.",
-      "icon": "fas fa-code",
-      "category": "technology"
-    },
-    "industrial_data_pipelines": {
-      "title": "Industrial Data Pipelines",
-      "description": "Build robust, scalable data pipelines to support AI workloads.",
-      "icon": "fas fa-cogs",
-      "category": "technology"
-    },
-    "privacy_by_design_data": {
-      "title": "Privacy by Design Data",
-      "description": "Implement privacy-first data practices to ensure compliance and build trust.",
-      "icon": "fas fa-shield-alt",
-      "category": "gover"
-    },
-    "talent_mobility_program": {
-      "title": "Talent Mobility Program",
-      "description": "Create programs to help employees transition into AI roles and develop new skills.",
-      "icon": "fas fa-users",
-      "category": "people"
-    },
-    "business_ai_champions": {
-      "title": "Business AI Champions",
-      "description": "Identify and develop AI champions across business units to drive adoption.",
-      "icon": "fas fa-trophy",
-      "category": "people"
-    },
-    "ai_storytelling_communication": {
-      "title": "AI Storytelling Communication",
-      "description": "Develop communication strategies to share AI success stories and build excitement.",
-      "icon": "fas fa-bullhorn",
-      "category": "people"
-    },
     "adoption_playbook": {
       "title": "Adoption Playbook",
-      "description": "Create a comprehensive playbook for rolling out AI solutions across the organization.",
+      "description": "Apply structured change management (personas, champions, enablement, measurement) from day one of delivery, not after go-live.",
       "icon": "fas fa-book",
       "category": "people"
     },
-    "clear_ownership_accountability": {
-      "title": "Clear Ownership & Accountability",
-      "description": "Establish clear ownership structures and accountability frameworks for AI initiatives.",
+    "ai_storytelling_communication": {
+      "title": "AI Storytelling & Communication",
+      "description": "Share practical wins and expectations via internal channels (newsletters, townhalls, short videos) to build momentum and clarity.",
+      "icon": "fas fa-bullhorn",
+      "category": "people"
+    },
+    "ai_product_teams_setup": {
+      "title": "AI Product teams setup",
+      "description": "Reorganise ways of working and collocate our Business, Data & Tech teams to collaboratively build prototypes.",
+      "icon": "fas fa-users",
+      "category": "people"
+    },
+    "talent_mobility_program": {
+      "title": "Talent mobility program",
+      "description": "Encourage internal moves and communities of practice for AI/data roles; complement with early-career rotations to develop multi-disciplinary skills.",
+      "icon": "fas fa-exchange-alt",
+      "category": "people"
+    },
+    "industrialized_data_pipelines": {
+      "title": "Industrialized Data Pipelines",
+      "description": "Provide a standardized toolbox (ingestion, transformation, orchestration, observability) aligned to our lakehouse and cloud roadmaps for repeatable, auditable pipelines.",
+      "icon": "fas fa-cogs",
+      "category": "technology"
+    },
+    "api_platform": {
+      "title": "API Platform",
+      "description": "Deploy API/event standards and platform so that data and models flow reliably across internal platforms and trusted third parties.",
+      "icon": "fas fa-code",
+      "category": "technology"
+    },
+    "privacy_by_design_data": {
+      "title": "Privacy-by-design data for AI",
+      "description": "Codify data collection, masking, and synthetic-data practices that respect AI-regulation expectations (fairness, transparency, privacy) from design to operation.",
+      "icon": "fas fa-shield-alt",
+      "category": "technology"
+    },
+    "role_responsibility_matrix": {
+      "title": "Role and responsibility matrix",
+      "description": "Clarify roles across data, IT, legal, security, and business risk for policy upkeep, approvals, monitoring, and incident handling.",
       "icon": "fas fa-clipboard-check",
       "category": "gover"
     },
-    "local_ai_risk_management": {
-      "title": "Local AI Risk Management",
-      "description": "Implement localized risk management practices for AI deployments.",
-      "icon": "fas fa-exclamation-triangle",
+    "country_level_ai_deployment": {
+      "title": "Country-level AI deployment plan",
+      "description": "Assess regulatory, privacy, and ethical risks for each deployment geography and define clear mitigation, escalation, and compliance protocols before go-live.",
+      "icon": "fas fa-globe",
       "category": "gover"
     },
     "trusted_partner_ecosystem": {
@@ -699,7 +726,7 @@
     "automated_banners_generation": {
       "title": "Automated Banners Generation",
       "description": "AI-powered system that creates personalized marketing banners for different player segments.",
-      "icon": "fas fa-image"
+      "icon": "fas fa-paint-brush"
     },
     "customer_email_classifier": {
       "title": "Customer Email Classifier",
@@ -754,9 +781,9 @@
   "dashboard": {
     "title": "Executive Dashboard",
     "subtitle": "Track your AI transformation progress",
-    "categories": {
+    "pillars": {
       "technology": {
-        "title": "Technologie",
+        "title": "Technology",
         "description": "AI infrastructure, tools, and strategic partnerships"
       },
         "gover": {

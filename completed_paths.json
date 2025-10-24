@@ -1,74 +1,70 @@
 [
   {
-    "mot1_choice": "elena",
+    "mot1_choice": "james",
     "mot2_choices": [
       "fraud_integrity_detection",
       "smart_game_design_assistant",
       "player_journey_optimizer"
     ],
     "mot3_choices": {
-      "gover": "ai_governance_board",
+      "technology": "data_readiness_review",
       "people": "ai_co_creation_labs",
-      "technology": "ai_data_foundations"
+      "gover": "ai_governance_board"
     },
     "mot4_choices": [
-      "industrial_data_pipelines",
-      "business_ai_champions",
-      "adoption_playbook",
-      "local_ai_risk_management"
+      "local_ai_risk_management",
+      "clear_ownership_accountability"
     ],
-    "mot5_choice": "continuous_capability_building",
-    "total_score": 14,
-    "stars": 2,
+    "mot5_choice": "ai_for_all",
+    "total_score": 9,
+    "stars": 1,
     "mot_scores": {
-      "mot1": 3,
+      "mot1": 2,
       "mot2": 3,
-      "mot3": 3,
-      "mot4": 3,
-      "mot5": 2
+      "mot3": 2,
+      "mot4": 1,
+      "mot5": 1
     },
     "unlocked_enablers": [
-      "local_ai_risk_management",
-      "early_career_pipeline_expert_retention",
-      "adoption_playbook",
+      "trusted_partner_ecosystem",
       "Smart Game Design Assistant",
-      "group_responsible_ai_awareness",
-      "industrial_data_pipelines",
-      "ai_governance_board",
-      "ai_benchmark_in_gaming",
-      "business_ai_champions",
+      "local_ai_risk_management",
+      "data_readiness_review",
       "Player Journey Optimizer",
-      "ai_value_opportunities",
-      "ai_co_creation_labs",
+      "clear_ownership_accountability",
+      "ai_collaboration_hub",
       "Fraud & Integrity Detection",
-      "ai_data_foundations"
+      "ai_tech_strategic_partnership",
+      "ai_governance_board",
+      "ai_co_creation_labs",
+      "bulk_data_transfert",
+      "enterprise_ai_service_layer"
     ],
     "unlocked_enablers_by_category": {
       "technology": [
+        "trusted_partner_ecosystem",
         "Smart Game Design Assistant",
-        "industrial_data_pipelines",
-        "ai_benchmark_in_gaming",
         "Player Journey Optimizer",
+        "data_readiness_review",
+        "ai_collaboration_hub",
         "Fraud & Integrity Detection",
-        "ai_data_foundations"
+        "ai_tech_strategic_partnership",
+        "bulk_data_transfert",
+        "enterprise_ai_service_layer"
       ],
       "gover": [
-        "group_responsible_ai_awareness",
-        "ai_governance_board",
-        "local_ai_risk_management"
+        "clear_ownership_accountability",
+        "local_ai_risk_management",
+        "ai_governance_board"
       ],
       "people": [
-        "early_career_pipeline_expert_retention",
-        "adoption_playbook",
-        "business_ai_champions",
-        "ai_value_opportunities",
         "ai_co_creation_labs"
       ]
     },
     "enablers_by_phase": {
       "phase1": [
-        "ai_benchmark_in_gaming",
-        "ai_value_opportunities"
+        "ai_tech_strategic_partnership",
+        "bulk_data_transfert"
       ],
       "phase2": [
         "Player Journey Optimizer",
@@ -76,21 +72,20 @@
         "Smart Game Design Assistant"
       ],
       "phase3": [
-        "ai_data_foundations",
+        "data_readiness_review",
         "ai_governance_board",
         "ai_co_creation_labs"
       ],
       "phase4": [
-        "industrial_data_pipelines",
-        "local_ai_risk_management",
-        "business_ai_champions",
-        "adoption_playbook"
+        "clear_ownership_accountability",
+        "local_ai_risk_management"
       ],
       "phase5": [
-        "group_responsible_ai_awareness",
-        "early_career_pipeline_expert_retention"
+        "trusted_partner_ecosystem",
+        "enterprise_ai_service_layer",
+        "ai_collaboration_hub"
       ]
     },
-    "mot4_score": 3
+    "mot4_score": 1
   }
 ]

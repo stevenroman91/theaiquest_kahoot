@@ -536,7 +536,7 @@ body.modal-open {
 }
 
 .category-header.people {
-    background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
     box-shadow: 0 2px 8px rgba(234, 179, 8, 0.3);
     min-height: 60px; /* Uniform height for all category headers */
     display: flex;
@@ -1062,8 +1062,8 @@ body.modal-open {
 }
 
 .legend-color.people {
-    background: linear-gradient(135deg, #eab308, #d97706);
-    box-shadow: 0 2px 4px rgba(234, 179, 8, 0.3);
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    box-shadow: 0 2px 4px rgba(249, 115, 22, 0.3);
 }
 
 .legend-color.gover {
@@ -1112,7 +1112,7 @@ body.modal-open {
     background: white;
     border: 2px solid #e5e7eb;
     border-radius: 12px;
-    overflow: hidden;
+    overflow: visible;
     transition: all 0.3s ease;
     cursor: pointer;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -1297,6 +1297,15 @@ body.modal-open {
     white-space: pre-line;
 }
 
+/* Centrage spécifique pour les labels des use cases dans le choix Amira */
+.choice-use-case .use-case-label {
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
 /* Responsive design for columns */
 @media (max-width: 768px) {
     .choice-column {
@@ -1452,25 +1461,31 @@ body.modal-open {
 
 .enabler-tooltip {
     position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
     background: rgba(0, 0, 0, 0.9);
     color: white;
-    padding: 12px;
+    padding: 10px;
     border-radius: 8px;
-    font-size: 0.85rem;
-    width: 300px;
-    max-width: 300px;
-    z-index: 99999;
+    font-size: 0.8rem;
+    width: 200px;
+    max-width: 200px;
+    z-index: 999999;
     display: none;
     pointer-events: none;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     word-wrap: break-word;
     overflow-wrap: break-word;
+    margin-bottom: 8px;
 }
 
 .tooltip-title {
     font-weight: 600;
     margin-bottom: 6px;
     color: #fff;
+    white-space: normal;
+    line-height: 1.3;
 }
 
 .tooltip-description {
@@ -1490,6 +1505,7 @@ body.modal-open {
 
 .choice-enabler {
     position: relative;
+    overflow: visible;
 }
 
 .option-icon {
@@ -1505,7 +1521,7 @@ body.modal-open {
 }
 
 .option-icon.workforce {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
 }
 
 .option-icon.tech {
@@ -1527,7 +1543,7 @@ body.modal-open {
 }
 
 .option-icon.people {
-    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); /* People - Yellow */
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); /* People - Yellow */
 }
 
 .option-icon.technology {
@@ -1856,7 +1872,7 @@ body {
 
 /* Couleurs des fonds d'icônes selon les catégories */
 .choice-icon.transformation_change {
-    background-color: #eab308 !important;
+    background-color: #f97316 !important;
     border-radius: 50% !important;
     width: 40px !important;
     height: 40px !important;
@@ -2023,7 +2039,7 @@ body {
 }
 
 .btn-warning {
-    background: linear-gradient(135deg, var(--fdj-warning) 0%, #d97706 100%);
+    background: linear-gradient(135deg, var(--fdj-warning) 0%, #ea580c 100%);
     color: white;
     box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
 }
@@ -2500,7 +2516,7 @@ body {
 }
 
 .score-2 .score-circle {
-    background: linear-gradient(135deg, var(--fdj-warning) 0%, #d97706 100%);
+    background: linear-gradient(135deg, var(--fdj-warning) 0%, #ea580c 100%);
 }
 
 .score-1 .score-circle {
@@ -2929,6 +2945,11 @@ body {
     color: #FFD700;
 }
 
+/* Specific styling for stars in Game Progress section of dashboard */
+.progress-section .mot-square .stars {
+    color: #000000 !important;
+}
+
 .total-badge {
     background: rgba(255, 255, 255, 0.15);
     border: 2px solid rgba(255, 255, 255, 0.4);
@@ -3314,8 +3335,8 @@ body {
     gap: 15px;
 }
 
-/* ENABLERS Categories Layout */
-.enablers-categories {
+/* ENABLERS Pillars Layout */
+.enablers-pillars {
     display: flex;
     flex-direction: column;
     gap: 30px;
@@ -3360,7 +3381,7 @@ body {
 }
 
 .enabler-category-title.people {
-    background: linear-gradient(135deg, #eab308, #ca8a04);
+    background: linear-gradient(135deg, #f97316, #ea580c);
     color: white;
 }
 
@@ -3527,7 +3548,7 @@ body {
     border-radius: 20px;
     padding: 30px;
     border: 1px solid rgba(255, 255, 255, 0.2);
-    overflow-x: auto;
+    overflow: visible;
 }
 
 .phase-headers {
@@ -3578,7 +3599,7 @@ body {
     }
 }
 
-.pedagogical-categories {
+.pedagogical-pillars {
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -3591,6 +3612,7 @@ body {
     align-items: center;
     padding: 15px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: visible;
 }
 
 .pedagogical-category-row:last-child {
@@ -3630,8 +3652,8 @@ body {
 }
 
 .pedagogical-category-title.people {
-    background: linear-gradient(135deg, #eab308, #ca8a04);
-    border-color: #eab308;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    border-color: #f97316;
 }
 
 .pedagogical-phase-column {
@@ -3647,6 +3669,7 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.3);
     position: relative;
     box-sizing: border-box;
+    overflow: visible;
 }
 
 .pedagogical-phase-column.hidden {
@@ -3778,15 +3801,18 @@ body {
     transform: translateX(-50%);
     background: rgba(0, 0, 0, 0.9);
     color: white;
-    padding: 0.5rem;
-    border-radius: 5px;
+    padding: 10px;
+    border-radius: 8px;
     font-size: 0.8rem;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    z-index: 1000;
-    margin-bottom: 5px;
+    width: 200px;
+    max-width: 200px;
+    z-index: 999999;
+    display: none;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    margin-bottom: 8px;
 }
 
 .pedagogical-enabler-tooltip::after {
@@ -3800,8 +3826,10 @@ body {
 }
 
 .pedagogical-enabler-icon:hover .pedagogical-enabler-tooltip {
-    opacity: 1;
-    visibility: visible;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
 }
 
 .pedagogical-tooltip-title {
@@ -3810,11 +3838,11 @@ body {
 }
 
 .pedagogical-tooltip-description {
-    font-size: 0.75rem;
-    opacity: 0.9;
+    line-height: 1.4;
+    color: #e9ecef;
     white-space: normal;
-    max-height: 60px;
-    overflow-y: auto;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 /* Responsive Design for Pedagogical Grid */
@@ -3929,7 +3957,7 @@ body {
 }
 
 .alert-warning {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
+    background: linear-gradient(135deg, #f97316, #ea580c);
     color: white;
 }
 
@@ -4012,6 +4040,12 @@ body {
     transition: all 0.3s ease;
     position: relative;
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 120px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .use-case-item.unlocked {
@@ -4029,11 +4063,6 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
-.use-case-icon {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-}
-
 .use-case-item.unlocked .use-case-icon {
     color: #22c55e;
 }
@@ -4047,6 +4076,12 @@ body {
     font-size: 0.9rem;
     font-weight: 500;
     line-height: 1.3;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex-grow: 1;
 }
 
 .use-case-tooltip {
@@ -4056,32 +4091,41 @@ body {
     transform: translateX(-50%);
     background: rgba(0, 0, 0, 0.9);
     color: white;
-    padding: 0.5rem;
-    border-radius: 5px;
+    padding: 10px;
+    border-radius: 8px;
     font-size: 0.8rem;
-    white-space: nowrap;
-    opacity: 0;
-    visibility: hidden;
-    transition: all 0.3s ease;
-    z-index: 1000;
-    margin-bottom: 5px;
+    width: 200px;
+    max-width: 200px;
+    z-index: 999999;
+    display: none;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    margin-bottom: 8px;
 }
 
 .use-case-item:hover .use-case-tooltip {
-    opacity: 1;
-    visibility: visible;
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
 }
 
 .use-case-tooltip-title {
     font-weight: 600;
-    margin-bottom: 0.25rem;
+    margin-bottom: 6px;
+    color: #fff;
+    white-space: normal;
+    line-height: 1.3;
 }
 
 .use-case-tooltip-description {
-    font-size: 0.75rem;
-    opacity: 0.9;
+    line-height: 1.4;
+    color: #e9ecef;
     white-space: normal;
-    max-width: 200px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
 }
 
 /* Dashboard Section Styles */
@@ -4134,7 +4178,7 @@ body {
 /* Styles spécifiques pour Step 3 - Forcer les couleurs d'icônes */
 .mot3-section .choice-icon.transformation_change,
 .choice-icon.transformation_change {
-    background-color: #eab308 !important;
+    background-color: #f97316 !important;
     border-radius: 50% !important;
     width: 40px !important;
     height: 40px !important;
@@ -4191,8 +4235,8 @@ body {
 }
 
 .matrix-choice .choice-icon.transformation_change {
-    --category-color: #eab308 !important;
-    background-color: #eab308 !important;
+    --category-color: #f97316 !important;
+    background-color: #f97316 !important;
 }
 
 .matrix-choice .choice-icon.technology_partnerships {
@@ -4332,7 +4376,7 @@ body {
 }
 
 .budget-choice.people .choice-icon {
-    background-color: #eab308 !important;
+    background-color: #f97316 !important;
 }
 
 .budget-choice.gover .choice-icon {
@@ -4347,7 +4391,7 @@ body {
 
 .matrix-choice .choice-icon.people,
 .matrix-choice .choice-icon[class*="people"] {
-    background-color: #eab308 !important;
+    background-color: #f97316 !important;
 }
 
 .matrix-choice .choice-icon.gover,
@@ -4379,7 +4423,7 @@ body {
 }
 
 #phase4-choices .matrix-choice .choice-icon.people {
-    background-color: #eab308 !important;
+    background-color: #f97316 !important;
 }
 
 #phase4-choices .matrix-choice .choice-icon.gover {
@@ -4404,7 +4448,7 @@ body {
 }
 
 #phase4-choices .matrix-choice .choice-icon.people[style*="background-color"] {
-    background-color: #eab308 !important;
+    background-color: #f97316 !important;
 }
 
 #phase4-choices .matrix-choice .choice-icon.gover[style*="background-color"] {
