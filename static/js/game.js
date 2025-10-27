@@ -1053,9 +1053,9 @@ class GameController {
             // Descriptions supprimées comme demandé
         };
         
-        // Reorder choices: Amira, James, Elena
+        // Reorder choices: Amira, Elena, James
         const reorderedChoices = [];
-        const order = ['amira', 'james', 'elena'];
+        const order = ['amira', 'elena', 'james'];
         
         order.forEach(id => {
             const choice = choices.find(c => c.id === id);
@@ -1075,7 +1075,6 @@ class GameController {
             if (details.enablers && details.enablers.length > 0) {
                 contentHtml = `
                     <div class="choice-enablers">
-                        <h5><i class="fas fa-cogs me-2"></i>Launch 2 Enablers immediately</h5>
                         ${details.enablers.map(enabler => `
                             <div class="choice-enabler" data-enabler-id="${enabler.id}">
                                 <div class="enabler-icon ${enabler.category}">
@@ -1751,18 +1750,18 @@ class GameController {
         // Define specific icons for each choice
         const choiceIcons = {
             // Technology
-            'ai_data_foundations': 'fas fa-database',
-            'model_automation_framework': 'fas fa-robot',
-            'data_readiness_review': 'fas fa-clipboard-check',
+            'ai_data_platform_modernization': 'fas fa-database',
+            'automation_ai_models_deployment': 'fas fa-robot',
+            'data_quality_tooling': 'fas fa-clipboard-check',
             
             // People
             'ai_leadership_program': 'fas fa-graduation-cap',
-            'hands_on_ai_bootcamp': 'fas fa-laptop-code',
-            'ai_co_creation_labs': 'fas fa-users',
+            'hands_on_ai_bootcamp': 'fas fa-code',
+            'business_ai_champions': 'fas fa-trophy',
             
-            // Gover
-            'responsible_ai_framework': 'fas fa-shield-alt',
-            'ai_governance_roadmap': 'fas fa-route',
+            // Governance
+            'responsible_ai_guidelines': 'fas fa-shield-alt',
+            'ai_governance_roadmap': 'fas fa-map-signs',
             'ai_governance_board': 'fas fa-gavel'
         };
 
@@ -1961,7 +1960,16 @@ class GameController {
             'api_platform': 'technology',
             'privacy_by_design_data': 'technology',
             'role_responsibility_matrix': 'gover',
-            'country_level_ai_deployment': 'gover'
+            'country_level_ai_deployment': 'gover',
+            // Step 5 enablers
+            'self_service_ai_tools': 'technology',
+            'data_ai_academy': 'people',
+            'ai_collaboration_hub': 'people',
+            'attractive_ai_career_tracks': 'people',
+            'responsible_ai_awareness': 'gover',
+            'trusted_tech_partners': 'technology',
+            'ai_governance_roadmap': 'gover',
+            'ai_value_office': 'gover'
         };
 
         // Create simple grid directly (3x3 matrix)
@@ -1996,6 +2004,17 @@ class GameController {
 
     getEnablerIcon(enablerId) {
         const iconMap = {
+            // Phase 3 enablers
+            'ai_data_platform_modernization': 'fas fa-database',
+            'automation_ai_models_deployment': 'fas fa-robot',
+            'data_quality_tooling': 'fas fa-clipboard-check',
+            'ai_leadership_program': 'fas fa-graduation-cap',
+            'hands_on_ai_bootcamp': 'fas fa-code',
+            'business_ai_champions': 'fas fa-trophy',
+            'responsible_ai_guidelines': 'fas fa-shield-alt',
+            'ai_governance_roadmap': 'fas fa-map-signs',
+            'ai_governance_board': 'fas fa-gavel',
+            // Phase 4 enablers
             'adoption_playbook': 'fas fa-book',
             'ai_storytelling_communication': 'fas fa-bullhorn',
             'ai_product_teams_setup': 'fas fa-users',
@@ -2006,13 +2025,14 @@ class GameController {
             'role_responsibility_matrix': 'fas fa-clipboard-check',
             'country_level_ai_deployment': 'fas fa-globe',
             // Phase 5 enablers
-            'trusted_partner_ecosystem': 'fas fa-handshake',
-            'enterprise_ai_service_layer': 'fas fa-layer-group',
+            'self_service_ai_tools': 'fas fa-tools',
+            'data_ai_academy': 'fas fa-book-open',
             'ai_collaboration_hub': 'fas fa-project-diagram',
-            'group_responsible_ai_awareness': 'fas fa-shield-alt',
-            'early_career_pipeline_expert_retention': 'fas fa-graduation-cap',
-            'value_driven_governance': 'fas fa-chart-line',
-            'data_ai_academy': 'fas fa-university'
+            'attractive_ai_career_tracks': 'fas fa-user-tie',
+            'responsible_ai_awareness': 'fas fa-shield-alt',
+            'trusted_tech_partners': 'fas fa-handshake',
+            'ai_governance_roadmap': 'fas fa-map-signs',
+            'ai_value_office': 'fas fa-chart-line'
         };
         return iconMap[enablerId] || 'fas fa-cog';
     }
@@ -2214,23 +2234,31 @@ class GameController {
 
         // Define choice details based on the template
         const choiceDetails = {
-            'ai_for_all': {
+            'boost_self_service_ai': {
                 enablers: [
-                    { id: 'trusted_partner_ecosystem', icon: 'fas fa-handshake', label: 'Trusted Partner Ecosystem', category: 'technology' },
-                    { id: 'enterprise_ai_service_layer', icon: 'fas fa-layer-group', label: 'Enterprise AI service layer', category: 'technology' },
-                    { id: 'ai_collaboration_hub', icon: 'fas fa-project-diagram', label: 'AI Collaboration Hub', category: 'technology' }
+                    { id: 'self_service_ai_tools', icon: 'fas fa-tools', label: 'Self-service AI tools', category: 'technology' },
+                    { id: 'data_ai_academy', icon: 'fas fa-book-open', label: 'Data & AI Academy', category: 'people' },
+                    { id: 'ai_collaboration_hub', icon: 'fas fa-project-diagram', label: 'AI Collaboration Hub', category: 'people' },
+                    { id: 'attractive_ai_career_tracks', icon: 'fas fa-user-tie', label: 'Attractive AI career tracks', category: 'people' },
+                    { id: 'responsible_ai_awareness', icon: 'fas fa-shield-alt', label: 'Responsible AI awareness', category: 'gover' }
                 ]
             },
-            'continuous_capability_building': {
+            'build_to_scale': {
                 enablers: [
-                    { id: 'group_responsible_ai_awareness', icon: 'fas fa-shield-alt', label: 'Group Responsible AI awareness', category: 'gover' },
-                    { id: 'early_career_pipeline_expert_retention', icon: 'fas fa-graduation-cap', label: 'Early‑career pipeline & expert retention', category: 'people' }
+                    { id: 'trusted_tech_partners', icon: 'fas fa-handshake', label: 'Trusted tech partners', category: 'technology' },
+                    { id: 'ai_collaboration_hub', icon: 'fas fa-project-diagram', label: 'AI Collaboration Hub', category: 'people' },
+                    { id: 'attractive_ai_career_tracks', icon: 'fas fa-user-tie', label: 'Attractive AI career tracks', category: 'people' },
+                    { id: 'ai_governance_roadmap', icon: 'fas fa-map-signs', label: 'AI Governance Roadmap', category: 'gover' },
+                    { id: 'responsible_ai_awareness', icon: 'fas fa-shield-alt', label: 'Responsible AI awareness', category: 'gover' }
                 ]
             },
-            'full_speed_on_people': {
+            'empower_people_amplify_impact': {
                 enablers: [
-                    { id: 'value_driven_governance', icon: 'fas fa-chart-line', label: 'Value-Driven Governance', category: 'gover' },
-                    { id: 'data_ai_academy', icon: 'fas fa-university', label: 'Data & AI Academy', category: 'people' }
+                    { id: 'trusted_tech_partners', icon: 'fas fa-handshake', label: 'Trusted tech partners', category: 'technology' },
+                    { id: 'data_ai_academy', icon: 'fas fa-book-open', label: 'Data & AI Academy', category: 'people' },
+                    { id: 'attractive_ai_career_tracks', icon: 'fas fa-user-tie', label: 'Attractive AI career tracks', category: 'people' },
+                    { id: 'ai_value_office', icon: 'fas fa-chart-line', label: 'AI Value Office', category: 'gover' },
+                    { id: 'ai_governance_roadmap', icon: 'fas fa-map-signs', label: 'AI Governance Roadmap', category: 'gover' }
                 ]
             }
         };
@@ -2246,7 +2274,6 @@ class GameController {
             if (details.enablers && details.enablers.length > 0) {
                 contentHtml = `
                     <div class="choice-enablers">
-                        <h5><i class="fas fa-cogs me-2"></i>Launch 2 Enablers immediately</h5>
                         ${details.enablers.map(enabler => `
                             <div class="choice-enabler" data-enabler-id="${enabler.id}">
                                 <div class="enabler-icon ${enabler.category}">
@@ -2459,16 +2486,15 @@ class GameController {
             }
             console.log('Phase 4 description selected:', description);
         } else if (motNumber === 5) {
-            // Phase 5 specific messages based on choice and score
-            const currentChoice = this.selectedChoices.mot5;
-            console.log('DEBUG Phase 5:', { motNumber, score, currentChoice, scoreData });
+            // Phase 5 specific messages based on score
+            console.log('DEBUG Phase 5:', { motNumber, score, scoreData });
             
-            if (currentChoice === 'full_speed_on_people' && score === 3) {
-                description = "By choosing \"Full Speed on People,\" you earned three stars out of three. You focused on what matters most — people, skills, and collaboration. This approach maximizes the impact of PlayNext's AI strategy while ensuring a sustainable, human-centered transformation.";
-            } else if (currentChoice === 'continuous_capability_building' && score === 2) {
-                description = "By choosing \"Continuous Capability Building,\" you earned two stars out of three. While this approach builds solid foundations for long-term AI governance and skill development, it may miss opportunities for immediate impact and rapid scaling that could accelerate your transformation journey.";
-            } else if (currentChoice === 'ai_for_all' && score === 1) {
-                description = "By choosing \"AI for All,\" you earned one star out of three. While this approach aims to democratize AI across the company, it may lack the strategic focus and foundational structure needed for sustainable transformation. Consider balancing broad access with targeted capability building and governance.";
+            if (score === 3) {
+                description = "Excellent! You invested where it truly matters: people and ecosystem. You built an engine for continuous innovation and strengthened your AI delivery capabilities. AI has become part of the company's DNA: human, creative, and sustainable.";
+            } else if (score === 2) {
+                description = "Good Choice! You built a solid foundation for sustainable AI adoption: clear governance, reliable partners, and growing internal expertise. The organization can now scale in a controlled way, though acceleration will remain gradual because of adequately train collaborators. Also, true enterprise-wide AI impact still lies ahead and you lack the means to truly control the ROI on AI you promised to your Board of Directors.";
+            } else if (score === 1) {
+                description = "Interesting Attempt! You focused on responsible AI alignment, training and self-service, essential for trust and adoption. However, without deeper skills, governance and tech foundations, the transformation risks stalling once enthusiasm fades. The company has made AI visible, but not yet scalable.";
             } else {
                 description = `Congratulations! You earned ${score} stars for this step. These stars will be a quick visual cue of your overall success throughout the rest of the game.`;
             }
@@ -2485,8 +2511,8 @@ class GameController {
             description = descriptions[score] || descriptions[1];
         }
         
-        // Set description with Steven's photo for Phase 1, 2, 3, and 4
-        if (motNumber === 1 || motNumber === 2 || motNumber === 3 || motNumber === 4) {
+        // Set description with Steven's photo for Phase 1, 2, 3, 4, and 5
+        if (motNumber === 1 || motNumber === 2 || motNumber === 3 || motNumber === 4 || motNumber === 5) {
             const descriptionElement = document.getElementById('score-description');
             descriptionElement.innerHTML = `
                 <div style="display: flex; align-items: center; gap: 20px;">
@@ -3124,13 +3150,13 @@ class GameController {
                                     </div>
                                     <div class="mb-3">
                                         <strong>3️⃣ Enablers for acceleration</strong><br>
-                                        Scaling success requires more than pilots. Participants identified the practical enablers — in Transformation & Change, Technology & Partnerships, and Policies & Governance — that turn experiments into sustainable operations.
+                                        Scaling success requires more than pilots. Participants identified the practical enablers — in People, Technology, and Governance — that turn experiments into sustainable operations.
                                     </div>
                                     <div class="mb-3">
                                         <strong>4️⃣ From pilots to scale</strong><br>
                                         True scaling means changing roles, systems, and ways of working. Leaders explored how to embed AI in production, connect it to real processes, and maintain trust and alignment as adoption grows.
                                     </div>
-                                    <div class="mb-4">
+                                    <div class="mb-3">
                                         <strong>5️⃣ Enterprise-wide expansion</strong><br>
                                         The final phase emphasized sustainability. AI becomes part of the company's DNA when it's supported by continuous learning, clear governance, and empowered people — across all studios, markets, and teams.
                                     </div>
@@ -3154,7 +3180,7 @@ class GameController {
                                     <p class="mb-3">They can now identify key stakeholders, define priorities, and launch their first AI enablers within their teams.</p>
                                     <p class="mb-3">They understand that AI success is not about tools — it's about collaboration, curiosity, and continuous learning.</p>
                                     <p class="mb-3"><strong>The next move is theirs: Integrate. Scale. Inspire.</strong></p>
-                                    <p class="mb-0">Because at PlayNext — as in every organization — the future of AI is already in play.</p>
+                                    <p class="mb-0">Because at PlayForward — as in every organization — the future of AI is already in play.</p>
                                 </div>
                             </div>
                         </div>
@@ -3466,14 +3492,28 @@ class GameController {
         console.log('DEBUG: results.stars value:', results.stars);
         console.log('DEBUG: Star calculation:', '★'.repeat(results.stars) + '☆'.repeat(3 - results.stars));
         
+        // Determine the congratulations message based on score
+        let congratulationMessage = '';
+        let congratulationIcon = '';
+        if (results.stars === 3) {
+            congratulationMessage = 'Excellent!';
+            congratulationIcon = '🎯';
+        } else if (results.stars === 2) {
+            congratulationMessage = 'Well done!';
+            congratulationIcon = '👍';
+        } else {
+            congratulationMessage = 'Let\'s try again!';
+            congratulationIcon = '💪';
+        }
+        
         const container = document.getElementById('results-content');
         container.innerHTML = `
             <div class="text-center" style="font-size: 0.8rem; padding: 10px;">
-                <h3 class="mb-2" style="font-size: 1.2rem !important; margin-bottom: 0.5rem !important;">🎉 Félicitations !</h3>
+                <h3 class="mb-2" style="font-size: 1.2rem !important; margin-bottom: 0.5rem !important;">${congratulationIcon} ${congratulationMessage}</h3>
                 
                 <!-- Recap Video Section -->
                 <div class="mb-2" style="margin-bottom: 0.5rem !important;">
-                    <h5 class="mb-1" style="font-size: 0.9rem !important; margin-bottom: 0.25rem !important;"><i class="fas fa-video me-1"></i>Game Recap</h5>
+                    <h3><i class="fas fa-video me-2"></i>Game Recap</h3>
                     <div class="video-container mb-2" style="margin-bottom: 0.5rem !important;">
                         <div class="embed-responsive embed-responsive-16by9" style="max-height: 150px !important;">
                             <video 
@@ -3508,10 +3548,6 @@ class GameController {
                             <div class="mb-1" style="font-size: 0.75rem !important; margin-bottom: 0.25rem !important;">${this.gameConfig?.phases?.phase5?.title || 'Step 5 - Accelerating the transformation'}: <span class="score-badge">${results.scores.mot5}/3</span></div>
                         </div>
                     </div>
-                </div>
-                <div class="alert alert-info" style="font-size: 0.75rem !important; padding: 0.5rem !important;">
-                    <h6 class="mb-1" style="font-size: 0.8rem !important; margin-bottom: 0.25rem !important;">Votre Performance</h6>
-                    <p class="mb-0" style="font-size: 0.7rem !important;">${this.getPerformanceMessage(results.stars)}</p>
                 </div>
                 
                 <!-- Action Buttons -->
