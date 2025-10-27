@@ -2665,9 +2665,11 @@ class GameController {
             }
             
             // Clear existing content and add number
+            const filledStars = '★'.repeat(score);
+            const emptyStars = '★'.repeat(3 - score);
             square.innerHTML = `
                 <div style="font-weight: bold; font-size: 1.2rem;">${index + 1}</div>
-                <div class="stars">${'★'.repeat(score)}${'☆'.repeat(3 - score)}</div>
+                <div class="stars"><span class="star-filled">${filledStars}</span><span class="star-empty">${emptyStars}</span></div>
             `;
         });
     }
@@ -2991,10 +2993,10 @@ class GameController {
         }
     }
 
-    // New scoring system: 14-15 = 3/3, 11-13 = 2/3, 0-10 = 1/3
+    // New scoring system: 14-15 = 3/3, 10-13 = 2/3, 0-9 = 1/3
     calculateNewScore(totalScore) {
         if (totalScore >= 14) return 3;
-        if (totalScore >= 11) return 2;
+        if (totalScore >= 10) return 2;
         return 1;
     }
 
@@ -3340,9 +3342,11 @@ class GameController {
                 square.style.animation = 'pulse 1s infinite';
             }
             
+            const filledStars = '★'.repeat(score);
+            const emptyStars = '★'.repeat(3 - score);
             square.innerHTML = `
                 <div style="font-weight: bold; font-size: 1.2rem;">${i}</div>
-                <div style="font-size: 0.8rem; margin-top: 0.1rem;">${'★'.repeat(score)}${'☆'.repeat(3 - score)}</div>
+                <div style="font-size: 0.8rem; margin-top: 0.1rem;"><span class="star-filled">${filledStars}</span><span class="star-empty">${emptyStars}</span></div>
             `;
             squaresContainer.appendChild(square);
         }
@@ -3523,7 +3527,8 @@ class GameController {
                                 autoplay
                                 playsinline
                                 style="width: 100%; height: 100%; border-radius: 8px;">
-                                <source src="/static/videos/recap.mp4" type="video/mp4">
+                                <source src="/static/videos/recap_${results.stars}.mp4" type="video/mp4">
+                                <track kind="subtitles" src="/static/videos/recap_${results.stars}.vtt" srclang="en" label="English" default>
                                 Votre navigateur ne supporte pas la lecture vidéo.
                             </video>
                         </div>
@@ -3666,10 +3671,9 @@ function initializeHarnessingVideo() {
             window.gameController.stopAllVideos();
         }
         
-        // Quand la vidéo se termine, afficher le bouton "Démarrer le Jeu"
+        // Quand la vidéo se termine, juste cacher les boutons (ne pas passer automatiquement à Teams Meeting)
         harnessingVideoElement.addEventListener('ended', function() {
-            document.getElementById('skip-harnessing-btn').style.display = 'none';
-            document.getElementById('start-game-after-harnessing-btn').style.display = 'inline-block';
+            // Ne rien faire - le bouton "Continue" reste visible et fonctionnel
         });
         
         // Démarrer la vidéo automatiquement
