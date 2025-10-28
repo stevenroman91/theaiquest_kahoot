@@ -757,7 +757,7 @@ class GameController {
         
         // Show Step 4 transition section
         this.showSection('step4-transition-section');
-        this.updateProgress(70, 'STEP 4: Scaling Your AI and GenAI Solutions');
+        this.updateProgress(70, 'STEP 4: Scaling your AI and GenAI solutions');
     }
 
     showScalingPhaseScreen() {
@@ -805,7 +805,7 @@ class GameController {
         // Lancer la vidéo avec le son
         this.playVideo('phase2-video');
         
-        this.updateProgress(45, 'STEP 2: Building Your AI Use Cases Portfolio');
+        this.updateProgress(45, 'STEP 2: Building your AI use cases portfolio');
         
         // Initialize Phase2 video
         initializePhase2Video();
@@ -822,7 +822,7 @@ class GameController {
         // Lancer la vidéo avec le son
         this.playVideo('phase3-video');
         
-        this.updateProgress(60, 'STEP 3: Launching Your Priority AI Pilots');
+        this.updateProgress(60, 'STEP 3: Launching your priority AI pilots');
         
         // Initialize Phase3 video
         initializePhase3Video();
@@ -839,7 +839,7 @@ class GameController {
         // Lancer la vidéo avec le son
         this.playVideo('phase4-video');
         
-        this.updateProgress(70, 'STEP 4: Scaling Your Priority AI and GenAI Solutions');
+        this.updateProgress(70, 'STEP 4: Scaling your AI and GenAI solutions');
         
         // Initialize Phase4 video
         initializePhase4Video();
@@ -856,7 +856,7 @@ class GameController {
         // Lancer la vidéo avec le son
         this.playVideo('phase5-1-video');
         
-        this.updateProgress(80, 'STEP 5: Deploying AI Across the Organization');
+        this.updateProgress(80, 'STEP 5: Deploying AI across the organization');
         
         // Initialize Phase5-1 video
         initializePhase5_1Video();
@@ -872,7 +872,7 @@ class GameController {
         // Lancer la vidéo avec le son
         this.playVideo('phase5-2-video');
         
-        this.updateProgress(85, 'STEP 5: Deploying AI Across the Organization');
+        this.updateProgress(85, 'STEP 5: Deploying AI across the organization');
         
         // Initialize Phase5-2 video
         initializePhase5_2Video();
@@ -1331,8 +1331,7 @@ class GameController {
     }
 
     renderMOT2Choices(choices) {
-        // First, render the Impact/Feasibility matrix
-        this.renderImpactFeasibilityMatrix();
+        // Matrix is now a static image, no need to render it dynamically
         
         const container = document.getElementById('phase2-choices');
         container.innerHTML = '';
@@ -2597,41 +2596,19 @@ class GameController {
             const dashboardData = data.dashboard_data;
             console.log('Dashboard data received:', dashboardData);
             
-            // Mettre à jour le titre de la phase
-            document.getElementById('current-phase-title').textContent = dashboardData.phase_title || dashboardData.current_phase;
+            // Mettre à jour le score total
+            const scoreElement = document.getElementById('dashboard-total-score');
+            if (scoreElement) {
+                scoreElement.textContent = dashboardData.current_score.total;
+            }
             
-                    // Mettre à jour le score total
-                    document.getElementById('dashboard-total-score').textContent = dashboardData.current_score.total;
-                    
-                    // Mettre à jour les carrés de phases
-                    this.updateMOTSquares(dashboardData.current_score.scores, dashboardData.current_score.total);
-                    
-                    // Mettre à jour les ENABLERS par catégorie avec la nouvelle interface pédagogique
-                    console.log('pedagogical_data:', dashboardData.pedagogical_data);
-                    this.updatePedagogicalPillars(dashboardData.pedagogical_data);
-                    
-                    // Mettre à jour les Use Cases
-                    console.log('🔍 CHECKING USE CASES DATA...');
-                    console.log('dashboardData:', dashboardData);
-                    console.log('dashboardData.use_cases_data:', dashboardData.use_cases_data);
-                    
-                    if (dashboardData.use_cases_data) {
-                        console.log('✅ USE CASES DATA FOUND!');
-                        console.log('use_cases_data:', dashboardData.use_cases_data);
-                        console.log('use_cases_data keys:', Object.keys(dashboardData.use_cases_data));
-                        this.updateUseCases(dashboardData.use_cases_data);
-                    } else {
-                        console.log('❌ NO USE CASES DATA FOUND!');
-                        console.log('dashboardData keys:', Object.keys(dashboardData));
-                    }
+            // Mettre à jour la timeline et les steps
+            this.updateDashboardNew(dashboardData.current_score.scores, dashboardData.current_score.total, motNumber);
             
             // Mettre à jour le message d'impact
-            document.getElementById('impact-message').innerHTML = `<p>${dashboardData.impact_message}</p>`;
-            
-            // S'assurer que la section Use Cases est visible
-            const useCasesSection = document.getElementById('use-cases-section');
-            if (useCasesSection) {
-                useCasesSection.style.display = 'block';
+            const impactElement = document.getElementById('impact-message');
+            if (impactElement) {
+                impactElement.innerHTML = `<p>${dashboardData.impact_message}</p>`;
             }
             
             // Afficher le dashboard
@@ -2648,12 +2625,246 @@ class GameController {
         }
     }
     
+    updateDashboardNew(scores, totalScore, currentPhase) {
+        // Update timeline
+        for (let i = 1; i <= 5; i++) {
+            const step = document.querySelector(`.timeline-step[data-step="${i}"]`);
+            if (!step) continue;
+            
+            const scoreValue = scores[`mot${i}`] || 0;
+            step.classList.remove('completed', 'current');
+            
+            if (i < currentPhase) {
+                step.classList.add('completed');
+            } else if (i === currentPhase) {
+                step.classList.add('current');
+            }
+            
+            // Update status dot
+            const statusDot = step.querySelector('.timeline-status');
+            if (statusDot) {
+                if (scoreValue > 0) {
+                    statusDot.style.background = '#10b981';
+                } else if (i === currentPhase) {
+                    statusDot.style.background = '#f59e0b';
+                } else {
+                    statusDot.style.background = '#d1d5db';
+                }
+            }
+        }
+        
+        // Update steps boxes on the right
+        const stepBoxes = ['phase1-square', 'phase2-square', 'phase3-square', 'phase4-square', 'phase5-square'];
+        const motKeys = ['mot1', 'mot2', 'mot3', 'mot4', 'mot5'];
+        
+        stepBoxes.forEach((boxId, index) => {
+            const box = document.getElementById(boxId);
+            if (!box) return;
+            
+            const score = scores[motKeys[index]] || 0;
+            box.classList.remove('completed');
+            
+            if (score > 0) {
+                box.classList.add('completed');
+            }
+            
+            // Update stars
+            const starsEl = box.querySelector('.step-stars');
+            if (starsEl) {
+                const filledStars = '★'.repeat(score);
+                const emptyStars = '★'.repeat(3 - score);
+                starsEl.innerHTML = `<span style="color: #FFD700;">${filledStars}</span><span style="color: #d1d5db;">${emptyStars}</span>`;
+            }
+        });
+        
+        // Add click listeners to step boxes
+        this.attachStepClickListeners();
+    }
+    
+    attachStepClickListeners() {
+        // Add click listener to each step box
+        for (let i = 1; i <= 5; i++) {
+            const stepBox = document.getElementById(`phase${i}-square`);
+            if (stepBox) {
+                stepBox.addEventListener('click', () => {
+                    if (stepBox.classList.contains('completed')) {
+                        this.showStepDetails(i);
+                    }
+                });
+            }
+        }
+    }
+    
+    showStepDetails(stepNumber) {
+        console.log('Showing details for step', stepNumber);
+        
+        // Fetch dashboard data to get step details
+        fetch('/api/executive_dashboard')
+            .then(response => response.json())
+            .then(data => {
+                if (!data.success) {
+                    console.error('Error fetching dashboard data');
+                    return;
+                }
+                
+                const dashboardData = data.dashboard_data;
+                const scores = dashboardData.current_score.scores;
+                const scoreValue = scores[`mot${stepNumber}`] || 0;
+                
+                // Update modal title
+                const stepTitles = {
+                    1: 'STEP 1: Get started with the right AI strategy',
+                    2: 'STEP 2: Building your AI use cases portfolio',
+                    3: 'STEP 3: Launching your priority AI pilots',
+                    4: 'STEP 4: Scaling your AI and GenAI solutions',
+                    5: 'STEP 5: Deploying AI across the organization'
+                };
+                
+                document.getElementById('step-details-title').textContent = stepTitles[stepNumber] || `Step ${stepNumber}`;
+                
+                // Update stars with proper classes
+                const filledStars = '<span class="star-filled">★</span>'.repeat(scoreValue);
+                const emptyStars = '<span class="star-empty">★</span>'.repeat(3 - scoreValue);
+                document.getElementById('step-details-stars').innerHTML = filledStars + emptyStars;
+                document.getElementById('step-details-points').textContent = `${scoreValue}/3`;
+                
+                const pedagogicalData = dashboardData.pedagogical_data || {};
+                const useCasesData = dashboardData.use_cases_data || {};
+                
+                // Check if this step has use cases
+                const stepUseCases = useCasesData[`phase${stepNumber}`]?.use_cases || [];
+                const hasUseCases = stepUseCases.length > 0;
+                
+                console.log(`Step ${stepNumber} use cases:`, stepUseCases);
+                
+                if (hasUseCases) {
+                    // Display use cases
+                    this.displayStepUseCases(stepUseCases);
+                    
+                    // Hide enablers for steps with use cases
+                    document.getElementById('step-details-enablers-grid').innerHTML = '<p class="text-muted">No enablers for this step.</p>';
+                } else {
+                    // Display enablers
+                    const enablersByPhase = pedagogicalData.enablers_by_phase || {};
+                    const phaseKey = `phase${stepNumber}`;
+                    const stepEnablers = enablersByPhase[phaseKey] || {};
+                    
+                    console.log('Modal data:', {
+                        stepNumber,
+                        phaseKey,
+                        stepEnablers,
+                        pedagogicalData
+                    });
+                    
+                    // Display enablers with their data from pedagogical_data
+                    this.displayStepEnablers(stepEnablers, pedagogicalData.all_enablers || {});
+                    
+                    // No use cases for this step
+                    document.getElementById('step-details-use-cases-list').innerHTML = '<p class="text-muted">No use cases for this step.</p>';
+                }
+                
+                // Show modal
+                const modal = new bootstrap.Modal(document.getElementById('stepDetailsModal'));
+                modal.show();
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                this.showAlert('Error loading step details', 'danger');
+            });
+    }
+    
+    displayStepEnablers(enablersByCategory, allEnablersData) {
+        const grid = document.getElementById('step-details-enablers-grid');
+        if (!grid) return;
+        
+        console.log('displayStepEnablers called with:', { enablersByCategory, allEnablersData });
+        
+        if (!enablersByCategory || Object.keys(enablersByCategory).length === 0) {
+            grid.innerHTML = '<p class="text-muted">No enablers unlocked yet.</p>';
+            return;
+        }
+        
+        let html = '';
+        const categories = ['technology', 'people', 'gover'];
+        
+        categories.forEach(category => {
+            const enablers = enablersByCategory[category] || [];
+            console.log(`Category ${category}:`, enablers);
+            
+            if (enablers.length > 0) {
+                enablers.forEach(enablerId => {
+                    // Get enabler data from all_enablers to also get the actual category
+                    const enablerData = allEnablersData[enablerId];
+                    const title = enablerData?.title || enablerId.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                    const description = enablerData?.description || '';
+                    const icon = enablerData?.icon || 'fas fa-cog';
+                    const actualCategory = enablerData?.category || category;
+                    
+                    console.log(`Enabler ${enablerId}: category=${category}, actualCategory=${actualCategory}`);
+                    
+                    html += `
+                        <div class="enabler-card">
+                            <div class="enabler-header">
+                                <div class="enabler-icon ${actualCategory}">
+                                    <i class="${icon}"></i>
+                                </div>
+                                <div class="enabler-title">${title}</div>
+                            </div>
+                            ${description ? `<div class="enabler-description">${description}</div>` : ''}
+                        </div>
+                    `;
+                });
+            }
+        });
+        
+        grid.innerHTML = html || '<p class="text-muted">No enablers unlocked yet.</p>';
+    }
+    
+    displayStepUseCases(useCases) {
+        const container = document.getElementById('step-details-use-cases-list');
+        if (!container) return;
+        
+        if (!useCases || useCases.length === 0) {
+            container.innerHTML = '<p class="text-muted">No use cases activated.</p>';
+            return;
+        }
+        
+        // Show all use cases, but with different styling for locked ones
+        if (useCases.length === 0) {
+            container.innerHTML = '<p class="text-muted">No use cases activated.</p>';
+            return;
+        }
+        
+        let html = '';
+        useCases.forEach(useCase => {
+            const isUnlocked = useCase.unlocked !== false;
+            // Use case can be either a string or an object
+            const title = typeof useCase === 'string' ? useCase : useCase.title || useCase.id;
+            const icon = useCase.icon || 'fas fa-lightbulb';
+            const description = useCase.description || '';
+            
+            html += `
+                <div class="use-case-badge ${isUnlocked ? 'use-case-unlocked' : 'use-case-locked'}">
+                    <div class="use-case-header">
+                        <i class="${icon}"></i>
+                        <div class="use-case-title">${title}</div>
+                    </div>
+                    ${description ? `<div class="use-case-description">${description}</div>` : ''}
+                </div>
+            `;
+        });
+        
+        container.innerHTML = html;
+    }
+    
     updateMOTSquares(scores, totalScore) {
         const motSquares = ['phase1-square', 'phase2-square', 'phase3-square', 'phase4-square', 'phase5-square'];
         const motKeys = ['mot1', 'mot2', 'mot3', 'mot4', 'mot5'];
         
         motSquares.forEach((squareId, index) => {
             const square = document.getElementById(squareId);
+            if (!square) return;
+            
             const score = scores[motKeys[index]] || 0;
             
             // Reset classes
@@ -3708,7 +3919,7 @@ function initializePhase1Video() {
     if (mot1VideoElement) {
         // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.playVideoWithSound('phase1-video');
+            window.gameController.playVideo('phase1-video');
         }
     }
 }
@@ -3718,7 +3929,7 @@ function initializePhase2Video() {
     if (phase2VideoElement) {
         // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.playVideoWithSound('phase2-video');
+            window.gameController.playVideo('phase2-video');
         }
     }
 }
@@ -3728,7 +3939,7 @@ function initializePhase3Video() {
     if (phase3VideoElement) {
         // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.playVideoWithSound('phase3-video');
+            window.gameController.playVideo('phase3-video');
         }
     }
 }
@@ -3738,7 +3949,7 @@ function initializePhase4Video() {
     if (phase4VideoElement) {
         // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.playVideoWithSound('phase4-video');
+            window.gameController.playVideo('phase4-video');
         }
     }
 }
@@ -3748,7 +3959,7 @@ function initializePhase5_1Video() {
     if (phase5_1VideoElement) {
         // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.playVideoWithSound('phase5-1-video');
+            window.gameController.playVideo('phase5-1-video');
         }
     }
 }
@@ -3758,7 +3969,7 @@ function initializePhase5_2Video() {
     if (phase5_2VideoElement) {
         // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.playVideoWithSound('phase5-2-video');
+            window.gameController.playVideo('phase5-2-video');
         }
     }
 }
@@ -3768,7 +3979,7 @@ function initializeRecapVideo() {
     if (recapVideoElement) {
         // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.playVideoWithSound('recap-video');
+            window.gameController.playVideo('recap-video');
         }
     }
 }
@@ -3778,7 +3989,7 @@ function initializeRecapVideoResults() {
     if (recapVideoElement) {
         // Utiliser la nouvelle méthode pour lancer la vidéo avec le son
         if (window.gameController) {
-            window.gameController.playVideoWithSound('recap-video-results');
+            window.gameController.playVideo('recap-video-results');
         }
     }
 }
