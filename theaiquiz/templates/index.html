@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI Quest - PlayForward</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        <link href="{{ url_for('static', filename='css/style.css') }}?v=17.0" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Header removed for mobile optimization -->
+
+        <!-- Main Content -->
+        <div class="main-container">
+            <!-- Login Section -->
+            <!-- Admin Section (for creating game sessions) -->
+            <div id="admin-section" class="card mb-4" style="display: none;">
+                <div class="card-header bg-primary text-white">
+                    <h3><i class="fas fa-cog me-2"></i>Panneau Administrateur</h3>
+                </div>
+                <div class="card-body">
+                    <div id="admin-session-creator">
+                        <div class="text-center mb-4">
+                            <h4>Créer une nouvelle session de jeu</h4>
+                            <p class="text-muted">Générez un code de session et partagez-le avec les joueurs</p>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-lg w-100 mb-4" id="create-session-btn">
+                            <i class="fas fa-play me-2"></i>Lancer une nouvelle session
+                        </button>
+                        
+                        <div id="session-result" style="display: none;">
+                            <div class="alert alert-success">
+                                <h5><i class="fas fa-check-circle me-2"></i>Session créée avec succès !</h5>
+                                <p class="mb-2"><strong>Code de session :</strong></p>
+                                <div class="input-group mb-3">
+                                    <input type="text" class="form-control form-control-lg text-center font-monospace fs-2 fw-bold" id="session-code-display" readonly>
+                                    <button class="btn btn-outline-secondary" type="button" id="copy-code-btn">
+                                        <i class="fas fa-copy"></i> Copier
+                                    </button>
+                                </div>
+                                <div class="mb-3">
+                                    <p class="mb-2"><strong>URL à partager :</strong></p>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="session-url-display" readonly>
+                                        <button class="btn btn-outline-secondary" type="button" id="copy-url-btn">
+                                            <i class="fas fa-copy"></i> Copier
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="text-center mb-3">
+                                    <p class="mb-2"><strong>QR Code :</strong></p>
+                                    <div id="qrcode-container" class="d-flex justify-content-center"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="login-section" class="login-container">
+                <div class="login-card">
+                    <div class="text-center mb-4">
+                        <div class="d-flex align-items-center justify-content-center mb-3">
+                            <img src="{{ url_for('static', filename='images/banner.png') }}" 
+                                 alt="AI Booster Logo" 
+                                 class="me-3"
+                                 style="height: 60px; width: auto; max-width: 60px; object-fit: contain;">
+                            <h2 class="mb-0" style="color: var(--fdj-blue-primary); font-weight: 700;">The AI Quest</h2>
+                        </div>
+                        <p class="text-muted mb-4">PlayForward - Build your AI journey</p>
+                    </div>
+                    
+                    <!-- Alert Messages -->
+                    <div id="login-alert" class="alert alert-dismissible fade" role="alert" style="display: none;">
+                        <span id="login-alert-message"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                    
+                    <!-- Mode Selector -->
+                    <div class="mb-4">
+                        <div class="btn-group w-100" role="group">
+                            <button type="button" class="btn btn-outline-primary active" id="player-mode-btn">
+                                <i class="fas fa-users me-2"></i>Joueur
+                            </button>
+                            <button type="button" class="btn btn-outline-primary" id="admin-mode-btn">
+                                <i class="fas fa-user-shield me-2"></i>Admin
+                            </button>
+                        </div>
+                    </div>
+
+                    <form id="login-form" novalidate>
+                        <!-- Mode Joueur: Code + Username -->
+                        <div id="player-mode-fields">
+                            <div class="mb-4" id="session-code-container">
+                                <label for="session-code" class="form-label">
+                                    <i class="fas fa-key me-2"></i>Code de Session
+                                </label>
+                                <input type="text" class="form-control form-control-lg text-uppercase" id="session-code" placeholder="Entrez le code (ex: ABC123)" required minlength="6" maxlength="6" autocomplete="off" pattern="[A-Z0-9]{6}">
+                                <div class="invalid-feedback" id="session-code-error"></div>
+                                <div class="form-text">Code à 6 caractères (ex: ABC123)</div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="username" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Username
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="username" placeholder="Enter your username" required minlength="2" maxlength="50" autocomplete="username">
+                                <div class="invalid-feedback" id="username-error"></div>
+                                <div class="form-text">Minimum 2 characters</div>
+                            </div>
+                        </div>
+
+                        <!-- Mode Admin: Username + Password -->
+                        <div id="admin-mode-fields" style="display: none;">
+                            <div class="mb-4">
+                                <label for="admin-username" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Username
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="admin-username" placeholder="Enter admin username" required minlength="2" maxlength="50" autocomplete="username">
+                                <div class="invalid-feedback" id="admin-username-error"></div>
+                            </div>
+                            <div class="mb-4">
+                                <label for="admin-password" class="form-label">
+                                    <i class="fas fa-lock me-2"></i>Password
+                                </label>
+                                <input type="password" class="form-control form-control-lg" id="admin-password" placeholder="Enter your password" required minlength="6" autocomplete="current-password">
+                                <div class="invalid-feedback" id="admin-password-error"></div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100" id="login-submit-btn" style="min-height: 50px; font-size: 1.1rem;">
+                            <span id="login-btn-text">
+                                <i class="fas fa-sign-in-alt me-2"></i><span id="login-btn-text-content">Start Game</span>
+                            </span>
+                            <span id="login-btn-loading" style="display: none;">
+                                <i class="fas fa-spinner fa-spin me-2"></i>Connecting...
+                            </span>
+                        </button>
+                    </form>
+                    
+                    <!-- Login Info -->
+                    <div class="mt-4 text-center">
+                        <small class="text-muted">
+                            <i class="fas fa-shield-alt me-1"></i>
+                            Accès sécurisé - Utilisateurs autorisés uniquement
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Introduction -->
+            <div id="video-intro-section" class="card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-video me-2"></i>Introduction Video</h3>
+                </div>
+                <div class="card-body">
+                    <div class="video-container mb-4">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <video 
+                                id="presentation-video"
+                                class="embed-responsive-item" 
+                                preload="none" 
+                                controls
+                                playsinline
+                                style="width: 100%; height: 100%; border-radius: 15px;">
+                                <source src="{{ url_for('static', filename='videos/presentation_serious_game.mp4') }}" type="video/mp4">
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/presentation_serious_game.vtt') }}" srclang="en" label="English" default>
+                                Votre navigateur ne supporte pas la lecture vidéo.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button id="skip-video-btn" class="btn btn-outline-primary me-3">
+                            <i class="fas fa-forward me-2"></i>Skip Video
+                        </button>
+                        <button id="start-game-btn" class="btn btn-primary btn-lg" style="display: none;">
+                            <i class="fas fa-play me-2"></i>{{ content.get_button_text('start_game') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Introduction -->
+            <div id="game-intro" class="card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-rocket me-2"></i>Introduction au Jeu</h3>
+                </div>
+                <div class="card-body">
+                    <div id="intro-text" class="mb-4"></div>
+                    <div class="text-center">
+                        <button id="next-to-harnessing-btn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play me-2"></i>{{ content.get_button_text('start_game') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase1 Video Section -->
+            <div id="phase1-video-section" class="card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-video me-2"></i>{{ template.get_phase_title('phase1') }}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="video-container mb-4">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <video 
+                                id="phase1-video"
+                                class="embed-responsive-item" 
+                                preload="none" 
+                                preload="none" 
+                                controls
+                                autoplay
+                                playsinline
+                                style="width: 100%; height: 100%; border-radius: 15px;">
+                                <source src="{{ url_for('static', filename='videos/phase_1.mp4') }}" type="video/mp4">
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/phase_1.vtt') }}" srclang="en" label="English" default>
+                                Votre navigateur ne supporte pas la lecture vidéo.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button id="continue-after-phase1-video-btn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-forward me-2"></i>Continue
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase2 Video Section -->
+            <div id="phase2-video-section" class="card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-video me-2"></i>{{ template.get_phase_title('phase2') }}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="video-container mb-4">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <video 
+                                id="phase2-video"
+                                class="embed-responsive-item" 
+                                preload="none" 
+                                controls
+                                autoplay
+                                playsinline
+                                style="width: 100%; height: 100%; border-radius: 15px;">
+                                <source src="{{ url_for('static', filename='videos/phase_2.mp4') }}" type="video/mp4">
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/phase_2.vtt') }}" srclang="en" label="English" default>
+                                Votre navigateur ne supporte pas la lecture vidéo.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button id="continue-after-phase2-video-btn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-forward me-2"></i>Continue
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase3 Video Section -->
+            <div id="phase3-video-section" class="card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-video me-2"></i>{{ template.get_phase_title('phase3') }}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="video-container mb-4">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <video 
+                                id="phase3-video"
+                                class="embed-responsive-item" 
+                                preload="none" 
+                                controls
+                                autoplay
+                                playsinline
+                                style="width: 100%; height: 100%; border-radius: 15px;">
+                                <source src="{{ url_for('static', filename='videos/phase_3.mp4') }}" type="video/mp4">
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/phase_3.vtt') }}" srclang="en" label="English" default>
+                                Votre navigateur ne supporte pas la lecture vidéo.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button id="continue-after-phase3-video-btn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-forward me-2"></i>Continue
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase4 Video Section -->
+            <div id="phase4-video-section" class="card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-video me-2"></i>{{ template.get_phase_title('phase4') }}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="video-container mb-4">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <video 
+                                id="phase4-video"
+                                class="embed-responsive-item" 
+                                preload="none" 
+                                controls
+                                autoplay
+                                playsinline
+                                style="width: 100%; height: 100%; border-radius: 15px;">
+                                <source src="{{ url_for('static', filename='videos/phase_4.mp4') }}" type="video/mp4">
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/phase_4.vtt') }}" srclang="en" label="English" default>
+                                Votre navigateur ne supporte pas la lecture vidéo.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button id="continue-after-phase4-video-btn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-forward me-2"></i>Continue
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase5-1 Video Section -->
+            <div id="phase5-1-video-section" class="card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-video me-2"></i>{{ template.get_phase_title('phase5') }}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="video-container mb-4">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <video 
+                                id="phase5-1-video"
+                                class="embed-responsive-item" 
+                                preload="none" 
+                                controls
+                                autoplay
+                                playsinline
+                                style="width: 100%; height: 100%; border-radius: 15px;">
+                                <source src="{{ url_for('static', filename='videos/phase_5_1.mp4') }}" type="video/mp4">
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/phase_5_1.vtt') }}" srclang="en" label="English" default>
+                                Votre navigateur ne supporte pas la lecture vidéo.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button id="call-after-phase5-1-video-btn" class="btn btn-success btn-lg">
+                            <i class="fas fa-phone me-2"></i>Call Carlos
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase5-2 Video Section -->
+            <div id="phase5-2-video-section" class="card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-video me-2"></i>{{ template.get_phase_title('phase5') }}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="video-container mb-4">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <video 
+                                id="phase5-2-video"
+                                class="embed-responsive-item" 
+                                preload="none" 
+                                controls
+                                autoplay
+                                playsinline
+                                style="width: 100%; height: 100%; border-radius: 15px;">
+                                <source src="{{ url_for('static', filename='videos/phase_5_2.mp4') }}" type="video/mp4">
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/phase_5_2.vtt') }}" srclang="en" label="English" default>
+                                Votre navigateur ne supporte pas la lecture vidéo.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button id="continue-after-phase5-2-video-btn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-forward me-2"></i>Continue
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recap Video Section -->
+            <div id="recap-video-section" class="card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-video me-2"></i>Game Recap</h3>
+                </div>
+                <div class="card-body">
+                    <div class="video-container mb-4">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <video 
+                                id="recap-video"
+                                class="embed-responsive-item" 
+                                preload="none" 
+                                controls
+                                autoplay
+                                playsinline
+                                style="width: 100%; height: 100%; border-radius: 15px;">
+                                <source src="{{ url_for('static', filename='videos/recap.mp4') }}" type="video/mp4">
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/recap.vtt') }}" srclang="en" label="English" default>
+                                Votre navigateur ne supporte pas la lecture vidéo.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button id="finish-game-btn" class="btn btn-success btn-lg">
+                            <i class="fas fa-check-circle me-2"></i>Finish Game
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Welcome Page Section -->
+            <div id="welcome-section" class="welcome-page" style="display: none;">
+                <div class="welcome-content">
+                    <div class="welcome-frame">
+                        {% set welcome = content.get_welcome_content() %}
+                        <h3><i class="fas fa-handshake"></i>{{ welcome.get('title', 'Welcome!') }}</h3>
+                        <p class="welcome-text">
+                            {% if welcome.get('rich_text') %}
+                                {{ welcome.get('rich_text') | safe }}
+                            {% else %}
+                                {{ welcome.get('subtitle', '') }} {% if welcome.get('subtitle') and welcome.get('description') %}{% endif %}{{ welcome.get('description', '') }}
+                                <br><br>
+                                {{ welcome.get('mission', '') }}
+                            {% endif %}
+                        </p>
+                        <button id="continue-welcome-btn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-arrow-right me-2"></i>{{ welcome.get('button_text', content.get_button_text('continue')) }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pilot Phase Transition Section -->
+            <div id="pilot-phase-section" class="welcome-page" style="display: none;">
+                <div class="welcome-content">
+                    <div class="welcome-frame">
+                        {% set pilot = content.get_pilot_step_content() %}
+                        <h3><i class="fas fa-rocket"></i>{{ pilot.get('title', 'Pilot Step') }}</h3>
+                        <p class="welcome-text" id="pilot-phase-text">
+                            {% if pilot.get('rich_text') %}
+                                {{ pilot.get('rich_text') | safe }}
+                            {% else %}
+                                {{ pilot.get('description', '') }}
+                            {% endif %}
+                        </p>
+                        <button id="continue-pilot-phase-btn" class="btn btn-light btn-lg">
+                            <i class="fas fa-arrow-right me-2"></i>{{ pilot.get('button_text', content.get_button_text('continue')) }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scaling Phase Transition Section -->
+            <div id="scaling-phase-section" class="welcome-page" style="display: none;">
+                <div class="welcome-content">
+                    <div class="welcome-frame">
+                        {% set scaling = content.get_enterprise_scaling_content() %}
+                        <h3><i class="fas fa-building"></i>{{ scaling.get('title', 'Enterprise Scaling') }}</h3>
+                        <p class="welcome-text" id="scaling-phase-text">
+                            {% if scaling.get('rich_text') %}
+                                {{ scaling.get('rich_text') | safe }}
+                            {% else %}
+                                {{ scaling.get('description', '') }}
+                            {% endif %}
+                        </p>
+                        <button id="continue-scaling-phase-btn" class="btn btn-light btn-lg">
+                            <i class="fas fa-arrow-right me-2"></i>{{ scaling.get('button_text', content.get_button_text('continue')) }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 Transition Section -->
+            <div id="step4-transition-section" class="welcome-page" style="display: none;">
+                <div class="welcome-content">
+                    <div class="welcome-frame">
+                        {% set step4trans = content.get_step4_transition_content() %}
+                        <h3><i class="fas fa-chart-line"></i>{{ step4trans.get('title', 'STEP 4: Scaling Your AI and GenAI Solutions') }}</h3>
+                        <p class="welcome-text" id="step4-transition-text">
+                            {% if step4trans.get('rich_text') %}
+                                {{ step4trans.get('rich_text') | safe }}
+                            {% else %}
+                                {{ step4trans.get('description', '') }}
+                            {% endif %}
+                        </p>
+                        <button id="continue-to-step4-btn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-arrow-right me-2"></i>{{ step4trans.get('button_text', 'Continue to Step 4') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Harnessing Video Section -->
+            <div id="harnessing-video-section" class="card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-video me-2"></i>{{ content.get_introduction_content().get('title', 'Introduction') }}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="video-container mb-4">
+                        <div class="embed-responsive embed-responsive-16by9">
+                            <video 
+                                id="harnessing-video"
+                                class="embed-responsive-item" 
+                                preload="none" 
+                                controls
+                                autoplay
+                                playsinline
+                                style="width: 100%; height: 100%; border-radius: 15px;">
+                                <source src="{{ url_for('static', filename='videos/Introduction.mp4') }}" type="video/mp4">
+                                <track kind="subtitles" src="{{ url_for('static', filename='videos/Introduction.vtt') }}" srclang="en" label="English" default>
+                                Votre navigateur ne supporte pas la lecture vidéo.
+                            </video>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button id="skip-harnessing-btn" class="btn btn-outline-primary me-3">
+                            <i class="fas fa-forward me-2"></i>Continue
+                        </button>
+                        <button id="start-game-after-harnessing-btn" class="btn btn-primary" style="display: none;">
+                            <i class="fas fa-play me-2"></i>{{ content.get_button_text('start_game') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teams Meeting Introduction Section -->
+            <div id="teams-meeting-section" class="welcome-page" style="display: none;">
+                <div class="welcome-content">
+                    <div class="welcome-frame">
+                        {% set teams = content.get_teams_meeting_content() %}
+                        <h3><i class="fas fa-users"></i>{{ teams.get('title', 'Teams Meeting') }}</h3>
+                        <p class="welcome-text">
+                            {% if teams.get('rich_text') %}
+                                {{ teams.get('rich_text') | safe }}
+                            {% else %}
+                                {{ teams.get('description', '') }}
+                            {% endif %}
+                        </p>
+                        <button id="join-teams-meeting-btn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-video me-2"></i>{{ teams.get('button_text', content.get_teams_meeting_button_text()) }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 1 Follow-up Introduction Section -->
+            <div id="step1-followup-section" class="welcome-page" style="display: none;">
+                <div class="welcome-content">
+                    <div class="welcome-frame">
+                        {% set step1fu = content.get_step1_followup_content() %}
+                        <h3><i class="fas fa-chart-line"></i>{{ step1fu.get('title', 'Strategic Assessment Complete') }}</h3>
+                        <p class="welcome-text">
+                            {% if step1fu.get('rich_text') %}
+                                {{ step1fu.get('rich_text') | safe }}
+                            {% else %}
+                                {{ step1fu.get('description', '') }}
+                            {% endif %}
+                        </p>
+                        <button id="continue-to-step2-btn" class="btn btn-primary btn-lg">
+                            <i class="fas fa-arrow-right me-2"></i>{{ step1fu.get('button_text', 'Continue to Step 2') }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Phase 1: Character Selection with Accordion -->
+            <div id="phase1-section" class="phase-section card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-users me-2"></i>{{ template.get_phase_title('phase1') }}</h3>
+                </div>
+                <div class="card-body">
+                    
+                    <div id="phase1-choices" class="row g-4">
+                        <!-- Les choix en colonnes seront générés ici -->
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button id="phase1-confirm-btn" class="btn btn-primary" disabled>
+                            <i class="fas fa-check me-2"></i>Confirm Selection
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2: Portfolio Selection with Drag & Drop -->
+            <div id="phase2-section" class="phase-section card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-chart-line me-2"></i>{{ template.get_phase_title('phase2') }}</h3>
+                </div>
+                <div class="card-body">
+                    
+                    <!-- Top 3 Priorities Section -->
+                    <div class="mb-4">
+                        <h5 class="mb-3"><i class="fas fa-arrow-up me-2 text-success"></i>Top 3 Priorities</h5>
+                        <div id="phase2-priorities" class="priorities-container mb-4">
+                            <div class="priority-slot" data-slot="1">
+                                <div class="priority-placeholder">
+                                    <i class="fas fa-plus-circle me-2"></i>Priority 1
+                                </div>
+                            </div>
+                            <div class="priority-slot" data-slot="2">
+                                <div class="priority-placeholder">
+                                    <i class="fas fa-plus-circle me-2"></i>Priority 2
+                                </div>
+                            </div>
+                            <div class="priority-slot" data-slot="3">
+                                <div class="priority-placeholder">
+                                    <i class="fas fa-plus-circle me-2"></i>Priority 3
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Available Solutions - Horizontal Layout -->
+                    <div class="mb-4">
+                        <h5 class="mb-3"><i class="fas fa-list me-2 text-info"></i>Available use cases</h5>
+                        <div id="phase2-choices" class="available-solutions-horizontal">
+                            <!-- Les cartes de solutions seront générées ici -->
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <span id="phase2-selected-count" class="badge me-3">0/3 selected</span>
+                        <button id="phase2-confirm-btn" class="btn btn-primary" disabled>
+                            <i class="fas fa-check me-2"></i>Confirm Selection
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3: Enabler Selection with 3x3 Matrix -->
+            <div id="phase3-section" class="phase-section card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-cogs me-2"></i>{{ template.get_phase_title('phase3') }}</h3>
+                </div>
+                <div class="card-body">
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="mb-3"><i class="fas fa-th me-2 text-primary"></i>Select 1 enabler per pillar:</h5>
+                            <div id="phase3-choices" class="matrix-container">
+                                <!-- La matrice 3x3 sera générée ici -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button id="phase3-confirm-btn" class="btn btn-primary" disabled>
+                            <i class="fas fa-check me-2"></i>Confirm Selection
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 4: Budget Selection with 3x3 Matrix -->
+            <div id="phase4-section" class="phase-section card mb-4" style="display: none; overflow: visible;">
+                <div class="card-header">
+                    <h3><i class="fas fa-coins me-2"></i>{{ template.get_phase_title('phase4') }}</h3>
+                </div>
+                <div class="card-body" style="overflow: visible; position: relative;">
+                    
+                    <!-- Horizontal Budget Bar - Sticky at top -->
+                    <div id="phase4-budget-bar" class="budget-bar-horizontal-sticky" style="position: sticky; top: 0; z-index: 1000; background: white; padding: 15px 0; margin-bottom: 20px; border-bottom: 2px solid #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="flex-grow-1">
+                                <div class="budget-bar-container" style="position: relative; width: 100%; height: 30px; background: #e5e7eb; border-radius: 15px; overflow: hidden;">
+                                    <div id="budget-fill-horizontal" style="height: 100%; background: linear-gradient(90deg, #10b981 0%, #059669 100%); width: 0%; transition: width 0.3s ease; border-radius: 15px;"></div>
+                                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: 700; color: #1f2937; text-shadow: 0 1px 2px rgba(255,255,255,0.8);">
+                                        <span id="phase4-budget-display">0/30 points</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="budget-labels-horizontal d-flex justify-content-between mt-2">
+                            <span style="font-size: 0.75rem; color: #6b7280;">0</span>
+                            <span style="font-size: 0.75rem; color: #6b7280;">30</span>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <h5 class="mb-3"><i class="fas fa-th me-2 text-primary"></i>Select enablers:</h5>
+                            <div id="phase4-choices" class="matrix-container">
+                                <!-- La matrice 3x3 sera générée ici -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button id="phase4-confirm-btn" class="btn btn-primary" disabled>
+                            <i class="fas fa-check me-2"></i>Confirm Selection
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 5: Final Selection -->
+            <div id="phase5-section" class="phase-section card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-flag-checkered me-2"></i>{{ template.get_phase_title('phase5') }}</h3>
+                </div>
+                <div class="card-body">
+                    
+                    <div id="phase5-choices" class="row g-4">
+                        <!-- Les choix accordéon seront générés ici -->
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <button id="phase5-confirm-btn" class="btn btn-primary" disabled>
+                            <i class="fas fa-check me-2"></i>Confirm Selection
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div id="results-section" class="card mb-4" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-trophy me-2"></i>Game Recap</h3>
+                </div>
+                <div class="card-body text-center">
+                    <div id="results-content"></div>
+                    <button id="play-again-btn" class="btn btn-primary btn-lg mt-4">
+                        <i class="fas fa-redo me-2"></i>Replay
+                    </button>
+                </div>
+            </div>
+
+            <!-- Score Display -->
+            <div class="card mb-4" style="display: none;" id="score-display-card">
+                <div class="card-header">
+                    <h5><i class="fas fa-star me-2"></i>Score Actuel</h5>
+                </div>
+                <div class="card-body">
+                    <div id="score-display" class="text-center">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="score-item">
+                                    <strong>Phase1</strong><br>
+                                    <span id="phase1-score" class="score-value">-</span>/3
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="score-item">
+                                    <strong>Phase2</strong><br>
+                                    <span id="phase2-score" class="score-value">-</span>/3
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="score-item">
+                                    <strong>Phase3</strong><br>
+                                    <span id="phase3-score" class="score-value">-</span>/3
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="score-item">
+                                    <strong>Phase4</strong><br>
+                                    <span id="phase4-score" class="score-value">-</span>/3
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="score-item">
+                                    <strong>Phase5</strong><br>
+                                    <span id="phase5-score" class="score-value">-</span>/3
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="score-item total-score">
+                                    <strong>TOTAL</strong><br>
+                                    <span id="total-score" class="score-value">0</span>/15
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="card mb-4" style="display: none;" id="progress-card">
+                <div class="card-body">
+                    <h5><i class="fas fa-tasks me-2"></i>Progress</h5>
+                    <div class="progress">
+                        <div id="progress-bar" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                    </div>
+                    <div id="progress-text" class="mt-3 text-center">Ready to start</div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal fade" id="loadingModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 20px; border: none; box-shadow: 0 20px 60px rgba(30, 58, 138, 0.3);">
+                <div class="modal-body text-center py-5">
+                    <div class="spinner-border text-primary mb-4" style="width: 3rem; height: 3rem;" role="status">
+                        <span class="visually-hidden">Chargement...</span>
+                    </div>
+                    <h5 class="mb-3" style="color: var(--fdj-blue-primary);">Chargement...</h5>
+                    <p class="text-muted mb-4">Préparation de votre expérience de jeu</p>
+                    <button type="button" class="btn btn-outline-secondary" onclick="gameController.forceCloseModal()">
+                        <i class="fas fa-times me-2"></i>Fermer si bloqué
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Score Screen Modal (Original Fullscreen) -->
+    <div class="modal fade" id="scoreModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-body p-0">
+                    <div class="score-screen-content">
+                        <div class="score-header">
+                            <div class="moment-score-label">STEP SCORE</div>
+                            <div class="moment-title" id="current-mot-title">{{ template.get_phase_title('phase1') }}</div>
+                        </div>
+                        
+                        <div class="score-display-large">
+                            <h1 class="score-title">Your score</h1>
+                            
+                            <div class="score-stars" id="score-stars-container">
+                                <!-- Stars will be populated here -->
+                            </div>
+                            
+                            <div class="score-message">
+                                <p id="score-description"></p>
+                            </div>
+                        </div>
+                        
+                        
+                        <div class="score-footer">
+                            <button type="button" class="btn btn-primary btn-lg" id="score-next-btn">Continue</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Executive Dashboard Modal -->
+    <div class="modal fade" id="executiveDashboardModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-body p-0">
+                    <div class="executive-dashboard">
+                        <!-- Top Timeline: Journey Overview -->
+                        <div class="dashboard-timeline">
+                            <div class="timeline-container">
+                                <div class="timeline-step" data-step="1">
+                                    <div class="timeline-icon"><i class="fas fa-bullseye"></i></div>
+                                    <div class="timeline-label">Strategy</div>
+                                    <div class="timeline-status" id="timeline-1"></div>
+                                </div>
+                                <div class="timeline-line"></div>
+                                <div class="timeline-step" data-step="2">
+                                    <div class="timeline-icon"><i class="fas fa-lightbulb"></i></div>
+                                    <div class="timeline-label">Use Cases</div>
+                                    <div class="timeline-status" id="timeline-2"></div>
+                                </div>
+                                <div class="timeline-line"></div>
+                                <div class="timeline-step" data-step="3">
+                                    <div class="timeline-icon"><i class="fas fa-rocket"></i></div>
+                                    <div class="timeline-label">Pilots</div>
+                                    <div class="timeline-status" id="timeline-3"></div>
+                                </div>
+                                <div class="timeline-line"></div>
+                                <div class="timeline-step" data-step="4">
+                                    <div class="timeline-icon"><i class="fas fa-chart-line"></i></div>
+                                    <div class="timeline-label">Scaling</div>
+                                    <div class="timeline-status" id="timeline-4"></div>
+                                </div>
+                                <div class="timeline-line"></div>
+                                <div class="timeline-step" data-step="5">
+                                    <div class="timeline-icon"><i class="fas fa-building"></i></div>
+                                    <div class="timeline-label">Enterprise</div>
+                                    <div class="timeline-status" id="timeline-5"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Content: No Scroll -->
+                        <div class="dashboard-content-new">
+                            <!-- Left: Score -->
+                            <div class="dashboard-left-section">
+                                <div class="score-card">
+                                    <h3>Your Score</h3>
+                                    <div class="score-display-large">
+                                        <div class="score-total-large">
+                                            <span class="score-number-large" id="dashboard-total-score">0</span>
+                                            <span class="score-max-large">/15</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Center: Steven's Feedback -->
+                            <div class="dashboard-center-section">
+                                <div class="feedback-card">
+                                    <div class="feedback-header">
+                                        <img src="{{ url_for('static', filename='images/Steven_photo.png') }}" alt="Steven" class="steven-photo-small">
+                                        <div>
+                                            <h3>Steven's Feedback</h3>
+                                            <p class="feedback-subtitle">Your transformation advisor</p>
+                                        </div>
+                                    </div>
+                                    <div class="feedback-message" id="impact-message"></div>
+                                </div>
+                            </div>
+
+                            <!-- Right: Quick Progress -->
+                            <div class="dashboard-right-section">
+                                <div class="progress-card">
+                                    <h3>Steps Completed</h3>
+                                    <div class="steps-grid" id="mot-squares">
+                                        <div class="step-box" id="phase1-square">
+                                            <div class="step-number">1</div>
+                                            <div class="step-title">Get started with the right AI strategy</div>
+                                            <div class="step-stars" id="stars-1"></div>
+                                        </div>
+                                        <div class="step-box" id="phase2-square">
+                                            <div class="step-number">2</div>
+                                            <div class="step-title">Building your AI use cases portfolio</div>
+                                            <div class="step-stars" id="stars-2"></div>
+                                        </div>
+                                        <div class="step-box" id="phase3-square">
+                                            <div class="step-number">3</div>
+                                            <div class="step-title">Launching your priority AI pilots</div>
+                                            <div class="step-stars" id="stars-3"></div>
+                                        </div>
+                                        <div class="step-box" id="phase4-square">
+                                            <div class="step-number">4</div>
+                                            <div class="step-title">Scaling your AI and GenAI solutions</div>
+                                            <div class="step-stars" id="stars-4"></div>
+                                        </div>
+                                        <div class="step-box" id="phase5-square">
+                                            <div class="step-number">5</div>
+                                            <div class="step-title">Deploying AI across the organization</div>
+                                            <div class="step-stars" id="stars-5"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom: Compact Enablers Overview (Hidden for now) -->
+                        <div class="dashboard-summary-section" style="display: none;">
+                            <div class="summary-title">
+                                <i class="fas fa-cogs me-2"></i>Your AI Journey
+                            </div>
+                            <div class="summary-content" id="summary-content">
+                                <!-- Compact summary of progress -->
+                            </div>
+                        </div>
+                        
+                        <!-- Footer -->
+                        <div class="dashboard-footer">
+                            <button id="dashboard-next-button" class="btn btn-primary btn-lg">
+                                <i class="fas fa-forward me-2"></i>{{ template.get_navigation_text('next') }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div id="alert-container" class="position-fixed top-0 end-0 p-3" style="z-index: 1050;"></div>
+
+    <!-- Step Details Modal -->
+    <div class="modal fade" id="stepDetailsModal" tabindex="-1" aria-labelledby="stepDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="stepDetailsModalLabel">
+                        <span id="step-details-title">Step 1</span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="step-details-content">
+                        <!-- Score section -->
+                        <div class="step-details-score">
+                            <h6>Your Score</h6>
+                            <div class="step-score-display">
+                                <span id="step-details-stars"></span>
+                                <span id="step-details-points" class="step-points"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Use Cases section -->
+                        <div class="step-details-use-cases">
+                            <h6><i class="fas fa-lightbulb me-2"></i>Use Cases Activated</h6>
+                            <div id="step-details-use-cases-list" class="use-cases-list"></div>
+                        </div>
+                        
+                        <!-- Enablers section -->
+                        <div class="step-details-enablers">
+                            <h6><i class="fas fa-cogs me-2"></i>Enablers Unlocked</h6>
+                            <div class="enablers-grid" id="step-details-enablers-grid">
+                                <!-- Will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div class="modal fade" id="leaderboardModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-body p-0">
+                    <div class="leaderboard-container">
+                        <div class="leaderboard-header">
+                            <h1 class="leaderboard-title">
+                                <i class="fas fa-trophy me-3"></i>Leaderboard
+                            </h1>
+                            <p class="leaderboard-subtitle">Top Players Ranking</p>
+                        </div>
+                        
+                        <div class="leaderboard-content">
+                            <div class="leaderboard-stats" id="leaderboard-stats">
+                                <!-- Stats will be populated here -->
+                            </div>
+                            
+                            <div class="leaderboard-table-container">
+                                <table class="table leaderboard-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="rank-col">#</th>
+                                            <th class="name-col">Player</th>
+                                            <th class="score-col">Score</th>
+                                            <th class="stars-col">Stars</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="leaderboard-tbody">
+                                        <tr>
+                                            <td colspan="4" class="text-center">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="leaderboard-footer">
+                            <div class="d-flex justify-content-center align-items-center w-100">
+                                <button type="button" class="btn btn-primary btn-lg" id="leaderboard-play-again-btn">
+                                    <i class="fas fa-redo me-2"></i>Play Again
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            // Passer le code de session depuis le template au JavaScript
+            const sessionCode = '{{ session_code or "" }}';
+        </script>
+        <!-- QR Code library no longer needed - using API instead -->
+        <script src="{{ url_for('static', filename='js/game.js') }}?v=2.78&t={{ range(1000000, 9999999) | random }}"></script>
+        <script src="{{ url_for('static', filename='js/kahoot-mode.js') }}?v=3.1"></script>
+        <script src="{{ url_for('static', filename='js/admin.js') }}?v=1.1"></script>
+</body>
+</html>
